@@ -690,10 +690,13 @@ html[data-tema="oscuro"] .card.lidia .label, html[data-tema="oscuro"] .card.lidi
 .lidia-para { font-family: var(--font-ui); font-size: 15px; font-weight: 500; color: var(--tinta); }
 .lidia .voz { font-size: 16px; line-height: 1.5; }
 
-/* Barra de abajo y acciones en oliva, con letra blanca */
-.t-nav { background: var(--oliva); }
-.t-nav .t-tab { color: var(--sobre-acento); }
-.t-nav .t-tab.on { background: var(--sobre-acento); color: var(--oliva); }
+/* Barra de abajo: píldora flotante crema, sin tocar los bordes, sombra oliva muy suave.
+   Excepción pedida por Laura (3 dic 2026) a "sin tarjetas" y a la barra de borde a borde. */
+.t-nav { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
+  width: min(430px, calc(100% - 32px)); height: var(--alto-nav); padding: 6px; border-radius: 999px;
+  background: #F7F4EB; box-shadow: 0 12px 30px -12px rgba(107,122,79,.40), 0 2px 8px rgba(107,122,79,.10); }
+.t-nav .t-tab { color: var(--oliva); border-radius: 999px; margin: 0; transition: background .15s, color .15s; }
+.t-nav .t-tab.on { background: var(--acento-oscuro); color: #FFFFFF; }
 .boton, #registro .nu-confirmar, #registro .log-add-btn, #registro .extras-add { background: var(--oliva); color: var(--sobre-acento); }
 
 /* Campos a 16 px: así el iPhone no hace zoom solo al tocarlos y se puede hacer zoom con los dedos */

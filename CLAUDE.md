@@ -184,6 +184,9 @@ borde a borde; debajo Comida y Baño), **resumen calmado** (kcal · quedan · pr
 sin anillo), **Lidia** (la sugerencia del momento) y lo demás.
 **La IA de Nutri se llama Lidia** (un solo nombre: sugerencia, coach semanal y lo que diga la IA).
 El nombre de un suplemento nunca va escrito en el código (repo público): sale de la base.
+Excepción pedida por Laura (3 dic 2026): la barra de abajo de Nutri es una **píldora flotante**
+crema (no toca los bordes, sombra oliva muy suave, pestaña activa en oliva fuerte), aunque la
+regla general sea "sin tarjetas" y barra de borde a borde.
 Sin gamificación en ninguna app. El resto de reglas de Mi Sistema sigue aplicando (nada
 obligatorio, sin registro no se juzga, lenguaje de Laura).
 
