@@ -153,11 +153,11 @@ h2 { font-family: var(--font-display); font-style: italic; font-weight: 600; fon
   .f input, .f textarea, .f select { background: transparent; border: 0; border-bottom: 2px solid var(--linea); border-radius: 0; padding-left: 2px; }
   .f label, .box .d, .pend .d, .chk .d, .next .d, .li .d, .stat .l, .empty, .lab .rg, .kick { color: var(--tinta); opacity: .86; }
   .banda .kick { opacity: 1; }
-  .next, .li, .lab, .stat { border-color: var(--linea); border-style: dashed; border-width: 0; }
-  .next { border-top-width: 2px; border-top-style: dashed; }
+  .next, .li, .lab, .stat { border-color: var(--linea-fina, rgba(33,26,19,.12)); border-style: solid; border-width: 0; }
+  .next { border-top-width: 1px; border-top-style: solid; }
   .next:last-of-type { border-bottom: 0; }
-  .li, .lab { border-bottom: 2px dashed var(--linea); }
-  .stat { border-top: 2px dashed var(--linea); border-bottom: 2px dashed var(--linea); }
+  .li, .lab { border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)); }
+  .stat { border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)); border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)); }
   .t-nav { background: var(--p1); box-shadow: none; border-top: 0; border-radius: 28px 28px 0 0; }
   .t-nav .t-tab { color: var(--tinta); }
   .pend .bx, .chk .bx { border-color: var(--tinta); }
@@ -205,15 +205,15 @@ html[data-gato="dorito"] { --f1: rgba(243,223,210,.95); --f2: rgba(242,231,200,.
 
 /* Lo que antes eran tarjetas, ahora filas con raya */
 .box, .pend, .chk, .fold, .panel, .aviso, .box.pausado { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
-.box, .pend, .chk, .fold { border-top: 2px dashed var(--linea) !important; padding-block: 16px !important; }
+.box, .pend, .chk, .fold { border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)) !important; padding-block: 16px !important; }
 .fold { padding-block: 0 !important; }
 .fold .hd { padding: 16px 0; }
 .fold .bd { padding: 0 0 16px; }
-.aviso { border-top: 2px dashed var(--linea) !important; padding-top: 16px !important; }
+.aviso { border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)) !important; padding-top: 16px !important; }
 
 /* Botones: palabras con raya; las acciones, cuadradas */
 .go, .chip { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 2px; min-width: 44px; color: var(--tinta); border-bottom: 2px solid var(--acento) !important; }
-.chip { border-bottom: 2px dashed var(--linea) !important; }
+.chip { border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)) !important; }
 .chip.on { background: none !important; color: var(--tinta); font-weight: 700; border-bottom: 3px solid var(--acento) !important; }
 .fab, .save { background: var(--acento); color: #fff; border-radius: 0; box-shadow: none; }
 .go:active, .fab:active, .save:active { transform: none; opacity: .86; }

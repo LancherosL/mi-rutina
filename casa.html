@@ -88,7 +88,7 @@
   .task-when { margin-left: auto; text-align: right; flex: 0 0 auto; }
   .task-when .day { font-weight: 700; color: var(--green-deep); font-size: 1rem; }
   .task-when .time, .task-when .turno { color: var(--ink-soft); font-size: .875rem; display: block; }
-  .task-edit { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .task-edit { margin-top: 12px; border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)); padding-top: 12px; }
   .edit-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--ink-soft); margin: 0 0 8px; }
   .daychips { display: flex; flex-wrap: wrap; gap: 6px; }
   .daychips button, .whochips button { border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: .95rem; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; }
@@ -116,7 +116,7 @@
   .score .laura .num { color: var(--terra-texto); }
   .score .room .num { color: var(--green); }
   .score .of { color: var(--ink-soft); font-size: .875rem; }
-  .score .sem { color: var(--ink-soft); font-size: .875rem; margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 6px; }
+  .score .sem { color: var(--ink-soft); font-size: .875rem; margin-top: 6px; border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)); padding-top: 6px; }
   .score .sem b { color: var(--ink); }
   .balance { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: var(--bg-soft); border: 1px solid var(--line); margin-bottom: 16px; }
   .balance .b-laura { background: var(--terra); transition: width .4s ease; }
@@ -271,8 +271,8 @@
   .namebar input { background: transparent; border: 0; border-bottom: 2px solid var(--linea); border-radius: 0; }
   .balance { background: var(--capa); border: 0; }
   .msgcard pre, .cats-note { background: var(--capa); }
-  .task-edit { border-top: 2px dashed var(--linea); }
-  .score .sem { border-top: 2px dashed var(--linea); }
+  .task-edit { border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)); }
+  .score .sem { border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)); }
   header.top .langtoggle button:not([aria-pressed="true"]) { background: transparent; color: #fff; }
 
   /* ── Paso 6 · Casa: tablero del hogar. Franjas de borde a borde, rectas, con títulos en negrita. ── */
@@ -310,12 +310,12 @@
   .lede { font-size: 1rem; }
   header.top .langtoggle, .langtoggle { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
   .langtoggle, .langtoggle button:not([aria-pressed="true"]), .langtoggle button[aria-pressed="true"] { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
-  .langtoggle button { color: #fff; border-radius: 0; padding: 0 10px; border-bottom: 2px dashed rgba(255,253,249,.5); margin-left: 14px; }
+  .langtoggle button { color: #fff; border-radius: 0; padding: 0 10px; border-bottom: 1px solid rgba(255,253,249,.3); margin-left: 14px; }
   .langtoggle button[aria-pressed="true"] { background: none; color: #fff; font-weight: 800; border-bottom: 3px solid #fff; }
 
   /* De cajitas a filas */
   .card, .regform, .msgcard, .howto .card, .bac-next, .score .card, .daily-note, .balance, .namebar.card { background: none !important; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
-  .task, .entries li, .bac-list li, .supplies li { background: none; border: 0; border-radius: 0; box-shadow: none; border-top: 2px dashed var(--linea); padding: 16px 0; margin: 0; }
+  .task, .entries li, .bac-list li, .supplies li { background: none; border: 0; border-radius: 0; box-shadow: none; border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)); padding: 16px 0; margin: 0; }
   .task:first-child, .entries li:first-child, .bac-list li:first-child, .supplies li:first-child { border-top: 0; }
   .task.hecha { outline: 0; opacity: .72; }
   .msgcard pre, .cats-note { background: none; border-radius: 0; padding: 0; }
@@ -327,7 +327,7 @@
   /* Chips y pestañas: palabras con raya; la elegida, en negrita y subrayada */
   nav.quick { gap: 4px 20px; margin: 22px 0 6px; }
   nav.quick a, .daychips button, .whochips button, .supplies .state button, .quickrow button { background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--tinta);
-    border-bottom: 2px dashed var(--linea); padding: 0 2px; min-height: 44px; display: inline-flex; align-items: center; }
+    border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)); padding: 0 2px; min-height: 44px; display: inline-flex; align-items: center; }
   .daychips button[aria-pressed="true"], .whochips button[aria-pressed="true"], .supplies .state button.on { background: none; color: var(--tinta); font-weight: 800; border-bottom: 3px solid var(--acento); }
 
   /* Acciones cuadradas */

@@ -153,7 +153,7 @@ input, select { font-family:inherit; font-size:16px; color:inherit; }
 
 /* ── Semana: columnas animadas ── */
 .grafico { display:flex; align-items:flex-end; gap:8px; height:160px; position:relative; }
-.grafico .meta { position:absolute; left:0; right:0; border-top:2px dashed var(--orange-soft); }
+.grafico .meta { position:absolute; left:0; right:0; border-top:1px solid var(--linea-fina, rgba(33,26,19,.12)); }
 .grafico .meta span { position:absolute; right:0; top:-18px; font-size:12px; color:var(--orange-deep); font-weight:600; }
 .col { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; justify-content:flex-end; }
 .col .pista-v { height:110px; width:100%; display:flex; align-items:flex-end; justify-content:center; }
@@ -263,7 +263,7 @@ input, select { font-family:inherit; font-size:16px; color:inherit; }
   margin-bottom: 12px;  }
 #registro .extras-block {  margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px dashed var(--line);  }
+  border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12));  }
 #registro .extras-header {  display: flex;
   justify-content: space-between;
   align-items: center;
@@ -356,10 +356,10 @@ input, select { font-family:inherit; font-size:16px; color:inherit; }
   text-underline-offset: 3px;
   cursor: pointer;  }
 #registro .comida-item.hecha .comida-skip {  display: none;  }
-#registro .comida-item.omitida .comida-check {  color: var(--muted); border-style: dashed;  }
+#registro .comida-item.omitida .comida-check {  color: var(--muted); border-style: solid; opacity: .5;  }
 #registro .comida-item.omitida .comida-nombre, #registro .comida-item.omitida .comida-estado {  color: var(--muted); font-weight: 500;  }
 #registro .comida-item.omitida .comida-texto {  display: none;  }
-#registro .comida-hora {  text-decoration: underline dotted; text-underline-offset: 2px; cursor: pointer;  }
+#registro .comida-hora {  text-decoration: underline; text-decoration-color: var(--linea-fina, rgba(33,26,19,.12)); text-underline-offset: 2px; cursor: pointer;  }
 #registro .comida-texto {  margin-top: 8px;
   margin-left: 40px;
   width: calc(100% - 40px);
@@ -496,8 +496,8 @@ body { background: var(--papel); color: var(--tinta); }
 .boton:active { transform: translateY(2px); }
 .anillos .pista { stroke: rgba(33,26,19,.13); }
 html[data-tema="oscuro"] .anillos .pista { stroke: rgba(255,238,218,.18); }
-.fila, .item, .campo, #registro .comida-item, #registro .extra-item, .sup-edit { border-top-style: dashed; border-top-width: 2px; border-top-color: var(--linea); }
-#registro .comida-item { border-bottom: 0; border-top: 2px dashed var(--linea); }
+.fila, .item, .campo, #registro .comida-item, #registro .extra-item, .sup-edit { border-top-style: solid; border-top-width: 1px; border-top-color: var(--linea-fina, rgba(33,26,19,.12)); }
+#registro .comida-item { border-bottom: 0; border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)); }
 #registro .comida-item:first-of-type { border-top: 0; }
 .reg-fecha-row input[type=date], #registro .meal-input { background: transparent; border: 0; border-bottom: 2px solid var(--linea); border-radius: 0; }
 .nota, .fecha, .num-sub, .leyenda div, .mini-nom, .meta-c span, .vacio, .item .nom, .fila .der, .detalle, #registro .comida-estado, .reg-estado { color: var(--tinta); opacity: .86; }
@@ -594,13 +594,13 @@ html[data-tema="oscuro"] {
 .busca { background: none; border-radius: 0; padding: 0; border-bottom: 2px solid var(--linea); }
 .scan { background: none; border-radius: 0; box-shadow: none; width: 44px; height: 44px; }
 .sug button, .seg button, #registro .nu-chip, #registro .nu-dig-btn { background: none !important; border: 0; border-radius: 0; box-shadow: none; padding: 0 2px; color: var(--tinta);
-  border-bottom: 2px dashed var(--linea); min-height: 44px; }
+  border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)); min-height: 44px; }
 .sug, .seg { gap: 4px 20px; }
 .sug button.off { background: none !important; opacity: .7; }
 .seg button.on, .sug button.tomado, #registro .nu-chip.on, #registro .nu-dig-btn.on { background: none !important; color: var(--tinta); font-weight: 700; border-bottom: 3px solid var(--tinta); box-shadow: none; }
 .item .tag, .item .tag.alerta { background: none; border-radius: 0; padding: 0; margin-left: 8px; color: var(--tinta); opacity: .86; }
 .item .accion { background: none; border-radius: 0; padding: 0 2px; color: var(--tinta); border-bottom: 2px solid var(--acento); min-height: 44px; }
-#registro .nu-picker, #registro .nu-panel { background: none; border-radius: 0; padding: 12px 0 0; border-top: 2px dashed var(--linea); }
+#registro .nu-picker, #registro .nu-panel { background: none; border-radius: 0; padding: 12px 0 0; border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)); }
 .reg-fecha-row input[type=date], #registro .meal-input, .busca input { background: transparent; border: 0; border-bottom: 2px solid var(--linea); border-radius: 0; }
 .busca input { border-bottom: 0; }
 .col .barra-v { border-radius: 0; }
@@ -647,7 +647,7 @@ html[data-tema="oscuro"] { --f1: rgba(138,154,107,.14); --f2: rgba(110,100,82,.4
 
 /* Cabecera: crema, título en Cormorant oliva, raya discontinua abajo */
 .header { background: transparent; -webkit-mask: none; mask: none; padding: calc(22px + env(safe-area-inset-top)) var(--pad) 18px;
-  border-bottom: 2px dashed var(--linea); margin-bottom: 8px; }
+  border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)); margin-bottom: 8px; }
 .header::before { display: none; }
 #tab-hoy { margin-top: 0; }
 .header .titulo { font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: -.01em; color: var(--oliva); }
@@ -657,7 +657,7 @@ html[data-tema="oscuro"] .header .titulo, html[data-tema="oscuro"] .tema-btn { c
 
 /* Títulos de sección: Cormorant oliva con raya discontinua, sin punto */
 .label, #registro .ql-title { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--oliva); letter-spacing: 0;
-  padding-bottom: 10px; border-bottom: 1px dashed var(--linea); display: flex; align-items: baseline; gap: 10px; }
+  padding-bottom: 10px; border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)); display: flex; align-items: baseline; gap: 10px; }
 html[data-tema="oscuro"] .label, html[data-tema="oscuro"] #registro .ql-title, html[data-tema="oscuro"] .header .titulo { color: var(--tinta); }
 html[data-tema="oscuro"] .header .fecha { color: var(--tinta); opacity: .85; }
 .label::before { display: none; }
@@ -690,13 +690,26 @@ html[data-tema="oscuro"] .card.lidia .label, html[data-tema="oscuro"] .card.lidi
 .lidia-para { font-family: var(--font-ui); font-size: 15px; font-weight: 500; color: var(--tinta); }
 .lidia .voz { font-size: 16px; line-height: 1.5; }
 
-/* Barra de abajo: píldora flotante crema, sin tocar los bordes, sombra oliva muy suave.
-   Excepción pedida por Laura (3 dic 2026) a "sin tarjetas" y a la barra de borde a borde. */
-.t-nav { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
-  width: min(430px, calc(100% - 32px)); height: var(--alto-nav); padding: 6px; border-radius: 999px;
-  background: #F7F4EB; box-shadow: 0 12px 30px -12px rgba(107,122,79,.40), 0 2px 8px rgba(107,122,79,.10); }
-.t-nav .t-tab { color: var(--oliva); border-radius: 999px; margin: 0; transition: background .15s, color .15s; }
-.t-nav .t-tab.on { background: var(--acento-oscuro); color: #FFFFFF; }
+/* Barra de abajo ligera: los iconos flotan sobre el fondo, sin píldora ni sombra (3 dic 2026).
+   Detrás, sólo un desvanecido del color de la página para que el texto que pasa por debajo no estorbe.
+   Activa: círculo oliva muy suave detrás del icono. Inactivas: oliva claro (sin gris). */
+.t-nav { left: 0; right: 0; transform: none; width: 100%; bottom: 0; height: calc(var(--alto-nav) + 12px + env(safe-area-inset-bottom));
+  padding: 0 var(--pad) calc(10px + env(safe-area-inset-bottom)); border: 0; border-radius: 0; box-shadow: none;
+  background: var(--bg);
+  -webkit-backdrop-filter: none; backdrop-filter: none; }
+.t-nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 28px; pointer-events: none;
+  background: linear-gradient(to top, var(--bg), color-mix(in srgb, var(--bg) 0%, transparent)); }
+.t-nav .t-tab, .t-nav .t-tab.on { background: none; border-radius: 0; margin: 0; color: var(--acento-claro); font-weight: 600; transition: color .15s; }
+.t-nav .t-tab.on { color: var(--acento-oscuro); font-weight: 700; }
+.t-nav .t-tab.on::after { display: none; }
+/* El icono es una máscara (una sombra encima quedaría recortada): el círculo va detrás, como ::before */
+.t-nav .t-tab { isolation: isolate; }
+.t-nav .t-tab::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 3px; width: 42px; height: 42px; margin-left: -21px;
+  border-radius: 50%; background: rgba(107,122,79,.14); opacity: 0; transform: scale(.7); transition: opacity .15s, transform .15s; }
+.t-nav .t-tab.on::before { opacity: 1; transform: none; }
+html[data-tema="oscuro"] .t-nav .t-tab { color: rgba(255,245,230,.6); }
+html[data-tema="oscuro"] .t-nav .t-tab.on { color: var(--tinta); }
+html[data-tema="oscuro"] .t-nav .t-tab::before { background: rgba(138,154,107,.24); }
 .boton, #registro .nu-confirmar, #registro .log-add-btn, #registro .extras-add { background: var(--oliva); color: var(--sobre-acento); }
 
 /* Campos a 16 px: así el iPhone no hace zoom solo al tocarlos y se puede hacer zoom con los dedos */

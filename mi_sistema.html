@@ -279,7 +279,7 @@ body.night .emo-pill, body.night .mom-pill { border-color: rgba(255,255,255,0.1)
   display: none;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px dashed var(--line);
+  border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12));
   animation: granularIn .28s ease;
 }
 .granular-box.on { display: block; }
@@ -343,7 +343,7 @@ body.night .granular-pill.selected { color: var(--night-accent); border-color: v
 .emo-mas {
   padding: 6px 12px;
   border-radius: 20px;
-  border: 1.5px dashed var(--line);
+  border: 1px solid var(--linea-fina, rgba(33,26,19,.12));
   background: transparent;
   color: var(--muted);
   font-size: 13px;
@@ -585,7 +585,7 @@ body.night .hora-row input[type="time"] {
 /* La hora en la lista se puede tocar para corregirla */
 .log-item-hora.editable {
   cursor: pointer;
-  border-bottom: 1px dotted var(--muted);
+  border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12));
 }
 
 /* ── Ola que pasó sin fumar + capas de "afinar este registro" ── */
@@ -594,7 +594,7 @@ body.night .hora-row input[type="time"] {
   width: 100%;
   margin: 2px 0 12px;
   padding: 10px;
-  border: 1.5px dashed var(--line);
+  border: 1px solid var(--linea-fina, rgba(33,26,19,.12));
   background: transparent;
   color: var(--muted);
   border-radius: var(--r-sm);
@@ -741,7 +741,7 @@ body.night .gato-check { border-color: rgba(255,255,255,0.15); }
   cursor: default;
 }
 .gato-row.en-espera:active { opacity: 0.45; }
-.gato-row.en-espera .gato-check { border-style: dashed; }
+.gato-row.en-espera .gato-check { border-style: solid; opacity: .5; }   /* en espera: el círculo más tenue (antes, discontinuo) */
 
 /* Registro rápido con lista (cigarrillos / gastos) */
 .log-card {
@@ -1765,7 +1765,7 @@ body.night .gasto-edit-nota,
 body.night .gasto-edit-cat { background: transparent; border: 0; border-bottom: 2px solid var(--linea); border-radius: 0; color: var(--tinta); }
 .crono-box, .big-stat, .week-cell, .fumado-stat, .gastos-total-box, .ciclo-dia-box, .disparador-box, .micro-accion, .mensaje-grande, .granular-box { background: var(--capa); border-radius: 24px 28px 22px 30px / 28px 22px 30px 24px; border-color: transparent; box-shadow: none; color: var(--tinta); }
 body.night :is(.crono-box, .big-stat, .week-cell, .fumado-stat, .gastos-total-box, .ciclo-dia-box, .disparador-box, .micro-accion, .mensaje-grande, .granular-box) { background: var(--capa); }
-.log-item, .gato-row, .ciclo-bloque { border-bottom: 2px dashed var(--linea); }
+.log-item, .gato-row, .ciclo-bloque { border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)); }
 .log-item:last-child, .gato-row:last-child { border-bottom: 0; }
 .ancla-icon { color: #fff; }
 body.night .res-title, body.night .emotion-title, body.night .ql-title { color: var(--night-text); }
@@ -1813,7 +1813,7 @@ body.night { --tinta: var(--texto-oscuro); --linea: rgba(255,245,230,.36); }   /
 /* Pestañas: palabras sueltas, la actual subrayada en dorado */
 .nav { padding: 20px var(--pad) 8px; gap: 4px 14px; }
 .nav-pill { gap: 5px; font-size: 15px; }
-.nav-pill, body.night .nav-pill { background: none; border: 0; border-bottom: 2px dashed var(--linea); border-radius: 0; box-shadow: none; padding: 0 2px; color: var(--tinta); min-height: 44px; }
+.nav-pill, body.night .nav-pill { background: none; border: 0; border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)); border-radius: 0; box-shadow: none; padding: 0 2px; color: var(--tinta); min-height: 44px; }
 .nav-pill.on, body.night .nav-pill.on { background: none; color: var(--tinta); font-weight: 700; border-bottom: 3px solid var(--acento-claro); }
 
 /* Ancla: la franja fuerte del día */
@@ -1829,13 +1829,13 @@ body.night { --tinta: var(--texto-oscuro); --linea: rgba(255,245,230,.36); }   /
 .crono-box, .big-stat, .week-cell, .fumado-stat, .gastos-total-box, .ciclo-dia-box, .disparador-box, .micro-accion, .mensaje-grande, .granular-box,
 body.night :is(.crono-box, .big-stat, .week-cell, .fumado-stat, .gastos-total-box, .ciclo-dia-box, .disparador-box, .micro-accion, .mensaje-grande, .granular-box) { background: none; border: 0; border-radius: 0; box-shadow: none; padding-inline: 0; }
 .nutri-link { background: none; border: 0; border-radius: 0; box-shadow: none; }
-.habit-card, body.night .habit-card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; border-top: 2px dashed var(--linea); }
+.habit-card, body.night .habit-card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; border-top: 1px solid var(--linea-fina, rgba(33,26,19,.12)); }
 .habit-card:first-child { border-top: 0; }
 .habit-card:active { transform: none; }
 .pregunta-inline { background: none; border-radius: 0; box-shadow: none; border: 0; }
 .emo-pill, .mom-pill, .granular-pill, .int-pill, .nivel-pill, .day-btn, .disparador-pill, .ola-btn, .ql-star, .gasto-cat, .emo-mas, .micro-accion-listo, .hora-toggle,
 body.night :is(.emo-pill, .mom-pill, .granular-pill, .int-pill, .nivel-pill, .day-btn, .disparador-pill, .ola-btn, .ql-star, .gasto-cat, .emo-mas, .micro-accion-listo) { background: none !important; border: 0; border-radius: 0; box-shadow: none; color: var(--tinta);
-  border-bottom: 2px dashed var(--linea); padding-inline: 2px; min-height: 44px; }
+  border-bottom: 1px solid var(--linea-fina, rgba(33,26,19,.12)); padding-inline: 2px; min-height: 44px; }
 .emo-pill.on, .mom-pill.on, .granular-pill.on, .int-pill.on, .nivel-pill.on, .day-btn.on, .disparador-pill.on, .gasto-cat.on, .ql-star.on, .emo-pill.sel, .mom-pill.sel, .granular-pill.sel, .nivel-pill.sel,
 body.night :is(.emo-pill, .mom-pill, .granular-pill, .int-pill, .nivel-pill, .day-btn, .disparador-pill, .gasto-cat).on { background: none !important; color: var(--tinta) !important; font-weight: 700; border-bottom: 3px solid var(--acento); box-shadow: none; }
 .ciclo-btn, .log-add-btn { border-radius: 0; box-shadow: none; }

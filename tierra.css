@@ -125,6 +125,7 @@ html[data-app="gatos"][data-gato="dorito"] { --acento:#B85C35; --acento-oscuro:#
   --p-crema:  #EFEADC;   /* Nutri: crema un tono más hondo que el papel */
   --capa:     rgba(255, 253, 249, .66);   /* lo que va sobre un pastel: botones, campos, subcajas */
   --linea:    rgba(33, 26, 19, .26);      /* rayas de lista y subrayados, a mano */
+  --linea-fina: rgba(33, 26, 19, .12);   /* separadores: 1 px sólido, muy tenue (sin rayas discontinuas desde el 3 dic 2026) */
   --grano-op: .5;
   --forma-1: 34px 24px 40px 28px / 28px 38px 30px 36px;
   --forma-2: 26px 40px 28px 36px / 38px 28px 36px 26px;
@@ -144,6 +145,7 @@ html[data-tema="oscuro"], body.night {
   --p-rosa:   #82615D;
   --capa:     rgba(255, 245, 230, .15);
   --linea:    rgba(255, 245, 230, .36);
+  --linea-fina: rgba(255, 245, 230, .16);
   --grano-op: .3;
 }
 @media (prefers-color-scheme: dark) { html[data-app="casa"] {
@@ -155,6 +157,7 @@ html[data-tema="oscuro"], body.night {
   --p-rosa:   #82615D;
   --capa:     rgba(255, 245, 230, .15);
   --linea:    rgba(255, 245, 230, .36);
+  --linea-fina: rgba(255, 245, 230, .16);
   --grano-op: .3;
 } }
 /* Qué pastel va primero en cada app (después siguen los otros, en ronda) */

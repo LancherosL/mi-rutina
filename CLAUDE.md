@@ -37,10 +37,10 @@ Se enlaza con `<link rel="stylesheet" href="tierra.css?v=1">` y `<script src="ti
 `<style>` de cada app; ahí viven colores, letras, radios, sombras, botones, barra de abajo e iconos.
 
 - **Editar, no versionar:** cambios de aspecto van en `tierra.css` o en el CSS de la app. Nada de `tierra-v2.css`.
-- **Página fluida, sin tarjetas (regla del 18 nov 2026):** nada de rectángulos redondeados, bordes, sombras ni una sección dentro de otra caja. Cada app es **una sola página de arriba a abajo**: franjas **a todo lo ancho**, separadas solo por aire y por color de fondo (máximo 2 pasteles por pantalla y una de cada tres franjas sin color: `--banda-a`, `--banda-b`, la fuerte `--banda-x`). Lo que antes era caja se vuelve fila con raya discontinua (`--linea`), palabra con subrayado, campo de raya o acción cuadrada (de borde a borde en Nova y Nutri). Texto en tinta oscura, sin gris (`--muted` es café oscuro).
+- **Página fluida, sin tarjetas (regla del 18 nov 2026):** nada de rectángulos redondeados, bordes, sombras ni una sección dentro de otra caja. Cada app es **una sola página de arriba a abajo**: franjas **a todo lo ancho**, separadas solo por aire y por color de fondo (máximo 2 pasteles por pantalla y una de cada tres franjas sin color: `--banda-a`, `--banda-b`, la fuerte `--banda-x`). Lo que antes era caja se vuelve fila separada por una **línea sólida de 1 px muy tenue** (`--linea-fina`) o sólo por aire, palabra con subrayado, campo de raya o acción cuadrada (de borde a borde en Nova y Nutri). Texto en tinta oscura, sin gris (`--muted` es café oscuro). **Cero rayas discontinuas o punteadas** en todas las apps (decisión de Laura, 3 dic 2026).
   - **Cómo se arma:** `tierra.js` → `Tierra.fluir({en, hijos, ritmo, fuerte})` reparte `data-b` a las franjas visibles (lo oculto no cuenta); `Tierra.secciones(id, 'H2')` agrupa en franjas lo que viene suelto (Mía y Dorito). Las apps llevan `<html data-fluido>`; Nova trae su propia versión en su CSS. El borde de cada app son 4 formas de `--onda-sup-a/-inf-a/-sup-b/-inf-b` (arriba y abajo de una unión encajan exacto).
   - **Fondo vivo:** dos capas de manchas que derivan despacio (solo `transform`, `html::before/::after`; `--f1..--f4`, `--f-dur-a/b`, `--d-*`); la cabecera y la franja fuerte llevan manchas propias por dentro. Se detienen con `prefers-reduced-motion`.
-  - **Cada app tiene su formato:** Nova, ondas suaves y títulos cursivos con subrayado ondulado ("Nova" es la etiqueta chiquita, el título es "Hola, Laura"); Nutri, bordes en diagonal, títulos en negrita con punto neón, manchas más vivas y barra de abajo neón de borde a borde; Mi Sistema, borde rasgado como hoja de cuaderno, manchas muy lentas, noche en café cálido claro (`body.night` pone `--tinta` crema); Casa, franjas rectas de tablero, manchas que corren en horizontal; Mía y Dorito, bordes de nubecitas, cada tramo empieza en su título.
+  - **Cada app tiene su formato:** Nova, ondas suaves y títulos cursivos con subrayado ondulado ("Nova" es la etiqueta chiquita, el título es "Hola, Laura"); Nutri, calmada en oliva (ver sección Nutri); Mi Sistema, borde rasgado como hoja de cuaderno, manchas muy lentas, noche en café cálido claro (`body.night` pone `--tinta` crema); Casa, franjas rectas de tablero, manchas que corren en horizontal; Mía y Dorito, bordes de nubecitas, cada tramo empieza en su título.
   - **Pruebas:** que no quede ninguna caja (radio ≠ 0 con fondo, borde o sombra), toques de 44 px, cero emojis, sin scroll horizontal.
 - **Colores — una paleta por app:** **Nova** terra, **Nutri** verde oliva (`#6B7A4F`, letra blanca encima; desde el 3 dic 2026, antes neón), **Mi Sistema** marrón con dorado, **Casa** dorado, **Mía** salvia y **Dorito** terra. Se elige con `<html data-app="…">` (y `data-gato` en Mía y Dorito) y los tokens `--acento`, `--acento-oscuro`, `--acento-claro`, `--acento-suave`, `--acento-texto`, `--sobre-acento` y `--detalle` de `tierra.css`; `--terra` y sus variantes siguen a `--acento`. Salvia = hecho, alerta = solo "hace X días". Sin azul, lavanda ni violeta.
 - **Letras:** Cormorant Garamond 600 solo para saludo, nombre de app, títulos grandes y citas; DM Sans para todo lo demás (no Inter). Texto terra pequeño usa `--terra-texto`.
@@ -176,17 +176,17 @@ App de nutrición. Mismo stack que Mi Sistema. Perfil, metas y contexto de salud
 `nutri_perfil` y `contexto_privado`.
 
 **Aspecto: Nutri es de la familia Tierra, calmada y en verde oliva** (diseño de Laura, 3 dic 2026;
-reemplaza al neón del 18 nov): usa `tierra.css`, Cormorant Garamond en oliva para títulos con raya
-discontinua, DM Sans para el resto, fondo crema `#F7F4EB`, franjas en crema `--p-crema` y la de
+reemplaza al neón del 18 nov): usa `tierra.css`, Cormorant Garamond en oliva para títulos con línea
+fina debajo, DM Sans para el resto, fondo crema `#F7F4EB`, franjas en crema `--p-crema` y la de
 Lidia en oliva clarito `--p-oliva` (franja fuerte). Sin cajas, como todas las apps.
 Hoy, de arriba a abajo: **Registro rápido** (el suplemento marcado como `rapido` en grande, de
 borde a borde; debajo Comida y Baño), **resumen calmado** (kcal · quedan · proteína en números,
 sin anillo), **Lidia** (la sugerencia del momento) y lo demás.
 **La IA de Nutri se llama Lidia** (un solo nombre: sugerencia, coach semanal y lo que diga la IA).
 El nombre de un suplemento nunca va escrito en el código (repo público): sale de la base.
-Excepción pedida por Laura (3 dic 2026): la barra de abajo de Nutri es una **píldora flotante**
-crema (no toca los bordes, sombra oliva muy suave, pestaña activa en oliva fuerte), aunque la
-regla general sea "sin tarjetas" y barra de borde a borde.
+Barra de abajo de Nutri (3 dic 2026): **ligera, los iconos flotan** sobre el color de la página,
+sin píldora, borde ni sombra (arriba, un desvanecido de 28 px). Activa: círculo oliva muy suave
+detrás del icono y texto oliva fuerte; inactivas en oliva claro (sin gris).
 Sin gamificación en ninguna app. El resto de reglas de Mi Sistema sigue aplicando (nada
 obligatorio, sin registro no se juzga, lenguaje de Laura).
 
