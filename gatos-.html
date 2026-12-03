@@ -240,12 +240,14 @@ let gatos=[],trat=[],vac=[],sint=[],gastos=[],log=[],pend=[],visitas=[],labs=[],
 let vista='inicio',form=null,folds={};
 
 async function api(p,o={}){const r=await fetch(SB+'/rest/v1/'+p,{headers:H,...o});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null;}
-const hoy=()=>new Date().toISOString().slice(0,10);
+// fecha local (no UTC): en Quebec, después de las 7-8 pm toISOString ya da el día siguiente
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hoy=()=>iso(new Date());
 function fmt(i){return i?new Date(i+'T00:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short'}):'—';}
 function fmtL(i){return i?new Date(i+'T00:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}):'—';}
 function fmtD(i){return i?new Date(i+'T00:00:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'}):'—';}
 function dias(i){const d=new Date(i+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5);}
-function suma(i,n){const d=new Date(i+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function suma(i,n){const d=new Date(i+'T00:00:00');d.setDate(d.getDate()+n);return iso(d);}
 function plata(n){return n==null?'—':new Intl.NumberFormat('es-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2}).format(n);}
 function G(id){return gatos.find(g=>g.id===id)||{nombre:'Los dos'};}
 function esc(s){return(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
@@ -414,7 +416,7 @@ function vGato(g){
   /* Salidas — cronómetro */
   const sal=salidas.filter(x=>x.gato_id===id).sort((a,b)=>b.inicio.localeCompare(a.inicio));
   const salAbierta=salidaAbierta(id);
-  const s30=sal.filter(x=>x.inicio.slice(0,10)>=suma(hoy(),-30)).length;
+  const s30=sal.filter(x=>iso(new Date(x.inicio))>=suma(hoy(),-30)).length;
   h+=`<h2>Salidas <button class="add" onclick="abrir('sal')">+ agregar</button></h2>`;
   if(salAbierta){
     h+=`<div class="box" style="border-left:4px solid ${acc(g)}"><div class="top"><div>
@@ -433,7 +435,7 @@ function vGato(g){
     <div class="f"><label>Notas</label><textarea id="sal-notas" placeholder="Al patio, con correa, jardín..."></textarea></div>
     <div class="btns"><button class="save" onclick="gSalida(this,'${id}')">Guardar</button><button class="ghost" onclick="cerrar()">Cancelar</button></div></div>`;
   h+=sal.length?sal.slice(0,10).map(x=>`<div class="li"><div class="b">
-    <div class="t">${fmtL(x.inicio.slice(0,10))} · ${fmtHora(x.inicio)}${x.fin?' – '+fmtHora(x.fin):' (en curso)'}</div>
+    <div class="t">${fmtL(iso(new Date(x.inicio)))} · ${fmtHora(x.inicio)}${x.fin?' – '+fmtHora(x.fin):' (en curso)'}</div>
     <div class="d">${x.fin?duracionStr(x.inicio,x.fin):'Todavía afuera'}${x.notas?' · '+esc(x.notas):''}</div></div>
     <button class="del" onclick="borrar('gatos_salidas','${x.id}')">×</button></div>`).join('')
     :'<div class="empty">Nada anotado todavía.</div>';
@@ -679,7 +681,9 @@ window.gSalida=async function(btn,gid){
   const hIni=v('sal-ini'),hFin=v('sal-fin');
   if(!hIni){alert('Pon al menos la hora de salida.');return;}
   const inicio=new Date(fecha+'T'+hIni+':00').toISOString();
-  const fin=hFin?new Date(fecha+'T'+hFin+':00').toISOString():null;
+  let fin=hFin?new Date(fecha+'T'+hFin+':00'):null;
+  if(fin&&fin<=new Date(inicio))fin.setDate(fin.getDate()+1); // volvió después de medianoche
+  fin=fin?fin.toISOString():null;
   btn.disabled=true;btn.textContent='Guardando…';
   try{
     await api('gatos_salidas',{method:'POST',body:JSON.stringify({gato_id:gid,fecha,inicio,fin,notas:v('sal-notas')})});
