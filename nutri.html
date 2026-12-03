@@ -3,7 +3,7 @@
 <head>
 <script src="auth.js?v=1"></script>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#1FD47A">
+<meta name="theme-color" content="#F7F4EB">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,7 +18,7 @@
   if(!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
   document.documentElement.dataset.tema = t; })();
 </script>
-<link rel="stylesheet" href="tierra.css?v=8">
+<link rel="stylesheet" href="tierra.css?v=9">
 <script src="tierra.js?v=8"></script>
 <style>
 
@@ -634,6 +634,68 @@ html[data-tema="oscuro"] {
 
 @media (prefers-reduced-motion: reduce) { .header::before, .heroe::before { animation: none !important; } }
 
+/* ═══ Paso 9 · Nutri calmada en verde oliva (3 dic 2026, diseño de Laura) ═══
+   Crema y oliva, Cormorant para títulos, DM Sans para el resto. Sin anillo: tres números en fila.
+   Sigue sin cajas: franjas a todo lo ancho, rayas discontinuas, acciones de borde a borde. */
+:root {
+  --banda-a: var(--p-crema); --banda-b: var(--p-crema); --banda-x: var(--p-oliva);
+  --f1: rgba(107,122,79,.10); --f2: rgba(239,234,220,.9); --f3: rgba(138,154,107,.10); --f4: rgba(247,244,235,.9);
+  --f-dur-a: 48s; --f-dur-b: 72s;
+  --oliva: var(--acento); --oliva-suave: var(--acento-claro);
+}
+html[data-tema="oscuro"] { --f1: rgba(138,154,107,.14); --f2: rgba(110,100,82,.45); --f3: rgba(138,154,107,.10); --f4: rgba(94,106,74,.45); }
+
+/* Cabecera: crema, título en Cormorant oliva, raya discontinua abajo */
+.header { background: transparent; -webkit-mask: none; mask: none; padding: calc(22px + env(safe-area-inset-top)) var(--pad) 18px;
+  border-bottom: 2px dashed var(--linea); margin-bottom: 8px; }
+.header::before { display: none; }
+#tab-hoy { margin-top: 0; }
+.header .titulo { font-family: var(--font-display); font-size: 36px; font-weight: 600; letter-spacing: -.01em; color: var(--oliva); }
+.header .fecha { font-size: 15px; color: var(--oliva-suave); }
+.tema-btn { color: var(--oliva); }
+html[data-tema="oscuro"] .header .titulo, html[data-tema="oscuro"] .tema-btn { color: var(--acento-claro); }
+
+/* Títulos de sección: Cormorant oliva con raya discontinua, sin punto */
+.label, #registro .ql-title { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--oliva); letter-spacing: 0;
+  padding-bottom: 10px; border-bottom: 1px dashed var(--linea); display: flex; align-items: baseline; gap: 10px; }
+html[data-tema="oscuro"] .label, html[data-tema="oscuro"] #registro .ql-title, html[data-tema="oscuro"] .header .titulo { color: var(--tinta); }
+html[data-tema="oscuro"] .header .fecha { color: var(--tinta); opacity: .85; }
+.label::before { display: none; }
+
+/* Registro rápido: el suplemento en grande, comida y baño debajo */
+.btn-grande { display: block; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)) 12px; min-height: 60px; padding: 0 var(--pad);
+  background: var(--oliva); color: var(--sobre-acento); font-size: 18px; font-weight: 700; text-align: center; border-radius: 0; transition: background .15s; }
+.btn-grande:active { background: var(--acento-oscuro); }
+.btn-grande.tomado { background: var(--salvia); }
+.fila-botones { display: flex; gap: 20px; }
+.btn-secundario { flex: 1; min-height: 48px; color: var(--oliva); font-weight: 600; font-size: 15px; background: none; border-radius: 0;
+  border-bottom: 2px solid var(--oliva); }
+html[data-tema="oscuro"] .btn-secundario { color: var(--tinta); border-color: var(--tinta); }
+
+/* Resumen calmado: tres números en fila */
+.resumen-calorias, .macros { display: flex; justify-content: space-between; gap: 12px; }
+.macros.dos { margin-top: 14px; justify-content: flex-start; gap: 40px; }
+.dato-resumen { text-align: center; flex: 1; }
+.macros.dos .dato-resumen { flex: none; text-align: left; }
+.dato-resumen .numero { display: block; font-size: 26px; font-weight: 700; color: var(--tinta); letter-spacing: -.01em; }
+.dato-resumen .numero small { font-size: 13px; font-weight: 500; }
+.dato-resumen .etiqueta { display: block; margin-top: 2px; font-size: 14px; color: var(--oliva); text-transform: uppercase; letter-spacing: 1px; }
+html[data-tema="oscuro"] .dato-resumen .etiqueta { color: var(--tinta); opacity: .85; }
+.card.resumen { background: none; color: var(--tinta); }
+.card.resumen .aprox { opacity: 1; margin-top: 10px; font-size: 14px; }
+
+/* Lidia: su franja en oliva muy clarito */
+.lidia .label { border-bottom: 0; padding-bottom: 0; }
+html[data-tema="oscuro"] .card.lidia .label, html[data-tema="oscuro"] .card.lidia[data-b] .label { color: var(--tinta); }
+.lidia-para { font-family: var(--font-ui); font-size: 15px; font-weight: 500; color: var(--tinta); }
+.lidia .voz { font-size: 16px; line-height: 1.5; }
+
+/* Barra de abajo y acciones en oliva, con letra blanca */
+.t-nav { background: var(--oliva); }
+.t-nav .t-tab { color: var(--sobre-acento); }
+.t-nav .t-tab.on { background: var(--sobre-acento); color: var(--oliva); }
+.boton, #registro .nu-confirmar, #registro .log-add-btn, #registro .extras-add { background: var(--oliva); color: var(--sobre-acento); }
+
 /* Campos a 16 px: así el iPhone no hace zoom solo al tocarlos y se puede hacer zoom con los dedos */
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea { font-size: 16px !important; }
 </style>
@@ -1001,14 +1063,16 @@ function sugerencia() {
    .filter(n => n.falta > 0).sort((a,b) => b.falta/b.meta - a.falta/a.meta);
   if(!necesidades.length) return {m: m.t, txt: pre + 'Hoy ya cubriste proteína, calcio y fibra. Come lo que te provoque.'};
 
-  const n = necesidades[0];
-  const porComida = n.falta / restantes;
-  const candidatos = nuAlimentos.filter(a => !a.lactosa && !NO_SUGERIR.includes(a.categoria) && a[n.k]!=null
+  // Lo que más falta primero; si ningún alimento lo aporta bien, pasa a lo siguiente
+  const opcionesPara = n => nuAlimentos.filter(a => !a.lactosa && !NO_SUGERIR.includes(a.categoria) && a[n.k]!=null
       && !(malHoy && a.categoria==='legumbre') && !(m.t==='la cena' && a.cafeina))
     .map(a => { const p = porcionDe(a); return {a, p, v: Number(a[n.k])*p.g/100, casa: enCasa.has(String(a.id))}; })
     .filter(c => c.v >= MINIMO_UTIL[n.k])
     .sort((x,y) => (y.casa-x.casa) || (y.v-x.v));
-  if(!candidatos.length) return null;
+  const n = necesidades.find(x => opcionesPara(x).length);
+  if(!n) return null;
+  const porComida = n.falta / restantes;
+  const candidatos = opcionesPara(n);
   const elegidos = candidatos.slice(0,2);
   const lista = elegidos.map(c => `${c.a.nombre.toLowerCase()} (${c.p.u}: ${r0(c.v)} ${n.u})`).join(' o ');
   const opciones = elegidos.every(c => c.casa) ? `De lo que tienes: ${lista}` : lista.charAt(0).toUpperCase() + lista.slice(1);
@@ -1291,10 +1355,9 @@ function mini(nombre, t, meta, unidad, color) {
   const pct = meta ? t.total/meta : 0;
   const pre = t.faltan ? '≥' : '';
   const ast = t.est ? '*' : '';
-  return `<div class="mini">
-    <svg viewBox="0 0 52 52">${arco(22, 6, '', pct, nombre).replace('class="arco ', `style="stroke:${color}" class="arco `)}</svg>
-    <div class="mini-num">${pre}${r0(t.total)}${ast}<span style="font-size:11px;font-weight:500;color:var(--muted)">${meta ? '/'+meta : ''}</span></div>
-    <div class="mini-nom">${nombre} · ${unidad}</div>
+  return `<div class="dato-resumen">
+    <span class="numero">${pre}${r0(t.total)}${ast}<small>${meta ? ' / '+meta : ''}</small></span>
+    <span class="etiqueta">${nombre} · ${unidad}</span>
   </div>`;
 }
 
@@ -1306,25 +1369,23 @@ function pintarHoy() {
   const texto = soloTexto(f);
   let h = '';
 
-  // Héroe: calorías (anillo externo) y proteína (interno)
+  h += htmlRapido(f);
+
+  // Resumen calmado: tres números en fila (antes, el anillo)
   if(perfil) {
-    const pk = t.kcal.total/perfil.kcal, pp = t.proteina.total/perfil.proteina_g;
-    h += `<div class="card heroe" id="heroe"><div class="label">Hoy</div>
-      <div class="heroe-fila">
-        <div class="anillos"><svg viewBox="0 0 168 168">${arco(74, 14, 'kcal', pk)}${arco(52, 12, 'prot', pp)}</svg>
-          <div class="anillos-centro"><div class="num-grande">${t.kcal.faltan?'≥':''}<span id="num-kcal">0</span>${t.kcal.est?'*':''}</div><div class="num-sub">de ${perfil.kcal} kcal</div></div>
-        </div>
-        <div class="leyenda">
-          <div><span class="punto" style="background:var(--terra)"></span>Calorías<b>${t.n ? Math.max(0, r0(perfil.kcal - t.kcal.total)) : perfil.kcal}</b>quedan</div>
-          <div><span class="punto" style="background:var(--detalle)"></span>Proteína<b>${t.proteina.faltan?'≥':''}${r0(t.proteina.total)}${t.proteina.est?'*':''} g</b>de ${perfil.proteina_g} g</div>
-        </div>
+    h += `<div class="card resumen" id="heroe"><div class="label">Hoy</div>
+      <div class="resumen-calorias">
+        <div class="dato-resumen"><span class="numero">${t.kcal.faltan?'≥':''}<span id="num-kcal">0</span>${t.kcal.est?'*':''}</span><span class="etiqueta">kcal</span></div>
+        <div class="dato-resumen"><span class="numero">${t.n ? Math.max(0, r0(perfil.kcal - t.kcal.total)) : perfil.kcal}</span><span class="etiqueta">quedan</span></div>
+        <div class="dato-resumen"><span class="numero">${t.proteina.faltan?'≥':''}${r0(t.proteina.total)}${t.proteina.est?'*':''}<small> / ${perfil.proteina_g} g</small></span><span class="etiqueta">proteína</span></div>
       </div>
+      <div class="nota">Tu meta: ${perfil.kcal} kcal.</div>
       ${NUTRIENTES.some(c => t[c].est) ? '<div class="aprox">Los números con * son estimados por IA (texto o foto) o de platos de restaurante.</div>' : ''}
     </div>`;
   }
 
   const sg = sugerencia();
-  if(sg) h += `<div class="card ahora"><div class="label">✨ Para ${esc(sg.m)}</div><div class="voz">${esc(sg.txt)}</div></div>`;
+  if(sg) h += `<div class="card ahora lidia"><div class="label">Lidia <span class="lidia-para">para ${esc(sg.m)}</span></div><div class="voz">${esc(sg.txt)}</div></div>`;
 
   if(!t.n) {
     // Sin registro no se juzga: se pregunta.
@@ -1401,6 +1462,38 @@ function pintarHoy() {
 const NUT_CAMPOS = [['kcal','kcal'], ['proteina','proteína g'], ['carbo','carbos g'], ['grasa','grasa g'], ['fibra','fibra g'], ['calcio_mg','calcio mg'], ['vitd_ui','vit D UI'], ['magnesio_mg','magnesio mg']];
 const horaAhora = () => { const d = new Date(); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
 
+// ── Registro rápido: el suplemento marcado como "botón rápido" en grande, y comida y baño ──
+function htmlRapido(f) {
+  const sp = suplementos.find(x => x.rapido);
+  let h = `<div class="card rapido"><div class="label">Registro rápido</div>`;
+  if(sp) {
+    const tm = tomas.filter(x => x.fecha===f && x.suplemento_id===sp.id);
+    const ult = tm[tm.length-1];
+    h += `<button class="btn-grande${ult ? ' tomado' : ''}" onclick="supTomar('${sp.id}')">${ult ? '✓ ' : ''}${esc(sp.nombre)}${ult ? ` · ${ult.hora}` : ''}</button>`;
+  }
+  h += `<div class="fila-botones">
+      <button class="btn-secundario" onclick="irAComida()">Comida</button>
+      <button class="btn-secundario" onclick="banoRapido()">Baño</button>
+    </div></div>`;
+  return h;
+}
+
+// Comida: baja al registro y deja el cursor en la primera comida que falta
+function irAComida() {
+  const reg = document.getElementById('registro');
+  if(!reg) return;
+  reg.scrollIntoView({behavior: 'smooth', block: 'start'});
+  const abierta = [0,1,2].map(i => document.getElementById(`comida-${i}`)).find(el => el && !el.classList.contains('hecha') && !el.classList.contains('omitida') && !el.classList.contains('bloqueada'));
+  const campo = abierta && abierta.querySelector('.comida-texto');
+  if(campo) setTimeout(() => campo.focus({preventScroll: true}), 450);
+}
+
+// Baño: un toque lo anota con la hora; tipo y molestias se afinan abajo, si quieres
+async function banoRapido() {
+  await registrarBano();
+  avisar('Baño anotado');
+}
+
 function htmlSuplementos(f) {
   if(!suplementos.length && !supEditando) return `<div class="card"><div class="label">💊 Suplementos</div>
     <button class="boton" style="margin-top:0" onclick="supAgregar()">+ Agregar suplemento</button></div>`;
@@ -1421,6 +1514,7 @@ function htmlSuplementos(f) {
         <div class="campo"><span>Marca</span><input value="${esc(sp.marca||'')}" onchange="supCampo('${sp.id}','marca',this.value.trim()||null)"></div>
         <div class="campo"><span>Dosis</span><input value="${esc(sp.dosis||'')}" onchange="supCampo('${sp.id}','dosis',this.value.trim()||null)"></div>
         <div class="campo"><span>Horario</span><input value="${esc(sp.horario||'')}" placeholder="ej. mañana" onchange="supCampo('${sp.id}','horario',this.value.trim()||null)"></div>
+        <div class="campo"><span>Botón rápido</span><select onchange="supRapido('${sp.id}', this.value==='si')"><option value="no"${!sp.rapido?' selected':''}>no</option><option value="si"${sp.rapido?' selected':''}>sí, arriba en grande</option></select></div>
         <div class="campo"><span>¿Es diario?</span><select onchange="supCampo('${sp.id}','diario',this.value==='si')"><option value="si"${sp.diario?' selected':''}>sí</option><option value="no"${!sp.diario?' selected':''}>a veces</option></select></div>
         <div class="nota" style="margin:6px 0 2px">Lo que aporta por dosis (vacío = no aporta · ? = aporta pero no sé cuánto)</div>
         <div class="metas">${NUT_CAMPOS.map(([c,t]) => `<label class="meta-c"><input class="sup-num" inputmode="decimal" value="${(c in n) ? (n[c]==null ? '?' : n[c]) : ''}" onchange="supNutriente('${sp.id}','${c}',this.value)"><span>${t}</span></label>`).join('')}</div>
@@ -1446,6 +1540,17 @@ async function supTomar(id) {
       const r = await sb('suplementos_tomas','POST',fila);
       if(r && r[0]) Object.assign(fila, r[0]);
     }
+  } catch(e) { console.error(e); alert('No se pudo guardar. Revisa la conexión.'); }
+}
+
+// Sólo uno a la vez sale grande arriba
+async function supRapido(id, si) {
+  const antes = suplementos.filter(x => x.rapido && x.id!==id);
+  suplementos.forEach(x => { x.rapido = si ? x.id===id : (x.id===id ? false : x.rapido); });
+  pintarHoy();
+  try {
+    if(si) for(const x of antes) await sb('suplementos','PATCH',{rapido: false},`?id=eq.${x.id}`);
+    await sb('suplementos','PATCH',{rapido: si},`?id=eq.${id}`);
   } catch(e) { console.error(e); alert('No se pudo guardar. Revisa la conexión.'); }
 }
 
@@ -1574,7 +1679,7 @@ function pintarSemana() {
   const dias = diasSemana();
   let h = '';
   const c = coach();
-  if(c) h += `<div class="card ahora"><div class="label">💬 Esta semana</div><div class="voz">${esc(c.txt)}</div></div>`;
+  if(c) h += `<div class="card ahora lidia"><div class="label">Lidia <span class="lidia-para">esta semana</span></div><div class="voz">${esc(c.txt)}</div></div>`;
 
   if(perfil) {
     const max = Math.max(perfil.kcal*1.15, ...dias.map(f => totalesDia(f).kcal.total));
@@ -2802,7 +2907,7 @@ async function init() {
 
 
 init();
-Tierra.fluir({ en: '#hoy-cont, #registro, #tab-semana, #tab-despensa, #desp-listas, #tab-perfil', hijos: '.card, .meal-card, .log-card', ritmo: ['', 'a', 'b'], fuerte: '.heroe' });
+Tierra.fluir({ en: '#hoy-cont, #registro, #tab-semana, #tab-despensa, #desp-listas, #tab-perfil', hijos: '.card, .meal-card, .log-card', ritmo: ['', 'a'], fuerte: '.lidia' });
 </script>
 </body>
 </html>

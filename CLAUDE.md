@@ -42,13 +42,13 @@ Se enlaza con `<link rel="stylesheet" href="tierra.css?v=1">` y `<script src="ti
   - **Fondo vivo:** dos capas de manchas que derivan despacio (solo `transform`, `html::before/::after`; `--f1..--f4`, `--f-dur-a/b`, `--d-*`); la cabecera y la franja fuerte llevan manchas propias por dentro. Se detienen con `prefers-reduced-motion`.
   - **Cada app tiene su formato:** Nova, ondas suaves y títulos cursivos con subrayado ondulado ("Nova" es la etiqueta chiquita, el título es "Hola, Laura"); Nutri, bordes en diagonal, títulos en negrita con punto neón, manchas más vivas y barra de abajo neón de borde a borde; Mi Sistema, borde rasgado como hoja de cuaderno, manchas muy lentas, noche en café cálido claro (`body.night` pone `--tinta` crema); Casa, franjas rectas de tablero, manchas que corren en horizontal; Mía y Dorito, bordes de nubecitas, cada tramo empieza en su título.
   - **Pruebas:** que no quede ninguna caja (radio ≠ 0 con fondo, borde o sombra), toques de 44 px, cero emojis, sin scroll horizontal.
-- **Colores — una paleta por app:** **Nova** terra, **Nutri** verde neón (`#1FD47A`, texto oscuro encima; es su color, no se apaga a salvia), **Mi Sistema** marrón con dorado, **Casa** dorado, **Mía** salvia y **Dorito** terra. Se elige con `<html data-app="…">` (y `data-gato` en Mía y Dorito) y los tokens `--acento`, `--acento-oscuro`, `--acento-claro`, `--acento-suave`, `--acento-texto`, `--sobre-acento` y `--detalle` de `tierra.css`; `--terra` y sus variantes siguen a `--acento`. Salvia = hecho, alerta = solo "hace X días". Sin azul, lavanda ni violeta.
+- **Colores — una paleta por app:** **Nova** terra, **Nutri** verde oliva (`#6B7A4F`, letra blanca encima; desde el 3 dic 2026, antes neón), **Mi Sistema** marrón con dorado, **Casa** dorado, **Mía** salvia y **Dorito** terra. Se elige con `<html data-app="…">` (y `data-gato` en Mía y Dorito) y los tokens `--acento`, `--acento-oscuro`, `--acento-claro`, `--acento-suave`, `--acento-texto`, `--sobre-acento` y `--detalle` de `tierra.css`; `--terra` y sus variantes siguen a `--acento`. Salvia = hecho, alerta = solo "hace X días". Sin azul, lavanda ni violeta.
 - **Letras:** Cormorant Garamond 600 solo para saludo, nombre de app, títulos grandes y citas; DM Sans para todo lo demás (no Inter). Texto terra pequeño usa `--terra-texto`.
-- **Forma y jerarquía (escala de letras, ajustada el 18 nov 2026 a más compacta):** título principal de página **36 px** (Cormorant en Nova y Mi Sistema; DM Sans en negrita en Casa; Mía y Dorito con su nombre), títulos de sección **22 px**, texto normal **15 px** (campos 16 px, para que el iPhone no haga zoom), número grande del anillo de Nutri **48 px** (el anillo mide 200 px para que quepan 4 cifras), etiquetas chicas 14 px o más. "Nova" es una etiqueta de 18 px y el título es "Hola, Laura". Sin tarjetas ni sombras, 24 px de margen lateral, toques de 44 px mínimo.
+- **Forma y jerarquía (escala de letras, ajustada el 18 nov 2026 a más compacta):** título principal de página **36 px** (Cormorant en Nova y Mi Sistema; DM Sans en negrita en Casa; Mía y Dorito con su nombre), títulos de sección **22 px**, texto normal **15 px** (campos 16 px, para que el iPhone no haga zoom), números del resumen de Nutri **26 px** (sin anillo desde el 3 dic 2026), etiquetas chicas 14 px o más. "Nova" es una etiqueta de 18 px y el título es "Hola, Laura". Sin tarjetas ni sombras, 24 px de margen lateral, toques de 44 px mínimo.
 - **Iconos, cero emojis en pantalla:** `tierra.js` cambia cada emoji o símbolo por un icono de línea (trazos de Lucide, licencia ISC, dentro de `tierra.css`). El carácter original queda dentro, oculto, así que los datos guardados y la lógica no cambian. Iconos a mano: `<i class="t-ico t-ico-nombre"></i>`. Un emoji nuevo necesita su línea `.t-emo[data-e="…"]` en `tierra.css`; si no la tiene, no se ve.
 - **Marca de Nutri:** aguacate ilustrado (`aguacate.svg`). Iconos del iPhone: los de Laura, planos de un color por app (`icono-*.png`; Mía y Dorito usa `icono-180/192/512.png`).
 - **Sin gamificación:** ni rachas, fuegos, puntos, confeti ni celebraciones.
-- **Movimiento (Paso 3):** toque 150 ms, aparición 250 ms, sin rebote; respeta `prefers-reduced-motion`. `tierra.js` expone `Tierra.entra(el)` (al cambiar de pantalla las secciones suben una tras otra; solo al navegar, nunca al refrescar datos), `Tierra.vivo(fn, ms)` (la app se actualiza sola al volver a ella y cada cierto tiempo, nunca mientras se escribe) `Tierra.version(ocupado)` (si se publica una versión nueva, la app abierta se recarga sola al volver a ella, solo si nada está en uso: sin escribir, sin formulario abierto ni guardado pendiente; máximo una vez por minuto) y hunde un poco lo que se toca y no es botón. Marcar algo como hecho: el círculo se llena y la palomita se traza (`.t-hecho-nuevo`, una sola vez). Los anillos de Nutri se llenan desde cero al entrar a Hoy. Ni confeti, ni rachas, ni celebraciones.
+- **Movimiento (Paso 3):** toque 150 ms, aparición 250 ms, sin rebote; respeta `prefers-reduced-motion`. `tierra.js` expone `Tierra.entra(el)` (al cambiar de pantalla las secciones suben una tras otra; solo al navegar, nunca al refrescar datos), `Tierra.vivo(fn, ms)` (la app se actualiza sola al volver a ella y cada cierto tiempo, nunca mientras se escribe) `Tierra.version(ocupado)` (si se publica una versión nueva, la app abierta se recarga sola al volver a ella, solo si nada está en uso: sin escribir, sin formulario abierto ni guardado pendiente; máximo una vez por minuto) y hunde un poco lo que se toca y no es botón. Marcar algo como hecho: el círculo se llena y la palomita se traza (`.t-hecho-nuevo`, una sola vez). Ni confeti, ni rachas, ni celebraciones.
 - **Capturas de prueba (Playwright):** solo en `~/Library/Caches/playwright-mcp-output`, nunca dentro del repo (pueden mostrar datos de salud y el repo es público).
 
 ## Supabase (compartido)
@@ -175,25 +175,26 @@ Si alguna falla, rediseñar:
 App de nutrición. Mismo stack que Mi Sistema. Perfil, metas y contexto de salud:
 `nutri_perfil` y `contexto_privado`.
 
-**Aspecto: Nutri es de la familia Tierra, pero con su propio color** (decisión de Laura, 18 nov 2026):
-usa `tierra.css`, DM Sans + Cormorant Garamond y la barra de abajo `.t-nav` (flotante y neón),
-y su verde neón (`--acento #1FD47A`, con texto oscuro encima) es su identidad; no se apaga a
-salvia. Las secciones van en menta y limón pálidos, la tarjeta de Hoy en neón con anillos en
-tinta y blanco. Se fueron Outfit / Plus Jakarta Sans y el confeti. Sin gamificación en ninguna
-app. El resto de reglas de Mi Sistema sigue aplicando (nada obligatorio, sin registro no se
-juzga, lenguaje de Laura).
+**Aspecto: Nutri es de la familia Tierra, calmada y en verde oliva** (diseño de Laura, 3 dic 2026;
+reemplaza al neón del 18 nov): usa `tierra.css`, Cormorant Garamond en oliva para títulos con raya
+discontinua, DM Sans para el resto, fondo crema `#F7F4EB`, franjas en crema `--p-crema` y la de
+Lidia en oliva clarito `--p-oliva` (franja fuerte). Sin cajas, como todas las apps.
+Hoy, de arriba a abajo: **Registro rápido** (el suplemento marcado como `rapido` en grande, de
+borde a borde; debajo Comida y Baño), **resumen calmado** (kcal · quedan · proteína en números,
+sin anillo), **Lidia** (la sugerencia del momento) y lo demás.
+**La IA de Nutri se llama Lidia** (un solo nombre: sugerencia, coach semanal y lo que diga la IA).
+El nombre de un suplemento nunca va escrito en el código (repo público): sale de la base.
+Sin gamificación en ninguna app. El resto de reglas de Mi Sistema sigue aplicando (nada
+obligatorio, sin registro no se juzga, lenguaje de Laura).
 
 ## Reparto con Mi Sistema
 
-- **Mi Sistema registra**: cada comida (y "Algo de más") con buscador sobre
-  `nutri_alimentos` + porciones caseras + escáner (Open Food Facts) →
-  `comidas_items`. El texto libre queda de respaldo y Nutri lo marca "aprox".
-  Digestión 👍😐👎 + síntoma → `comidas_digestion`. Tarjeta 🚽 Baño → `banos`.
-- **Nutri no registra comidas**: lee lo de Mi Sistema y hace análisis, detonantes,
-  plan semanal, despensa, compras y coach.
-  Excepción aprobada por Laura (22 oct 2026): los **suplementos** se configuran y se
-  marcan como tomados en Nutri (`suplementos`, `suplementos_tomas`); no son comidas y
-  no se anotan en otro lado. Suman a los anillos.
+- **Nutri registra** (desde el 17 nov 2026): cada comida y "Algo de más" con buscador
+  sobre `nutri_alimentos` + porciones caseras, foto o texto leídos por Lidia →
+  `comidas_items`; digestión 👍😐👎 + síntoma → `comidas_digestion`; baño → `banos`;
+  suplementos → `suplementos_tomas`. Mi Sistema sólo los lee y conserva un acceso de un
+  toque a Nutri (ver "Quién escribe qué" en Supabase).
+- Nutri además hace análisis, detonantes, plan semanal, despensa, compras y coach.
 
 ## Se queda del original
 
@@ -209,7 +210,7 @@ juzga, lenguaje de Laura).
 - Los totales **siempre** cuadran con el objetivo (se calcula, no se estima).
 - Nada de resultados inventados: si no hay dato, no se muestra.
   Excepción aprobada por Laura (22 oct 2026): lo que estima la IA (texto libre o foto,
-  `origen` texto/foto) y los platos de restaurante SÍ suman a los anillos, siempre
+  `origen` texto/foto) y los platos de restaurante SÍ suman al resumen de Hoy, siempre
   marcados con * y la leyenda "estimados por IA". Un dato desconocido sigue siendo null
   (se muestra con ≥), nunca un número inventado.
 - Sin registro no se juzga: se pregunta.

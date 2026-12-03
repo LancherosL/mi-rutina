@@ -105,7 +105,7 @@
   --sombra-banda:   0 14px 32px -14px color-mix(in srgb, var(--acento-oscuro) 55%, transparent);
 }
 html[data-app="nova"]       { --acento:#B85C35; --acento-oscuro:#9A4A28; --acento-claro:#D07A4E; --acento-suave:rgba(184,92,53,.12); --acento-texto:#9A4A28; }
-html[data-app="nutri"]      { --acento:#1FD47A; --acento-oscuro:#0FA95E; --acento-claro:#4BF09A; --acento-suave:rgba(31,212,122,.18); --acento-texto:#0A6B3B; --sobre-acento:#0E1A12; }
+html[data-app="nutri"]      { --acento:#6B7A4F; --acento-oscuro:#56633F; --acento-claro:#8A9A6B; --acento-suave:rgba(107,122,79,.14); --acento-texto:#56633F; --sobre-acento:#FFFFFF; }
 html[data-app="mi-sistema"] { --acento:#6B4630; --acento-oscuro:#4E3322; --acento-claro:#C9A24B; --acento-suave:rgba(107,70,48,.10);  --acento-texto:#6B4630; }
 html[data-app="casa"]       { --acento:#8A6522; --acento-oscuro:#6F5019; --acento-claro:#C9A24B; --acento-suave:rgba(166,124,46,.16); --acento-texto:#6F5019; }
 html[data-app="gatos"]      { --acento:#4F7A58; --acento-oscuro:#3E6247; --acento-claro:#8AB197; --acento-suave:rgba(79,122,88,.13);  --acento-texto:#3E6247; }
@@ -121,6 +121,8 @@ html[data-app="gatos"][data-gato="dorito"] { --acento:#B85C35; --acento-oscuro:#
   --p-rosa:   #EDD8D2;   /* rosa tierra pastel, suave */
   --p-menta:  #E3F4E8;   /* Nutri: menta pálida (acompaña a su verde neón) */
   --p-limon:  #F5F0CB;   /* Nutri: limón pálido */
+  --p-oliva:  #E8EBE2;   /* Nutri: oliva muy clarito (la franja de Lidia) */
+  --p-crema:  #EFEADC;   /* Nutri: crema un tono más hondo que el papel */
   --capa:     rgba(255, 253, 249, .66);   /* lo que va sobre un pastel: botones, campos, subcajas */
   --linea:    rgba(33, 26, 19, .26);      /* rayas de lista y subrayados, a mano */
   --grano-op: .5;
@@ -134,6 +136,8 @@ html[data-app="gatos"][data-gato="dorito"] { --acento:#B85C35; --acento-oscuro:#
 html[data-tema="oscuro"], body.night {
   --p-menta:  #5B7A64;
   --p-limon:  #86803F;
+  --p-oliva:  #5E6A4A;
+  --p-crema:  #6E6452;
   --p-terra:  #81594A;
   --p-salvia: #657967;
   --p-dorado: #8A7240;
@@ -155,7 +159,7 @@ html[data-tema="oscuro"], body.night {
 } }
 /* Qué pastel va primero en cada app (después siguen los otros, en ronda) */
 html[data-app="nova"]       { --p1: var(--p-terra);  --p2: var(--p-dorado); --p3: var(--p-terra);  --p4: var(--p-dorado); }
-html[data-app="nutri"]      { --p1: var(--p-menta);  --p2: var(--p-limon);  --p3: var(--p-menta);  --p4: var(--p-limon); }
+html[data-app="nutri"]      { --p1: var(--p-crema);  --p2: var(--p-oliva);  --p3: var(--p-crema);  --p4: var(--p-oliva); --papel: #F7F4EB; }
 html[data-app="mi-sistema"] { --p1: var(--p-dorado); --p2: var(--p-rosa);   --p3: var(--p-dorado); --p4: var(--p-rosa); }
 html[data-app="casa"]       { --p1: var(--p-dorado); --p2: var(--p-salvia); --p3: var(--p-dorado); --p4: var(--p-salvia); }
 html[data-app="gatos"]      { --p1: var(--p-salvia); --p2: var(--p-rosa);   --p3: var(--p-salvia); --p4: var(--p-rosa); }
