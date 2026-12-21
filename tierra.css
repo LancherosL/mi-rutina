@@ -6,16 +6,16 @@
    propio <style> y apunta sus variables a estos tokens. Editar, no versionar.
 
    Regla 60-30-10: 60 % papel · 30 % tarjeta + beige · 10 % UN solo acento.
-   Sin azul, sin lavanda, sin violeta, sin verde neón.
+   Cada app con su paleta (18 dic 2026: Mi Sistema en azules, Nova en rosas con azul eléctrico). Sin verde neón.
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* Letras: las que ya eligió Laura. Si no cargan, entra Georgia / el sistema. */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap');
 
 :root {
   /* ── Colores · modo claro ── */
-  --papel:          #FAF5EA;   /* fondo de página */
-  --tarjeta:        #FFFDF9;   /* tarjetas, 30 % */
+  --papel:          #FAF5EA;   /* fondo de página por defecto: cada app lo cambia por su pastel (ver “Fondo de cada app”) */
+  --tarjeta:        #FFFDF9;   /* por defecto; cada app lo cambia por su pastel */
   --beige:          #EDE6D6;   /* superficie secundaria, parte del 30 % */
   --tinta:          #211A13;   /* texto principal */
   --muted:          #3F342A;   /* texto secundario: tinta suave, café oscuro, nunca gris */
@@ -49,19 +49,20 @@
   --dorado-claro:   #C9A24B;
 
   /* ── Letras ── */
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-ui:      "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-display: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;   /* títulos, saludo, nombre de app */
+  --font-ui:      "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono:    "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;   /* números, horas, conteos, etiquetas chicas */
 
   /* Escala móvil, base 390 px */
-  --fs-nombre-app:   36px;   /* Nova, Nutri · Cormorant 600 */
-  --fs-saludo:       36px;   /* Hola, Laura. · Cormorant 600 · tracking -0.025em */
-  --fs-titulo-pag:   32px;   /* DM Sans 700 · tracking -0.02em */
-  --fs-titulo-tarj:  22px;   /* DM Sans 600 · tracking -0.01em */
-  --fs-etiqueta:     12px;   /* DM Sans 600 · MAYÚSCULAS · 1.2 px */
-  --fs-cuerpo:       15px;   /* 1.5 · DM Sans 400 */
+  --fs-nombre-app:   36px;   /* Nova, Nutri · Instrument Sans 600 */
+  --fs-saludo:       36px;   /* Hola, Laura. · Instrument Sans 600 · tracking -0.025em */
+  --fs-titulo-pag:   32px;   /* Geist 700 · tracking -0.02em */
+  --fs-titulo-tarj:  22px;   /* Geist 600 · tracking -0.01em */
+  --fs-etiqueta:     12px;   /* Geist Mono 500 · MAYÚSCULAS · 1.2 px */
+  --fs-cuerpo:       15px;   /* 1.5 · Geist 400 */
   --fs-dosis:        15px;   /* semibold terra */
   --fs-meta:         14px;   /* 20 px de alto de línea · muted */
-  --fs-numero:       48px;   /* DM Sans 600 tabular */
+  --fs-numero:       48px;   /* Geist Mono 500 */
 
   /* ── Forma ── */
   --r-tarjeta: 24px;
@@ -104,9 +105,9 @@
   --detalle:        #A67C2E;   /* segundo tono de cada paleta (dorado) */
   --sombra-banda:   0 14px 32px -14px color-mix(in srgb, var(--acento-oscuro) 55%, transparent);
 }
-html[data-app="nova"]       { --acento:#B85C35; --acento-oscuro:#9A4A28; --acento-claro:#D07A4E; --acento-suave:rgba(184,92,53,.12); --acento-texto:#9A4A28; }
-html[data-app="nutri"]      { --acento:#6B7A4F; --acento-oscuro:#56633F; --acento-claro:#8A9A6B; --acento-suave:rgba(107,122,79,.14); --acento-texto:#56633F; --sobre-acento:#FFFFFF; }
-html[data-app="mi-sistema"] { --acento:#6B4630; --acento-oscuro:#4E3322; --acento-claro:#C9A24B; --acento-suave:rgba(107,70,48,.10);  --acento-texto:#6B4630; }
+html[data-app="nova"]       { --acento:#8C3B5E; --acento-oscuro:#6E2C49; --acento-claro:#C77A9B; --acento-suave:rgba(140,59,94,.12); --acento-texto:#8C3B5E; --detalle:#1F3BC0; }   /* rosa ciruela · azul eléctrico (18 dic 2026) */
+html[data-app="nutri"]      { --acento:#6B7A4F; --acento-oscuro:#56633F; --acento-claro:#8A9A6B; --acento-suave:rgba(107,122,79,.14); --acento-texto:#4B5736; --sobre-acento:#FFFFFF; --detalle:#9E3442; }   /* oliva · rosa sandía (18 dic 2026) */
+html[data-app="mi-sistema"] { --acento:#1F3F9A; --acento-oscuro:#172F75; --acento-claro:#8FA7E8; --acento-suave:rgba(31,63,154,.10);  --acento-texto:#1F3F9A; --detalle:#A82618; }   /* azul egipcio · escarlata (18 dic 2026) */
 html[data-app="casa"]       { --acento:#8A6522; --acento-oscuro:#6F5019; --acento-claro:#C9A24B; --acento-suave:rgba(166,124,46,.16); --acento-texto:#6F5019; }
 html[data-app="gatos"]      { --acento:#4F7A58; --acento-oscuro:#3E6247; --acento-claro:#8AB197; --acento-suave:rgba(79,122,88,.13);  --acento-texto:#3E6247; }
 html[data-app="gatos"][data-gato="dorito"] { --acento:#B85C35; --acento-oscuro:#9A4A28; --acento-claro:#D07A4E; --acento-suave:rgba(184,92,53,.12); --acento-texto:#9A4A28; }
@@ -162,11 +163,28 @@ html[data-tema="oscuro"], body.night {
 } }
 /* Qué pastel va primero en cada app (después siguen los otros, en ronda) */
 html[data-app="nova"]       { --p1: var(--p-terra);  --p2: var(--p-dorado); --p3: var(--p-terra);  --p4: var(--p-dorado); }
-html[data-app="nutri"]      { --p1: var(--p-crema);  --p2: var(--p-oliva);  --p3: var(--p-crema);  --p4: var(--p-oliva); --papel: #F7F4EB; }
+html[data-app="nutri"]      { --p1: var(--p-crema);  --p2: var(--p-oliva);  --p3: var(--p-crema);  --p4: var(--p-oliva); }
 html[data-app="mi-sistema"] { --p1: var(--p-dorado); --p2: var(--p-rosa);   --p3: var(--p-dorado); --p4: var(--p-rosa); }
 html[data-app="casa"]       { --p1: var(--p-dorado); --p2: var(--p-salvia); --p3: var(--p-dorado); --p4: var(--p-salvia); }
 html[data-app="gatos"]      { --p1: var(--p-salvia); --p2: var(--p-rosa);   --p3: var(--p-salvia); --p4: var(--p-rosa); }
 html[data-app="gatos"][data-gato="dorito"] { --p1: var(--p-terra); --p2: var(--p-dorado); --p3: var(--p-terra); --p4: var(--p-dorado); }
+
+/* ═══════════ Fondo de cada app: su pastel, plano (17 dic 2026) ═══════════
+   Sin crema, sin degradados, sin manchas en el fondo. --papel es el fondo de la página y --tarjeta lo que antes
+   iba en blanco crema (botones secundarios, pastillas, barra de abajo): los dos llevan el pastel de la app.
+   --hondo-a / --hondo-b: el mismo pastel, un tono más hondo, para las franjas (--banda-a / --banda-b).
+   Selector de peso bajo ([data-app] solo) para que el modo oscuro de cada app (:root …) lo pise sin pelear. */
+[data-app="nova"]       { --papel: #F8DCE2; --tarjeta: #F8DCE2; --hondo-a: #F1CBD4; --hondo-b: #EABDC8; }   /* rosa flamenco claro */
+[data-app="nutri"]      { --papel: #EFE3CC; --tarjeta: #EFE3CC; --hondo-a: #E7D8BC; --hondo-b: #DECDAB; }   /* arena suave */
+[data-app="mi-sistema"] { --papel: #E4EAEE; --tarjeta: #E4EAEE; --hondo-a: #D7DFE5; --hondo-b: #C9D3DC; }   /* azul piedra muy claro */
+[data-app="casa"]       { --papel: #F7EFD6; --tarjeta: #F7EFD6; --hondo-a: #EFE2BB; --hondo-b: #E8D8AA; }
+[data-app="gatos"]      { --papel: #DDE8D9; --tarjeta: #DDE8D9; --hondo-a: #CEDEC8; --hondo-b: #C2D5BB; }
+[data-app="gatos"][data-gato="dorito"] { --papel: #F3DFD2; --tarjeta: #F3DFD2; --hondo-a: #ECCDBA; --hondo-b: #E7C4AE; }
+/* Cada app apunta sus franjas a estos tonos (--banda-a: var(--hondo-a)); de noche vuelven a sus pasteles oscuros. */
+
+/* Noche de Mi Sistema: azul noche profundo, no café ni negro (18 dic 2026). Lee los mismos tokens de noche. */
+html[data-app="mi-sistema"] { --fondo-oscuro: #1E2A44; --superficie: #2A3858; --superficie-2: #34446A; --borde-oscuro: #4A5B82; --muted-oscuro: #E6ECF7; }
+html[data-app="mi-sistema"] body.night { --p-dorado: #2A3A5C; --p-rosa: #34466C; --detalle: #F08A7A; }
 
 /* Mi Sistema cambia de noche con una clase en <body>: ahí hay que volver a leer los pasteles (ya oscuros) */
 html[data-app="mi-sistema"] body.night { --p1: var(--p-dorado); --p2: var(--p-rosa); --p3: var(--p-dorado); --p4: var(--p-rosa); }
@@ -179,7 +197,7 @@ body::before {
 
 /* Título de sección a mano: cursiva grande con subrayado ondulado */
 .t-rotulo {
-  font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 26px; line-height: 1.1; letter-spacing: -.01em;
+  font-family: var(--font-display); font-style: normal; font-weight: 600; font-size: 26px; line-height: 1.1; letter-spacing: -.01em;
   text-transform: none; color: var(--tinta); padding-bottom: 14px; margin-bottom: 14px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='10' viewBox='0 0 72 10'%3E%3Cpath d='M2 6 C8 1 14 1 20 5 S32 9 38 5 S50 1 56 5 S66 8 70 4' fill='none' stroke='%23211A13' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 72px 10px no-repeat;
 }
@@ -218,11 +236,11 @@ body { font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; -
 /* Letras */
 .t-display  { font-family: var(--font-display); font-weight: 600; letter-spacing: -.025em; line-height: 1.04; }
 .t-saludo   { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-saludo); letter-spacing: -.025em; line-height: 1.02; }
-.t-cita     { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 22px; line-height: 1.3; }
+.t-cita     { font-family: var(--font-display); font-style: normal; font-weight: 400; font-size: 22px; line-height: 1.3; }
 .t-titulo   { font-family: var(--font-ui); font-weight: 700; font-size: var(--fs-titulo-pag); letter-spacing: -.01em; line-height: 1.15; }
-.t-etiqueta { font-family: var(--font-ui); font-weight: 600; font-size: var(--fs-etiqueta); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+.t-etiqueta { font-family: var(--font-mono); font-weight: 600; font-size: var(--fs-etiqueta); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
 .t-meta     { font-size: var(--fs-meta); line-height: 20px; color: var(--muted); }
-.t-numero   { font-weight: 600; font-size: var(--fs-numero); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.t-numero   { font-family: var(--font-mono); font-weight: 500; font-size: var(--fs-numero); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 
 /* Tarjeta */
 .t-tarjeta {
@@ -378,6 +396,7 @@ body { font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; -
   --i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8' /%3E %3Cpath d='m21 21-4.3-4.3' /%3E%3C/svg%3E");
   --i-shopping-basket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 11-1 9' /%3E %3Cpath d='m19 11-4-7' /%3E %3Cpath d='M2 11h20' /%3E %3Cpath d='m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4' /%3E %3Cpath d='M4.5 15.5h15' /%3E %3Cpath d='m5 11 4-7' /%3E %3Cpath d='m9 11 1 9' /%3E%3C/svg%3E");
   --i-shopping-cart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='21' r='1' /%3E %3Ccircle cx='19' cy='21' r='1' /%3E %3Cpath d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12' /%3E%3C/svg%3E");
+  --i-shovel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.56 4.56a1.5 1.5 0 0 1 0 2.122l-.47.47a3 3 0 0 1-4.212-.03 3 3 0 0 1 0-4.243l.44-.44a1.5 1.5 0 0 1 2.121 0z' /%3E %3Cpath d='M3 22a1 1 0 0 1-1-1v-3.586a1 1 0 0 1 .293-.707l3.355-3.355a1.205 1.205 0 0 1 1.704 0l3.296 3.296a1.205 1.205 0 0 1 0 1.704l-3.355 3.355a1 1 0 0 1-.707.293z' /%3E %3Cpath d='m9 15 7.879-7.878' /%3E%3C/svg%3E");
   --i-shower-head: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 4 2.5 2.5' /%3E %3Cpath d='M13.5 6.5a4.95 4.95 0 0 0-7 7' /%3E %3Cpath d='M15 5 5 15' /%3E %3Cpath d='M14 17v.01' /%3E %3Cpath d='M10 16v.01' /%3E %3Cpath d='M13 13v.01' /%3E %3Cpath d='M16 10v.01' /%3E %3Cpath d='M11 20v.01' /%3E %3Cpath d='M17 14v.01' /%3E %3Cpath d='M20 11v.01' /%3E%3C/svg%3E");
   --i-smile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10' /%3E %3Cpath d='M8 14s1.5 2 4 2 4-2 4-2' /%3E %3Cline x1='9' x2='9.01' y1='9' y2='9' /%3E %3Cline x1='15' x2='15.01' y1='9' y2='9' /%3E%3C/svg%3E");
   --i-sparkles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z' /%3E %3Cpath d='M20 3v4' /%3E %3Cpath d='M22 5h-4' /%3E %3Cpath d='M4 17v2' /%3E %3Cpath d='M5 18H3' /%3E%3C/svg%3E");
@@ -460,7 +479,7 @@ body { font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; -
 .t-emo[data-e="💬"] { --i: var(--i-message-circle); }
 .t-emo[data-e="🏃"] { --i: var(--i-person-standing); }
 .t-emo[data-e="🦷"] { --i: var(--i-smile); }
-.t-emo[data-e="🪮"] { --i: var(--i-brush); }
+.t-emo[data-e="🪮"] { --i: var(--i-cat); }   /* cepillar a las gatas: la gata, no un pincel (18 dic 2026) */
 .t-emo[data-e="✂"] { --i: var(--i-scissors); }
 .t-emo[data-e="⚠"] { --i: var(--i-triangle-alert); }
 .t-emo[data-e="🌟"] { --i: var(--i-star); }
@@ -480,7 +499,7 @@ body { font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; -
 .t-emo[data-e="📏"] { --i: var(--i-ruler); }
 .t-emo[data-e="🚿"] { --i: var(--i-shower-head); }
 .t-emo[data-e="🫙"] { --i: var(--i-container); }
-.t-emo[data-e="🧹"] { --i: var(--i-brush); }
+.t-emo[data-e="🧹"] { --i: var(--i-shovel); }   /* arenero: la pala (18 dic 2026) */
 .t-emo[data-e="🛒"] { --i: var(--i-shopping-cart); }
 .t-emo[data-e="🚇"] { --i: var(--i-train-front); }
 .t-emo[data-e="🏠"] { --i: var(--i-house); }
@@ -565,20 +584,9 @@ html[data-app="nutri"] { --onda-sup-a: url("data:image/svg+xml,%3Csvg xmlns='htt
 html[data-app="mi-sistema"] { --onda-sup-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 12.5 L7 13.1 L14 17.8 L21 17.4 L28 17.5 L35 18.5 L42 15 L49 15.1 L56 16.6 L63 19.8 L70 15.3 L77 13.2 L84 8.7 L91 12.1 L98 14.2 L105 9.1 L112 14.5 L119 19.6 L126 21 L133 21 L140 17.2 L147 11.9 L154 12.2 L161 7.4 L168 4 L175 4 L182 4 L189 4 L196 4 L203 7.8 L210 8 L217 9.5 L224 9.5 L231 11.3 L238 10.8 L245 8.4 L252 13.9 L259 19.3 L266 21 L273 21 L280 19 L287 16 L294 13.7 L301 8.9 L308 11.9 L315 10.8 L322 14.6 L329 13.3 L336 18.4 L343 21 L350 15.5 L357 12.3 L364 16.8 L371 16.5 L378 21 L385 19.9 L392 15.2 L399 16.6 L400 16.6 L400 26 L0 26 Z'/%3E%3C/svg%3E"); --onda-inf-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L400 0 L400 16.6 L399 16.6 L392 15.2 L385 19.9 L378 21 L371 16.5 L364 16.8 L357 12.3 L350 15.5 L343 21 L336 18.4 L329 13.3 L322 14.6 L315 10.8 L308 11.9 L301 8.9 L294 13.7 L287 16 L280 19 L273 21 L266 21 L259 19.3 L252 13.9 L245 8.4 L238 10.8 L231 11.3 L224 9.5 L217 9.5 L210 8 L203 7.8 L196 4 L189 4 L182 4 L175 4 L168 4 L161 7.4 L154 12.2 L147 11.9 L140 17.2 L133 21 L126 21 L119 19.6 L112 14.5 L105 9.1 L98 14.2 L91 12.1 L84 8.7 L77 13.2 L70 15.3 L63 19.8 L56 16.6 L49 15.1 L42 15 L35 18.5 L28 17.5 L21 17.4 L14 17.8 L7 13.1 L0 12.5 Z'/%3E%3C/svg%3E"); --onda-sup-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 11.4 L7 10.6 L14 10.1 L21 8.4 L28 8.5 L35 7.3 L42 4 L49 4 L56 4 L63 4 L70 4 L77 9.1 L84 8.9 L91 9.4 L98 14 L105 18.4 L112 19.2 L119 16.2 L126 16.4 L133 14.9 L140 19.9 L147 14.8 L154 13.4 L161 15.5 L168 16.6 L175 17.2 L182 20.1 L189 17.2 L196 21 L203 21 L210 15.9 L217 14.1 L224 12.6 L231 11.3 L238 11.7 L245 9 L252 10.6 L259 14.8 L266 19.5 L273 21 L280 17.9 L287 20.6 L294 21 L301 21 L308 21 L315 18.6 L322 21 L329 18.1 L336 18.7 L343 16.1 L350 16.5 L357 11.4 L364 9.3 L371 12.4 L378 9.8 L385 12.3 L392 15.6 L399 16.8 L400 16.8 L400 26 L0 26 Z'/%3E%3C/svg%3E"); --onda-inf-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L400 0 L400 16.8 L399 16.8 L392 15.6 L385 12.3 L378 9.8 L371 12.4 L364 9.3 L357 11.4 L350 16.5 L343 16.1 L336 18.7 L329 18.1 L322 21 L315 18.6 L308 21 L301 21 L294 21 L287 20.6 L280 17.9 L273 21 L266 19.5 L259 14.8 L252 10.6 L245 9 L238 11.7 L231 11.3 L224 12.6 L217 14.1 L210 15.9 L203 21 L196 21 L189 17.2 L182 20.1 L175 17.2 L168 16.6 L161 15.5 L154 13.4 L147 14.8 L140 19.9 L133 14.9 L126 16.4 L119 16.2 L112 19.2 L105 18.4 L98 14 L91 9.4 L84 8.9 L77 9.1 L70 4 L63 4 L56 4 L49 4 L42 4 L35 7.3 L28 8.5 L21 8.4 L14 10.1 L7 10.6 L0 11.4 Z'/%3E%3C/svg%3E"); }
 html[data-app="gatos"] { --onda-sup-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 22 L3 14.9 L6 12.3 L9 10.5 L12 9.2 L15 8.3 L18 7.6 L21 7.2 L24 7 L27 7 L30 7.3 L33 7.8 L36 8.5 L39 9.6 L42 11 L45 13 L48 16.1 L51 17.8 L54 13.9 L57 11.6 L60 10 L63 8.8 L66 8 L69 7.4 L72 7.1 L75 7 L78 7.1 L81 7.4 L84 8 L87 8.8 L90 10 L93 11.6 L96 13.9 L99 17.8 L102 16.1 L105 13 L108 11 L111 9.6 L114 8.5 L117 7.8 L120 7.3 L123 7 L126 7 L129 7.2 L132 7.6 L135 8.3 L138 9.2 L141 10.5 L144 12.3 L147 14.9 L150 22 L153 14.9 L156 12.3 L159 10.5 L162 9.2 L165 8.3 L168 7.6 L171 7.2 L174 7 L177 7 L180 7.3 L183 7.8 L186 8.5 L189 9.6 L192 11 L195 13 L198 16.1 L201 17.8 L204 13.9 L207 11.6 L210 10 L213 8.8 L216 8 L219 7.4 L222 7.1 L225 7 L228 7.1 L231 7.4 L234 8 L237 8.8 L240 10 L243 11.6 L246 13.9 L249 17.8 L252 16.1 L255 13 L258 11 L261 9.6 L264 8.5 L267 7.8 L270 7.3 L273 7 L276 7 L279 7.2 L282 7.6 L285 8.3 L288 9.2 L291 10.5 L294 12.3 L297 14.9 L300 22 L303 14.9 L306 12.3 L309 10.5 L312 9.2 L315 8.3 L318 7.6 L321 7.2 L324 7 L327 7 L330 7.3 L333 7.8 L336 8.5 L339 9.6 L342 11 L345 13 L348 16.1 L351 17.8 L354 13.9 L357 11.6 L360 10 L363 8.8 L366 8 L369 7.4 L372 7.1 L375 7 L378 7.1 L381 7.4 L384 8 L387 8.8 L390 10 L393 11.6 L396 13.9 L399 17.8 L400 26 L0 26 Z'/%3E%3C/svg%3E"); --onda-inf-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L400 0 L399 17.8 L396 13.9 L393 11.6 L390 10 L387 8.8 L384 8 L381 7.4 L378 7.1 L375 7 L372 7.1 L369 7.4 L366 8 L363 8.8 L360 10 L357 11.6 L354 13.9 L351 17.8 L348 16.1 L345 13 L342 11 L339 9.6 L336 8.5 L333 7.8 L330 7.3 L327 7 L324 7 L321 7.2 L318 7.6 L315 8.3 L312 9.2 L309 10.5 L306 12.3 L303 14.9 L300 22 L297 14.9 L294 12.3 L291 10.5 L288 9.2 L285 8.3 L282 7.6 L279 7.2 L276 7 L273 7 L270 7.3 L267 7.8 L264 8.5 L261 9.6 L258 11 L255 13 L252 16.1 L249 17.8 L246 13.9 L243 11.6 L240 10 L237 8.8 L234 8 L231 7.4 L228 7.1 L225 7 L222 7.1 L219 7.4 L216 8 L213 8.8 L210 10 L207 11.6 L204 13.9 L201 17.8 L198 16.1 L195 13 L192 11 L189 9.6 L186 8.5 L183 7.8 L180 7.3 L177 7 L174 7 L171 7.2 L168 7.6 L165 8.3 L162 9.2 L159 10.5 L156 12.3 L153 14.9 L150 22 L147 14.9 L144 12.3 L141 10.5 L138 9.2 L135 8.3 L132 7.6 L129 7.2 L126 7 L123 7 L120 7.3 L117 7.8 L114 8.5 L111 9.6 L108 11 L105 13 L102 16.1 L99 17.8 L96 13.9 L93 11.6 L90 10 L87 8.8 L84 8 L81 7.4 L78 7.1 L75 7 L72 7.1 L69 7.4 L66 8 L63 8.8 L60 10 L57 11.6 L54 13.9 L51 17.8 L48 16.1 L45 13 L42 11 L39 9.6 L36 8.5 L33 7.8 L30 7.3 L27 7 L24 7 L21 7.2 L18 7.6 L15 8.3 L12 9.2 L9 10.5 L6 12.3 L3 14.9 L0 22 Z'/%3E%3C/svg%3E"); --onda-sup-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 7 L3 7.1 L6 7.4 L9 8 L12 8.8 L15 10 L18 11.6 L21 13.9 L24 17.8 L27 16.1 L30 13 L33 11 L36 9.6 L39 8.5 L42 7.8 L45 7.3 L48 7 L51 7 L54 7.2 L57 7.6 L60 8.3 L63 9.2 L66 10.5 L69 12.3 L72 14.9 L75 22 L78 14.9 L81 12.3 L84 10.5 L87 9.2 L90 8.3 L93 7.6 L96 7.2 L99 7 L102 7 L105 7.3 L108 7.8 L111 8.5 L114 9.6 L117 11 L120 13 L123 16.1 L126 17.8 L129 13.9 L132 11.6 L135 10 L138 8.8 L141 8 L144 7.4 L147 7.1 L150 7 L153 7.1 L156 7.4 L159 8 L162 8.8 L165 10 L168 11.6 L171 13.9 L174 17.8 L177 16.1 L180 13 L183 11 L186 9.6 L189 8.5 L192 7.8 L195 7.3 L198 7 L201 7 L204 7.2 L207 7.6 L210 8.3 L213 9.2 L216 10.5 L219 12.3 L222 14.9 L225 22 L228 14.9 L231 12.3 L234 10.5 L237 9.2 L240 8.3 L243 7.6 L246 7.2 L249 7 L252 7 L255 7.3 L258 7.8 L261 8.5 L264 9.6 L267 11 L270 13 L273 16.1 L276 17.8 L279 13.9 L282 11.6 L285 10 L288 8.8 L291 8 L294 7.4 L297 7.1 L300 7 L303 7.1 L306 7.4 L309 8 L312 8.8 L315 10 L318 11.6 L321 13.9 L324 17.8 L327 16.1 L330 13 L333 11 L336 9.6 L339 8.5 L342 7.8 L345 7.3 L348 7 L351 7 L354 7.2 L357 7.6 L360 8.3 L363 9.2 L366 10.5 L369 12.3 L372 14.9 L375 22 L378 14.9 L381 12.3 L384 10.5 L387 9.2 L390 8.3 L393 7.6 L396 7.2 L399 7 L400 26 L0 26 Z'/%3E%3C/svg%3E"); --onda-inf-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L400 0 L399 7 L396 7.2 L393 7.6 L390 8.3 L387 9.2 L384 10.5 L381 12.3 L378 14.9 L375 22 L372 14.9 L369 12.3 L366 10.5 L363 9.2 L360 8.3 L357 7.6 L354 7.2 L351 7 L348 7 L345 7.3 L342 7.8 L339 8.5 L336 9.6 L333 11 L330 13 L327 16.1 L324 17.8 L321 13.9 L318 11.6 L315 10 L312 8.8 L309 8 L306 7.4 L303 7.1 L300 7 L297 7.1 L294 7.4 L291 8 L288 8.8 L285 10 L282 11.6 L279 13.9 L276 17.8 L273 16.1 L270 13 L267 11 L264 9.6 L261 8.5 L258 7.8 L255 7.3 L252 7 L249 7 L246 7.2 L243 7.6 L240 8.3 L237 9.2 L234 10.5 L231 12.3 L228 14.9 L225 22 L222 14.9 L219 12.3 L216 10.5 L213 9.2 L210 8.3 L207 7.6 L204 7.2 L201 7 L198 7 L195 7.3 L192 7.8 L189 8.5 L186 9.6 L183 11 L180 13 L177 16.1 L174 17.8 L171 13.9 L168 11.6 L165 10 L162 8.8 L159 8 L156 7.4 L153 7.1 L150 7 L147 7.1 L144 7.4 L141 8 L138 8.8 L135 10 L132 11.6 L129 13.9 L126 17.8 L123 16.1 L120 13 L117 11 L114 9.6 L111 8.5 L108 7.8 L105 7.3 L102 7 L99 7 L96 7.2 L93 7.6 L90 8.3 L87 9.2 L84 10.5 L81 12.3 L78 14.9 L75 22 L72 14.9 L69 12.3 L66 10.5 L63 9.2 L60 8.3 L57 7.6 L54 7.2 L51 7 L48 7 L45 7.3 L42 7.8 L39 8.5 L36 9.6 L33 11 L30 13 L27 16.1 L24 17.8 L21 13.9 L18 11.6 L15 10 L12 8.8 L9 8 L6 7.4 L3 7.1 L0 7 Z'/%3E%3C/svg%3E"); }
 
-/* Fondo vivo: dos capas de manchas que derivan en sentidos distintos. Colores y ritmo: --f1..--f4, --f-dur-*, --d-*. */
+/* Fondo plano: el pastel de la app, sin manchas ni degradados (17 dic 2026). Las manchas quedan solo en la cabecera. */
 html[data-fluido] { background: var(--bg-fluido, var(--papel)); }
 html[data-fluido] body { background: transparent !important; overflow-x: clip; }
-html[data-fluido]::before, html[data-fluido]::after { content: ''; position: fixed; inset: -25%; z-index: -1; pointer-events: none; will-change: transform; }
-html[data-fluido]::before {
-  background: radial-gradient(44% 34% at 18% 22%, var(--f1), transparent 70%), radial-gradient(38% 36% at 86% 34%, var(--f2), transparent 70%);
-  animation: t-deriva-a var(--f-dur-a, 44s) ease-in-out infinite alternate;
-}
-html[data-fluido]::after {
-  background: radial-gradient(46% 38% at 64% 84%, var(--f3), transparent 70%), radial-gradient(34% 30% at 10% 74%, var(--f4), transparent 70%);
-  animation: t-deriva-b var(--f-dur-b, 61s) ease-in-out infinite alternate;
-}
-@keyframes t-deriva-a { from { transform: translate3d(calc(-.8 * var(--d-x, 5%)), calc(-.75 * var(--d-y, 4%)), 0) rotate(0deg) scale(1); } to { transform: translate3d(var(--d-x, 5%), var(--d-y, 4%), 0) rotate(var(--d-rot, 9deg)) scale(var(--d-esc, 1.14)); } }
-@keyframes t-deriva-b { from { transform: translate3d(var(--d-x, 5%), var(--d-y, 4%), 0) rotate(0deg) scale(var(--d-esc, 1.14)); } to { transform: translate3d(calc(-1 * var(--d-x, 5%)), calc(-1 * var(--d-y, 4%)), 0) rotate(calc(-1 * var(--d-rot, 9deg))) scale(1); } }
 
 /* Franjas */
 html[data-fluido] [data-b] {
@@ -598,6 +606,3 @@ html[data-fluido] :is([data-b="a"], [data-b="b"], [data-b="x"]) {
 html[data-fluido] [data-v="1"] { --m-sup: var(--onda-sup-b); --m-inf: var(--onda-inf-a); }
 html[data-fluido] [data-pega] { margin-top: calc(-1 * var(--onda) - 2px) !important; }
 
-@media (prefers-reduced-motion: reduce) {
-  html[data-fluido]::before, html[data-fluido]::after { animation: none !important; }
-}

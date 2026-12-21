@@ -3,7 +3,7 @@
 <head>
 <script src="auth.js?v=1"></script>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#6B4630">
+<meta name="theme-color" content="#1F3F9A">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,12 +12,12 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Mi Sistema</title>
-<link rel="stylesheet" href="tierra.css?v=8">
-<script src="tierra.js?v=8"></script>
+<link rel="stylesheet" href="tierra.css?v=10">
+<script src="tierra.js?v=10"></script>
 <style>
 /* Tierra · Calma · Directo v2. Los colores, letras, radios y sombras vienen de tierra.css.
    Los nombres de abajo son los de siempre, apuntan a los tokens para no tocar las 1.600 líneas de reglas.
-   Lavanda y azul ya no existen: las opciones elegidas van en terra. */
+   Las opciones elegidas van en el color principal de la app (--terra sigue a --acento). */
 :root {
   --bg: var(--papel);
   --card: var(--tarjeta);
@@ -41,7 +41,7 @@
   --r-sm: var(--r-boton);
 }
 
-/* Noche: mismos tonos, más claros para leerse. Nunca azul, nunca negro puro. */
+/* Noche: azul noche profundo (18 dic 2026), tonos claros para leerse. Nunca negro puro. */
 body.night {
   --sombra-banda: 0 14px 32px -14px rgba(0,0,0,.5); 
   --terra-texto: var(--terra-claro);
@@ -51,13 +51,13 @@ body.night {
   --muted: var(--muted-oscuro);
   --line: var(--borde-oscuro);
   --terra: var(--terra-claro);
-  --terra-soft: rgba(208,122,78,.16);
+  --terra-soft: rgba(143,167,232,.16);
   --sage: var(--salvia-claro);
   --gold: var(--dorado-claro);
   --lavender: var(--terra-claro);
-  --lavender-soft: rgba(208,122,78,.16);
+  --lavender-soft: rgba(143,167,232,.16);
   --sky: var(--terra-claro);
-  --sky-soft: rgba(208,122,78,.16);
+  --sky-soft: rgba(143,167,232,.16);
 }
 
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -211,7 +211,7 @@ body.night .snap-card { background: var(--night-card); }
   margin-bottom: 6px;
 }
 .snap-value {
-  font-family: var(--font-ui); font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   font-size: 26px;
   font-weight: 600;
   line-height: 1;
@@ -267,7 +267,7 @@ body.night .emotion-bar { background: var(--night-card); }
   font-size: 13px;
   cursor: pointer;
   transition: all .18s;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
 }
 body.night .emo-pill, body.night .mom-pill { border-color: rgba(255,255,255,0.1); }
 .emo-pill.selected, .mom-pill.selected.selected { background: var(--lavender); border-color: var(--lavender); color: white; }
@@ -347,7 +347,7 @@ body.night .granular-pill.selected { color: var(--night-accent); border-color: v
   background: transparent;
   color: var(--muted);
   font-size: 13px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
   cursor: pointer;
 }
 body.night .emo-mas { border-color: rgba(255,255,255,0.15); }
@@ -394,12 +394,12 @@ body.night .int-pill.selected { color: var(--night-accent); border-color: var(--
   animation: granularIn .3s ease;
 }
 .disparador-box.on { display: block; }
-body.night .disparador-box { background: rgba(208,122,78,0.10); }
+body.night .disparador-box { background: rgba(143,167,232,0.10); }
 
 .disparador-pregunta {
   font-family: var(--font-display);
   font-size: 17px;
-  font-style: italic;
+  font-style: normal;
   margin-bottom: 10px;
   line-height: 1.25;
 }
@@ -471,7 +471,7 @@ body.night .micro-accion-texto { color: var(--night-text); }
   color: var(--muted);
   margin-top: 6px;
   line-height: 1.4;
-  font-style: italic;
+  font-style: normal;
 }
 
 /* ── FUMADO EN EL RESUMEN SEMANAL ── */
@@ -487,9 +487,9 @@ body.night .micro-accion-texto { color: var(--night-text); }
   background: var(--sky-soft);
   border-radius: var(--r-sm);
 }
-body.night .fumado-stat { background: rgba(208,122,78,0.10); }
+body.night .fumado-stat { background: rgba(143,167,232,0.10); }
 .fumado-num {
-  font-family: var(--font-ui); font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   font-size: 26px;
   line-height: 1;
   color: var(--sky);
@@ -501,6 +501,16 @@ body.night .fumado-num { color: var(--night-accent); }
   margin-top: 4px;
   letter-spacing: 0.04em;
 }
+/* Balance de la semana: filas de dato, puntos en texto (sin barra ni anillo) */
+.balance-fila { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linea-fina); font-size: 15px; color: var(--tinta); }
+.balance-num { font-weight: 600; color: var(--acento-texto); white-space: nowrap; }
+.balance-pens { font-size: 15px; line-height: 1.5; color: var(--tinta); padding: 10px 0; font-style: normal; }
+.balance-puntos { font-size: 17px; font-weight: 600; color: var(--tinta); margin-top: 18px; }
+.balance-detalle { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+.balance-sub { font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta); margin-top: 28px; }
+.balance-q { font-size: 15px; color: var(--tinta); line-height: 1.4; }
+.balance-txt { resize: vertical; display: block; }
+body.night .balance-fila, body.night .balance-pens, body.night .balance-puntos, body.night .balance-q, body.night .balance-sub { color: var(--night-text); }
 .fumado-sep {
   height: 1px;
   background: var(--line);
@@ -511,7 +521,7 @@ body.night .fumado-sep { background: rgba(255,255,255,0.1); }
   font-size: 12px;
   line-height: 1.5;
   color: var(--muted);
-  font-style: italic;
+  font-style: normal;
   margin-top: 10px;
 }
 
@@ -605,6 +615,43 @@ body.night .hora-row input[type="time"] {
 .ola-btn:active { background: var(--sky-soft); }
 body.night .ola-btn { border-color: rgba(255,255,255,0.15); }
 .afinar-sec { margin-top: 12px; }
+/* La noche: rutina como lista de filas (sin cajas), horas lado a lado, escalas de 44 px */
+.noche-rutina { margin-top: 8px; }
+.noche-paso { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 44px; padding: 12px 0; background: none; border: 0; border-bottom: 1px solid var(--linea-fina); color: var(--tinta); font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; }
+.noche-paso small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.noche-check { flex: 0 0 22px; height: 22px; border: 1.5px solid var(--acento); border-radius: 50%; margin-top: 1px; position: relative; }
+.noche-paso.hecho .noche-check { background: var(--acento); }
+.noche-paso.hecho .noche-check::after { content: ''; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border: solid var(--sobre-acento); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+body.night .noche-check { border-color: var(--night-accent); }
+body.night .noche-paso.hecho .noche-check { background: var(--night-accent); }
+.noche-horas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.noche-hora { background: none; }
+#noche-registro .granular-pill, #noche-anterior .granular-pill { min-width: 44px; justify-content: center; text-align: center; }
+.noche-calidad { font-size: 15px; color: var(--tinta); margin-top: 6px; }
+#noche-registro .escala10, #noche-anterior .escala10 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; }
+/* Escala 1–10: dos filas de 5, toques de 44 px */
+.disparador-box .escala10 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; }
+.escala-texto { font-size: 14px; color: var(--tinta); margin-top: 6px; }
+.afinar-tramo { font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta); margin-top: 28px; }
+.afinar-texto { width: 100%; font-size: 16px; padding: 10px 0; min-height: 44px; color: inherit; font-family: inherit; outline: none; }
+.afinar-tramo-primero { margin-top: 0; margin-bottom: 8px; }
+.ganas { padding: 8px 0 16px; }
+.ganas-paso { font-size: 15px; color: var(--tinta); margin-top: 14px; line-height: 1.45; }
+.ganas-n { font-family: var(--font-ui); font-weight: 700; color: var(--detalle); margin-right: 4px; }
+.ganas-reloj { font-family: var(--font-mono); font-size: 36px; font-weight: 500; color: var(--tinta); margin: 10px 0 4px; font-variant-numeric: tabular-nums; }
+.ganas-guia { font-size: 15px; color: var(--tinta); margin: 8px 0; line-height: 1.45; }
+.ganas-decidir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; }
+.ganas-pie { display: flex; gap: 20px; margin-top: 16px; }
+.ganas .escala10 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; margin-top: 8px; }
+.guia { font-size: 15px; color: var(--tinta); line-height: 1.5; }
+.guia p { margin: 6px 0; }
+.guia .granular-label { margin-top: 16px; }
+.guia-lista { margin: 6px 0 6px 20px; padding: 0; }
+.guia-nota { color: var(--muted); }
+.sin-castigo { font-size: 15px; color: var(--tinta); line-height: 1.45; margin-bottom: 18px; }
+.sin-castigo-intro { font-weight: 600; margin-bottom: 4px; }
+.granular-box .capa-link + .granular-label, .granular-box .capa-cuerpo + .granular-label, .granular-box .afinar-texto + .granular-label { margin-top: 16px; }
+.log-item-detalle.afinable { cursor: pointer; text-decoration: underline; text-decoration-color: var(--linea-fina); text-underline-offset: 4px; }
 .disparador-box .capa-fila { flex-direction: column; align-items: flex-start; gap: 8px; }
 .log-item-ola .log-item-detalle { color: var(--muted); }
 
@@ -655,7 +702,7 @@ body.night .quick-log { background: var(--night-card); }
   color: var(--muted);
   display: flex; align-items: center; justify-content: center;
   transition: all .15s;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
 }
 body.night .ql-star { border-color: rgba(255,255,255,0.1); }
 .ql-star.on { background: var(--terra); border-color: var(--terra); color: white; }
@@ -666,7 +713,7 @@ body.night .ql-star { border-color: rgba(255,255,255,0.1); }
   border-radius: 10px;
   background: transparent;
   padding: 6px 8px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
   font-size: 14px;
   font-weight: 600;
   color: inherit;
@@ -689,7 +736,7 @@ body.night .ql-num-input { border-color: rgba(255,255,255,0.1); }
   cursor: pointer;
   transition: all .18s;
   color: var(--muted);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
 }
 body.night .nivel-pill { border-color: rgba(255,255,255,0.1); }
 .nivel-pill.selected { background: var(--sky); border-color: var(--sky); color: white; }
@@ -822,9 +869,9 @@ body.night .ciclo-card { background: var(--night-card); }
   padding: 12px 8px;
   text-align: center;
 }
-body.night .ciclo-dia-box { background: rgba(208,122,78,0.1); }
+body.night .ciclo-dia-box { background: rgba(143,167,232,0.1); }
 .ciclo-dia-num {
-  font-family: var(--font-ui); font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   font-size: 32px;
   font-weight: 700;
   color: var(--terra-texto);
@@ -912,7 +959,7 @@ body.night .ciclo-alimentos { color: var(--night-text); }
 .ciclo-disclaimer {
   font-size: 12px;
   color: var(--muted);
-  font-style: italic;
+  font-style: normal;
   text-align: center;
   margin: 14px 0 4px;
 }
@@ -954,7 +1001,7 @@ body.night .nutri-link { background:var(--night-card); color:var(--night-text); 
   text-align: center;
   margin-bottom: 16px;
 }
-body.night .crono-box { background: rgba(208,122,78,0.1); }
+body.night .crono-box { background: rgba(143,167,232,0.1); }
 .crono-label {
   font-size: 12px;
   text-transform: uppercase;
@@ -964,7 +1011,7 @@ body.night .crono-box { background: rgba(208,122,78,0.1); }
   margin-bottom: 8px;
 }
 .crono-time {
-  font-family: var(--font-ui); font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   font-size: 38px;
   font-weight: 700;
   color: var(--terra-texto);
@@ -984,7 +1031,7 @@ body.night .crono-time { color: var(--night-accent); }
   border-radius: var(--r-sm);
   border: 1.5px solid var(--line);
   background: transparent;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
   font-size: 15px;
   font-weight: 700;
   color: var(--terra-texto);
@@ -1007,7 +1054,7 @@ body.night .gasto-cat { color: var(--night-text); border-color: rgba(255,255,255
   border-radius: 10px;
   background: transparent;
   padding: 6px 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
   font-size: 14px;
   color: inherit;
   outline: none;
@@ -1020,7 +1067,7 @@ body.night .log-form-row .log-nota-input { border-color: rgba(255,255,255,0.1); 
   border-radius: 10px;
   background: var(--terra);
   color: white;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 700;
   padding: 0 16px;
@@ -1028,6 +1075,7 @@ body.night .log-form-row .log-nota-input { border-color: rgba(255,255,255,0.1); 
   transition: opacity .15s;
 }
 .log-add-btn:active { opacity: 0.7; }
+.log-form-row input { min-width: 0; }   /* sin esto el campo no se encoge y el + se salía de la pantalla */
 .log-list { display: flex; flex-direction: column; }
 .log-item {
   display: flex;
@@ -1051,7 +1099,7 @@ body.night .log-item { border-bottom-color: rgba(255,255,255,0.06); }
   flex-shrink: 0;
 }
 .log-item-del:active { color: var(--terra-texto); }
-.log-empty { font-size: 12px; color: var(--muted); font-style: italic; padding: 6px 0; }
+.log-empty { font-size: 12px; color: var(--muted); font-style: normal; padding: 6px 0; }
 
 /* Lectura visual */
 .lectura-bar-wrap {
@@ -1084,7 +1132,7 @@ body.night .experimento { color: var(--night-text); }
 .insight-linea { font-size: 15px; line-height: 1.5; color: var(--ink); }
 body.night .insight-linea { color: var(--night-text); }
 .insight-r { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.insight-nota { font-size: 12px; color: var(--muted); margin-top: 8px; font-style: italic; }
+.insight-nota { font-size: 12px; color: var(--muted); margin-top: 8px; font-style: normal; }
 .reflexion { font-size: 14px; line-height: 1.55; color: var(--ink); padding: 10px 0; border-top: 1px solid var(--line); }
 .res-title + .reflexion { border-top: none; padding-top: 2px; }
 body.night .reflexion { color: var(--night-text); border-top-color: rgba(255,255,255,0.08); }
@@ -1108,7 +1156,7 @@ body.night .pregunta-dia-item { background: rgba(255,255,255,0.03); }
 }
 body.night .pregunta-dia-item.hoy {
   border-left-color: var(--night-accent);
-  background: rgba(208,122,78,0.1);
+  background: rgba(143,167,232,0.1);
 }
 .pregunta-dia-item.futura { opacity: 0.45; }
 .pregunta-dia-fecha {
@@ -1122,7 +1170,7 @@ body.night .pregunta-dia-item.hoy {
 .pregunta-dia-texto {
   font-family: var(--font-display);
   font-size: 15px;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.45;
   color: var(--ink);
 }
@@ -1130,7 +1178,7 @@ body.night .pregunta-dia-texto { color: var(--night-text); }
 .preguntas-nota {
   font-size: 12px;
   color: var(--muted);
-  font-style: italic;
+  font-style: normal;
   text-align: center;
   margin-top: 12px;
 }
@@ -1139,7 +1187,7 @@ body.night .pregunta-dia-texto { color: var(--night-text); }
 .pregunta-inline {
   font-family: var(--font-display);
   font-size: 17px;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   line-height: 1.5;
   color: var(--ink);
@@ -1208,7 +1256,7 @@ body.night .pregunta-inline { color: var(--night-text); }
 .ancla-razon {
   font-size: 12px;
   color: #fff;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.5;
   padding-top: 10px;
   border-top: 1px solid rgba(255,255,255,0.15);
@@ -1275,7 +1323,7 @@ body.night .toast-reward { background: var(--night-text); color: var(--night-bg)
   cursor: pointer;
   color: var(--muted);
   transition: all .18s;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
 }
 body.night .day-btn { background: var(--night-card); border-color: rgba(255,255,255,0.07); }
 .day-btn.on { background: var(--terra); border-color: var(--terra); color: #fff; }
@@ -1342,7 +1390,7 @@ body.night
 body.night .resumen-card { background: var(--night-card); }
 .res-title {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: 18px;
   font-weight: 400;
   margin-bottom: 14px;
@@ -1380,7 +1428,7 @@ body.night .gastos-total-box { background: var(--gold-soft); }
   margin-bottom: 3px;
 }
 .gastos-total-amount {
-  font-family: var(--font-ui); font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   font-size: 28px;
   font-weight: 700;
   color: var(--gold);
@@ -1414,7 +1462,7 @@ body.night .gastos-total-box { background: var(--gold-soft); }
   transition: background .15s;
 }
 .log-item-tocable:active { background: var(--terra-soft); }
-body.night .log-item-tocable:active { background: rgba(208,122,78,0.1); }
+body.night .log-item-tocable:active { background: rgba(143,167,232,0.1); }
 .log-item-editar {
   font-size: 12px;
   color: var(--muted);
@@ -1427,7 +1475,7 @@ body.night .log-item-tocable:active { background: rgba(208,122,78,0.1); }
   padding: 8px;
   margin: 2px -6px;
 }
-body.night .gasto-editando { background: rgba(208,122,78,0.08); }
+body.night .gasto-editando { background: rgba(143,167,232,0.08); }
 .gasto-edit-row {
   display: flex;
   gap: 6px;
@@ -1473,9 +1521,9 @@ body.night .gasto-edit-borrar { color: var(--night-accent); border-color: var(--
 body.night .bar-fill { background: var(--terra); }
 
 .w-dot.full { background: var(--terra); }
-.w-dot.partial { background: rgba(184,92,53,0.35); }
+.w-dot.partial { background: rgba(31,63,154,0.35); }
 body.night .w-dot.full { background: var(--night-accent); }
-body.night .w-dot.partial { background: rgba(208,122,78,0.35); }
+body.night .w-dot.partial { background: rgba(143,167,232,0.35); }
 
 /* SEMANA - DISEÑO NUEVO */
 .semana-header {
@@ -1492,9 +1540,9 @@ body.night .w-dot.partial { background: rgba(208,122,78,0.35); }
   padding: 16px 12px;
   text-align: center;
 }
-body.night .big-stat { background: rgba(208,122,78,0.1); }
+body.night .big-stat { background: rgba(143,167,232,0.1); }
 .big-num {
-  font-family: var(--font-ui); font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   font-size: 36px;
   font-weight: 700;
   color: var(--ink);
@@ -1515,7 +1563,7 @@ body.night .big-stat { background: rgba(208,122,78,0.1); }
   border-radius: var(--r);
   padding: 18px;
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: 16px;
   line-height: 1.7;
   text-align: center;
@@ -1525,7 +1573,7 @@ body.night .big-stat { background: rgba(208,122,78,0.1); }
   border-left: 4px solid var(--terra);
 }
 body.night .mensaje-grande { 
-  background: rgba(208,122,78,0.1);
+  background: rgba(143,167,232,0.1);
   color: var(--night-text);
   border-left-color: var(--night-accent);
 }
@@ -1556,16 +1604,16 @@ body.night .week-cell { background: var(--night-card); }
   font-weight: 600;
 }
 body.night .week-cell.full {
-  background: rgba(208,122,78,0.15);
+  background: rgba(143,167,232,0.15);
   border-color: var(--night-accent);
 }
 .week-cell.partial {
-  background: rgba(184,92,53,0.08);
-  border-color: rgba(184,92,53,0.3);
+  background: rgba(31,63,154,0.08);
+  border-color: rgba(31,63,154,0.3);
 }
 body.night .week-cell.partial {
-  background: rgba(208,122,78,0.08);
-  border-color: rgba(208,122,78,0.3);
+  background: rgba(143,167,232,0.08);
+  border-color: rgba(143,167,232,0.3);
 }
 .week-day {
   font-size: 12px;
@@ -1623,7 +1671,7 @@ body.night .week-indicator { color: var(--night-accent); }
   font-weight: 500;
 }
 .habito-count {
-  font-family: var(--font-ui); font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   font-size: 15px;
   font-weight: 600;
   color: var(--terra-texto);
@@ -1692,18 +1740,17 @@ body.night .snap-card, body.night .emotion-bar, body.night .quick-log, body.nigh
 .nivel-pill, .emo-pill, .mom-pill, .granular-pill, .ola-btn, .hora-toggle, .capa-link { gap: 0.45em; }
 #metodo-pills { flex-wrap: wrap; }
 
-/* ── Paso 4 · paleta por app: Mi Sistema = marrón con dorado ── */
-:root { --detalle: #A67C2E; }
+/* ── Paso 4 · paleta por app: Mi Sistema = azul egipcio con escarlata (18 dic 2026) ── */
 body.night { --detalle: var(--dorado-claro); }
 .header { margin: 0; padding: calc(32px + env(safe-area-inset-top)) var(--lateral) 30px; background: var(--acento); border-radius: 0 0 32px 32px;
-  box-shadow: 0 3px 0 #C9A24B, var(--sombra-banda); margin-bottom: 22px; }
+  box-shadow: 0 3px 0 var(--detalle), var(--sombra-banda); margin-bottom: 22px; }
 body.night .header { background: var(--acento-oscuro); }
 .header .greeting { color: #FFFDF9; }
 .header .date-line { color: rgba(255,253,249,.92); }
 .header-right .sync-bar, .header-right #syncLabel { color: rgba(255,253,249,.92); }
 .header .icon-btn { color: #FFFDF9; }
 .nav { padding-top: 0; }
-.ancla-badge { color: #EBCF86; }
+.ancla-badge { color: #FFD3CC; }
 .bar-fill, .habito-bar-fill { background: var(--detalle); }
 .ciclo-relleno { background: var(--detalle); }
 .habito-count, .ciclo-dia-num { color: var(--detalle); }
@@ -1731,8 +1778,8 @@ body.night .habit-card { background: var(--pastel, var(--p1)); border: 0; box-sh
 .snap-card, body.night .snap-card { padding: 22px 20px; }
 .snap-card::before { display: none; }
 .ancla-card { border-radius: var(--forma-2); box-shadow: none; padding: 30px 26px; }
-.header { border-radius: 0 0 58% 42% / 0 0 26px 36px; box-shadow: 0 3px 0 #C9A24B; }
-.emotion-title, .ql-title, .res-title, .granular-title { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 24px; line-height: 1.12; letter-spacing: -.01em; text-transform: none; color: var(--tinta);
+.header { border-radius: 0 0 58% 42% / 0 0 26px 36px; box-shadow: 0 3px 0 var(--detalle); }
+.emotion-title, .ql-title, .res-title, .granular-title { font-family: var(--font-display); font-style: normal; font-weight: 600; font-size: 24px; line-height: 1.12; letter-spacing: -.01em; text-transform: none; color: var(--tinta);
   padding-bottom: 14px; margin-bottom: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='10' viewBox='0 0 72 10'%3E%3Cpath d='M2 6 C8 1 14 1 20 5 S32 9 38 5 S50 1 56 5 S66 8 70 4' fill='none' stroke='%23211A13' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 72px 10px no-repeat; }
 body.night :is(.emotion-title, .ql-title, .res-title) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='10' viewBox='0 0 72 10'%3E%3Cpath d='M2 6 C8 1 14 1 20 5 S32 9 38 5 S50 1 56 5 S66 8 70 4' fill='none' stroke='%23FAEFDF' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
 
@@ -1775,19 +1822,18 @@ body.night .res-title, body.night .emotion-title, body.night .ql-title { color: 
 .snapshot-row > :nth-child(n) { --pastel: var(--p2); }
 .snapshot-row > :nth-child(2n+1) { --pastel: var(--p1); }
 /* Noche: marrón cálido más claro para el encabezado y el ancla (no sombrío) */
-body.night .header { background: #7B5B45; }
+body.night .header { background: #2E4A8A; }
 body.night .ancla-card { background: #765641; }
 body.night .ancla-card.done { background: #5F7A63; }
 
 /* ═══ Paso 8 · Mi Sistema fluida: de diario. Café con dorado, borde rasgado como hoja de cuaderno,
    manchas muy lentas. Una tira de franjas a todo lo ancho, sin tarjetas. ═══ */
 :root {
-  --f1: rgba(239,216,152,.62); --f2: rgba(237,214,208,.70); --f3: rgba(201,162,75,.30); --f4: rgba(181,138,108,.26);
-  --f-dur-a: 58s; --f-dur-b: 84s; --d-x: 4%; --d-y: 3%; --d-rot: 5deg; --d-esc: 1.08;
   --onda: 24px;
 }
-body { --banda-a: var(--p-dorado); --banda-b: var(--p-rosa); --banda-x: var(--acento); }   /* en body: de noche toman los pasteles de noche */
-html:has(body.night) { --bg-fluido: var(--fondo-oscuro); --f1: rgba(138,114,64,.5); --f2: rgba(130,97,93,.5); --f3: rgba(201,162,75,.22); --f4: rgba(181,138,108,.2); }
+body { --banda-a: var(--hondo-a); --banda-b: var(--hondo-b); --banda-x: var(--acento); }   /* fondo dorado suave plano; franjas, dorado más hondo */
+body.night { --banda-a: var(--p-dorado); --banda-b: var(--p-rosa); }   /* de noche toman los pasteles de noche */
+html:has(body.night) { --bg-fluido: var(--fondo-oscuro); }
 .panel { padding: 0 0 72px; }
 .panel > :not([data-b]) { padding-inline: var(--pad); }
 
@@ -1797,10 +1843,10 @@ html:has(body.night) { --bg-fluido: var(--fondo-oscuro); --f1: rgba(138,114,64,.
   -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--onda) + 1px) no-repeat, var(--onda-inf-a) bottom / 100% var(--onda) no-repeat;
           mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--onda) + 1px) no-repeat, var(--onda-inf-a) bottom / 100% var(--onda) no-repeat; }
 .header::before { content: ''; position: absolute; inset: -40%; z-index: -1; will-change: transform;
-  background: radial-gradient(34% 40% at 24% 46%, #4E3322, transparent 70%), radial-gradient(38% 44% at 80% 64%, #8A6A40, transparent 72%);
+  background: radial-gradient(34% 40% at 24% 46%, #172F75, transparent 70%), radial-gradient(38% 44% at 80% 64%, #3E63C8, transparent 72%);
   animation: ms-papel 36s ease-in-out infinite alternate; }
 @keyframes ms-papel { from { transform: translate3d(-6%, -4%, 0) rotate(0deg); } to { transform: translate3d(6%, 5%, 0) rotate(10deg); } }
-body.night .header { background: #7B5B45; }
+body.night .header { background: #2E4A8A; }
 .greeting { font-size: 36px; line-height: 1.04; color: #fff; }
 .header .date-line { font-size: 14px; letter-spacing: .04em; text-transform: none; margin-top: 10px; }
 .header-right { position: static; display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 12px 0 0; }
@@ -1841,6 +1887,7 @@ body.night :is(.emo-pill, .mom-pill, .granular-pill, .int-pill, .nivel-pill, .da
 .ciclo-btn, .log-add-btn { border-radius: 0; box-shadow: none; }
 .ciclo-btn { background: none; border: 0; border-bottom: 3px solid var(--acento); color: var(--tinta); padding-inline: 2px; }
 .log-add-btn { background: var(--acento); color: #fff; }
+body.night .log-add-btn { color: #fff; }   /* de noche el + sigue blanco sobre el azul (18 dic 2026) */
 .snap-card :active, .habit-card:active { transform: none; }
 .ciclo-relleno, .prog-track, .prog-fill { border-radius: 0; }
 
@@ -1964,11 +2011,18 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
       <button class="log-qbtn" onclick="registrarPausaCustom()">Otro</button>
     </div>
     <!-- Ganas que NO terminaron en consumo: un tap, y el detalle es opcional después -->
+    <!-- Protocolo ante las ganas (guía en guia_privada): observar y elegir, con 10 min de espera.
+         Al terminar queda registrado como ola o como consumo, con todo lo que se marcó. -->
+    <button class="ola-btn ganas-btn" id="ganas-btn" onclick="abrirGanas()"><i class="t-ico t-ico-reloj"></i> Tengo ganas</button>
+    <div id="ganas-box"></div>
     <button class="ola-btn" onclick="registrarOla()"><i class="t-ico t-ico-ola"></i> Pasó la ola sin consumir</button>
 
     <!-- Disparador (Barrett): aparece post-registro, cuando la sensación aún está fresca -->
     <div class="disparador-box" id="disparador-box">
+      <!-- Si consumí: los pasos sin castigo de la guía (solo en consumo, no en una ola) -->
+      <div id="sin-castigo"></div>
       <div id="disparador-preguntas">
+        <div class="afinar-tramo afinar-tramo-primero">Antes</div>
         <div class="disparador-pregunta">¿Qué había justo antes?</div>
         <div class="disparador-hint">Puedes marcar uno del cuerpo y uno de la mente</div>
         <div class="disparador-grupo-label">Del cuerpo</div>
@@ -1985,6 +2039,9 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
     </div>
 
     <div class="log-list" id="cigarrillos-list"></div>
+    <!-- La guía completa, a un toque. Sin guía cargada no aparece. -->
+    <button class="capa-link" id="guia-link" style="display:none" onclick="toggleGuia()"></button>
+    <div id="guia-texto"></div>
   </div>
 
   <div class="snapshot-row">
@@ -2007,26 +2064,6 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
       <div class="snap-label">Hábitos hoy</div>
       <div class="snap-value" id="snap-habitos"><span class="snap-empty">—</span></div>
       <div class="snap-sub" id="snap-habitos-sub">de completados</div>
-    </div>
-  </div>
-
-  <!-- Emoción -->
-  <div class="emotion-bar">
-    <div class="emotion-title">¿Cómo estás hoy?</div>
-    <div class="emotion-pills" id="emo-pills-hoy"></div>
-
-    <!-- Capas opcionales (palabra fina, intensidad, cuerpo): las pinta pintarCapas('hoy') -->
-    <div class="granular-box" id="granular-box"></div>
-
-    <div class="emotion-energia-row">
-      <span class="emotion-energia-label">Energía general</span>
-      <div class="ql-stars" id="stars-energia">
-        <button class="ql-star" onclick="setStars('energia',1)">1</button>
-        <button class="ql-star" onclick="setStars('energia',2)">2</button>
-        <button class="ql-star" onclick="setStars('energia',3)">3</button>
-        <button class="ql-star" onclick="setStars('energia',4)">4</button>
-        <button class="ql-star" onclick="setStars('energia',5)">5</button>
-      </div>
     </div>
   </div>
 
@@ -2096,7 +2133,34 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   <div id="habits-m"></div>
 
   <!-- Emoción por momento (fase 2 Barrett): se construye desde MOMENTOS + GRANULARIDAD -->
-  <div class="emotion-bar" id="momento-manana"></div>
+  <!-- Ánimo y energía del día (desde el 21 dic 2026 en Mañana, antes en Hoy): guarda en
+       registro_diario.emocion / emocion_fina / emocion_intensidad / emocion_cuerpo / energia,
+       más pensamiento y qué necesitaba. Los mismos campos de siempre: Semana y los cruces siguen igual. -->
+  <div class="emotion-bar">
+    <div class="emotion-title">¿Cómo amaneciste?</div>
+    <div class="emotion-pills" id="emo-pills-hoy"></div>
+
+    <!-- Capas opcionales (palabra fina, intensidad, cuerpo): las pinta pintarCapas('hoy') -->
+    <div class="granular-box" id="granular-box"></div>
+
+    <div class="emotion-energia-row">
+      <span class="emotion-energia-label">Energía general</span>
+      <div class="ql-stars" id="stars-energia">
+        <button class="ql-star" onclick="setStars('energia',1)">1</button>
+        <button class="ql-star" onclick="setStars('energia',2)">2</button>
+        <button class="ql-star" onclick="setStars('energia',3)">3</button>
+        <button class="ql-star" onclick="setStars('energia',4)">4</button>
+        <button class="ql-star" onclick="setStars('energia',5)">5</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Consecuencia del día siguiente de lo de ayer: solo aparece si ayer hubo consumo -->
+  <div id="ayer-consumo"></div>
+
+  <!-- Cómo fue la noche anterior (tabla noches, fila del día anterior) -->
+  <div class="emotion-bar" id="noche-anterior"></div>
 
   <!-- Lectura: la mañana es mejor momento para retener información nueva.
        A partir de 15 minutos se marca sola como hábito cumplido. -->
@@ -2121,6 +2185,8 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   </div>
   <div id="habits-n"></div>
   <div class="emotion-bar" id="momento-noche"></div>
+  <!-- La noche: rutina de descanso, horas y cómo llega (tabla noches) -->
+  <div class="emotion-bar" id="noche-registro"></div>
   <div class="pregunta-inline" id="pregunta-dia">—</div>
 
   <div class="section-label">Cierre del día</div>
@@ -2648,8 +2714,8 @@ async function sbLog(tabla, method, body=null, params='') {
 
 // ═══════════════════════════════════════════════════════════════════
 // VOCABULARIO EDITABLE — Laura ajusta estas palabras con el tiempo.
-// Todo el texto de granularidad y disparadores vive AQUÍ y sólo aquí.
-// Para cambiar una palabra, se edita esta lista. Nada más.
+// Granularidad y gastos viven AQUÍ. Las listas del registro de consumo y los textos
+// de guía viven en Supabase (`guia_privada`), porque el repo es público.
 // ═══════════════════════════════════════════════════════════════════
 
 // "Mi pie" (movilidad, ánimo, nota) vive en Nova desde el 17 nov 2026.
@@ -2682,96 +2748,54 @@ const GRANULARIDAD = {
 // Las que se ven de entrada. Todo lo demás de GRANULARIDAD queda detrás de "＋ más".
 const EMOCIONES_BASICAS = ['🌟 Excelente', '😊 Bien', '😐 Regular', '😔 Difícil', '🌊 Cargada', '⚡ Ansiosa', '🌿 En paz', '🔥 Motivada'];
 
-// Dónde se siente en el cuerpo (Barrett: presupuesto corporal). Se pueden marcar varios.
-// No uses el signo | dentro de una palabra: es el separador con el que se guarda.
-const CUERPO = ['pecho apretado', 'nudo en la garganta', 'estómago cerrado', 'hombros tensos', 'mandíbula apretada',
-                'cabeza pesada', 'cuerpo pesado', 'calor', 'temblor', 'dolor del pie'];
+// Las listas del registro de consumo (motivos, para qué, alternativas, cuerpo…) y los
+// textos de guía NO viven en el código (el repo es público): están en la tabla
+// `guia_privada` de Supabase, que solo se lee con sesión. Se editan ahí.
+// CUERPO también la usa el registro de emociones. El signo | no va dentro de una palabra.
+let CUERPO = [], DISPARADORES = [], FUNCIONES = [], AYUDAS_OLA = [];
+let GUIA = {};   // clave de guia_privada -> contenido
 
 // Emoción por momento: la pregunta que se hace en cada panel. Las palabras salen
 // de GRANULARIDAD, así que no hay un segundo vocabulario que mantener.
 const MOMENTOS = {
-  manana: { titulo: '¿Cómo amaneciste?' },
   noche:  { titulo: '¿Cómo cierras el día?' }
 };
 
-// Disparadores del fumado (Barrett + Suzuki).
-// grupo 'cuerpo'  = presupuesto corporal: no era emoción, era fisiología.
-// grupo 'mente'   = emoción o patrón aprendido.
-// accion/porQue   = micro-intervención de Suzuki. Sólo donde hay una real.
-const DISPARADORES = [
-  { id:'cansancio',    label:'😴 Cansancio',    grupo:'cuerpo',
-    accion:'10 minutos de moverte (sentada también cuenta: brazos, torso) suben dopamina y noradrenalina, y el efecto en el ánimo dura horas.',
-    porQue:'Suzuki: el movimiento breve funciona como fármaco biológico inmediato.' },
+// Disparadores (guia_privada → consumo_listas.disparadores):
+// grupo 'cuerpo' = presupuesto corporal (fisiología); grupo 'mente' = emoción o patrón aprendido.
+// accion/porQue = micro-intervención de Suzuki, solo donde hay una real.
 
-  { id:'hambre',       label:'🍽️ Hambre',       grupo:'cuerpo',
-    accion:'Tu cuerpo pedía energía: el hambre se siente parecido a la inquietud. Come algo primero y vuelve a preguntarte.',
-    porQue:'Barrett: el cerebro confunde déficit metabólico con emoción todo el tiempo.' },
-
-  { id:'sed',          label:'💧 Sed',          grupo:'cuerpo',
-    accion:'Un vaso de agua antes de decidir. La deshidratación leve se siente igual que la inquietud.',
-    porQue:'Barrett: presupuesto corporal mal interpretado.' },
-
-  { id:'inquietud',    label:'🌀 Inquietud física', grupo:'cuerpo',
-    accion:'Respiración de doble inhalación: dos inhalaciones cortas por nariz, una exhalación larga. 60 segundos.',
-    porQue:'Suzuki: baja la activación de la amígdala más rápido que cualquier otra vía.' },
-
-  { id:'dolor_pie',    label:'🦶 Dolor del pie', grupo:'cuerpo',
-    accion:'Esto no era antojo: era el pie. Si dolió, tiene sentido. Nómbralo: dónde y cuánto, del 1 al 10.',
-    porQue:'Barrett: poner lugar y número separa el dolor del malestar emocional que se le pega.' },
-
-  { id:'dolor_otro',   label:'🤕 Otro dolor', grupo:'cuerpo',
-    accion:'Esto no era antojo: era el cuerpo pidiendo alivio. Nómbralo: dónde y cuánto, del 1 al 10.',
-    porQue:'Barrett: poner lugar y número separa el dolor del malestar emocional que se le pega.' },
-
-  { id:'estomago',     label:'🔥 Estómago / gastritis', grupo:'cuerpo',
-    accion:'Esto no era antojo: era el estómago. Anotarlo así te deja ver cuántas veces es cuerpo y cuántas no.',
-    porQue:'Barrett: separar la fisiología de la emoción es media batalla.' },
-
-  { id:'ansiedad',     label:'⚡ Ansiedad',     grupo:'mente',
-    accion:'Antes del próximo: nombra en voz baja qué exactamente te preocupa. Una frase.',
-    porQue:'Barrett: el etiquetado afectivo activa la prefrontal y reduce la reactividad.' },
-
-  { id:'aburrimiento', label:'😑 Aburrimiento', grupo:'mente',
-    accion:'El aburrimiento es falta de estímulo, no de una sustancia. Dos minutos de moverte cambian el estado.',
-    porQue:'Suzuki: el cambio fisiológico reinicia el estado mental.' },
-
-  { id:'rabia',        label:'😤 Rabia',        grupo:'mente',
-    accion:'Exhalación larga, más larga que la inhalación. Cuatro veces.',
-    porQue:'La exhalación extendida activa el parasimpático directamente.' },
-
-  { id:'costumbre',    label:'🔁 Costumbre',    grupo:'mente',
-    accion:'No había sensación: había un gesto. Este es el más fácil de desarmar, porque no está tapando nada.',
-    porQue:'Ganglios basales: estímulo → rutina. El estímulo es el contexto, no el cuerpo.' },
-
-  { id:'social',       label:'👥 Social',       grupo:'mente' },
-
-  { id:'gusto',        label:'😌 Lo quería',    grupo:'mente' }
-];
-
-// ── Capas del registro de consumo (y de las olas) ──
-// Función real: para QUÉ lo usaste. Distinto del disparador, que es qué pasó antes.
-const FUNCIONES = [
-  {id:'ruido_mental', label:'🧠 Bajar el ruido mental'},
-  {id:'dormir',       label:'🌙 Dormir'},
-  {id:'dolor',        label:'🩹 Aliviar dolor'},
-  {id:'estomago',     label:'🔥 Calmar el estómago'},
-  {id:'energia',      label:'⚡ Energía / ánimo'},
-  {id:'disfrutar',    label:'🎶 Disfrutar / acompañarme'},
-  {id:'costumbre',    label:'🔁 Costumbre'},
-  {id:'no_se',        label:'🤷 No sé'}
-];
-// Qué ayudó a que la ola pasara sin fumar (la sustitución que funcionó).
-const AYUDAS_OLA = [
-  {id:'camine',   label:'🚶 Caminé'},
-  {id:'agua',     label:'💧 Agua'},
-  {id:'respire',  label:'🌬️ Respiré'},
-  {id:'comi',     label:'🍽️ Comí algo'},
-  {id:'espere',   label:'⏱️ Esperé'},
-  {id:'hable',    label:'💬 Hablé con alguien'},
-  {id:'distraje', label:'🎧 Me distraje'},
-  {id:'otro',     label:'✨ Otra cosa'}
-];
-// "Dónde lo sentías" usa la lista CUERPO de arriba (la misma de las emociones).
+// Aplica lo que llegó de guia_privada. Se guarda en este dispositivo para que la app
+// abra sin esperar a internet; al cerrar sesión se borra (auth.js).
+function aplicarGuia(filas) {
+  if(!Array.isArray(filas) || !filas.length) return false;
+  GUIA = {};
+  filas.forEach(f => { if(f && f.clave) GUIA[f.clave] = f.contenido; });
+  const L = GUIA.consumo_listas || {};
+  CUERPO       = L.cuerpo || [];
+  DISPARADORES = L.disparadores || [];
+  FUNCIONES    = L.funciones || [];
+  AYUDAS_OLA   = (L.alternativas || []).filter(a => a.solo !== 'consumo');
+  return true;
+}
+(function guiaGuardada() {
+  try { aplicarGuia(JSON.parse(localStorage.getItem('ms_guia_v1') || '[]')); } catch(e){}
+})();
+async function cargarGuia() {
+  try {
+    const filas = await sbLog('guia_privada','GET',null,'?select=clave,contenido');
+    const antes = localStorage.getItem('ms_guia_v1');
+    const ahora = JSON.stringify(filas || []);
+    if(!aplicarGuia(filas)) return;
+    try { localStorage.setItem('ms_guia_v1', ahora); } catch(e){}
+    pintarGuiaLink();
+    if(antes !== ahora) {            // primera vez o cambió: se vuelve a pintar lo que la usa
+      buildCigarrillos();
+      pintarNoches();
+      if(registroPanel()) abrirDisparador(panelTipo);
+    }
+  } catch(e){ console.error('Error cargando la guía:', e); }
+}
 
 // Un registro puede tener un motivo del cuerpo y uno de la mente: se guardan en la misma
 // columna `disparador` como 'id|id' (los registros viejos, con un solo id, siguen valiendo).
@@ -2783,7 +2807,6 @@ let cigarrillosHoy = [];
 let olasHoy = [];               // ganas que pasaron sin fumar (tabla `olas`)
 let panelTipo = 'consumo';      // 'consumo' | 'ola': de cuál registro es el panel abierto
 let panelId = null;             // id del registro que se está afinando; se limpia al cerrar el panel
-let afinarAbierto = false;
 let afinarCambios = {};         // 'tabla|id' -> {columna: valor}: se mandan juntos tras 0,8 s
 let afinarTimer = null;
 let afinarGuardando = 0;
@@ -2956,9 +2979,9 @@ function terminarHoraManual() {
 
 // Una ola es una gana que pasó SIN consumo. Va en su propia tabla: así no toca el
 // cronómetro de "tiempo sin fumar" ni los conteos. Un tap; el detalle es opcional.
-async function registrarOla() {
+async function registrarOla(extra = {}) {
   setSyncing(true);
-  const nuevo = {fecha:fechaDeAhora(), hora:horaParaRegistrar()};
+  const nuevo = {fecha:fechaDeAhora(), hora:horaParaRegistrar(), ...extra};
   try {
     const r = await sbLog('olas','POST',nuevo);
     const guardado = (Array.isArray(r)&&r[0]) ? r[0] : nuevo;
@@ -2982,10 +3005,10 @@ async function borrarOla(id) {
   } catch(e){ console.error(e); setSyncError(); }
 }
 
-async function registrarPausa(cantidad) {
+async function registrarPausa(cantidad, extra = {}) {
   if(!cantidad || cantidad<1) return;
   setSyncing(true);
-  const nuevo = {fecha:fechaDeAhora(), hora:horaParaRegistrar(), cantidad, metodo:metodoFumadoActual};
+  const nuevo = {fecha:fechaDeAhora(), hora:horaParaRegistrar(), cantidad, metodo:metodoFumadoActual, ...extra};
   try {
     const r = await sbLog('cigarrillos','POST',nuevo);
     const guardado = (Array.isArray(r)&&r[0]) ? r[0] : nuevo;
@@ -3006,14 +3029,12 @@ async function registrarPausa(cantidad) {
 
 // ── DISPARADOR (Barrett) ──
 // Se pregunta DESPUÉS de registrar, nunca antes: registrar tiene que seguir
-// costando un tap. Esto es opcional y se cierra solo al responder.
+// costando un tap. Esto es opcional y solo se cierra con «Listo» o «Ahora no».
 function abrirDisparador(tipo='consumo') {
   const box = document.getElementById('disparador-box');
   if(!box) return;
-  clearTimeout(cierreAutoTimer);
   panelTipo = tipo;
   panelId = ultimoRegistroId;
-  afinarAbierto = false;
   const pinta = (grupo, contId) => {
     const cont = document.getElementById(contId);
     if(!cont) return;
@@ -3029,19 +3050,20 @@ function abrirDisparador(tipo='consumo') {
   if(preguntas) preguntas.style.display = '';
   const micro = document.getElementById('micro-accion');
   if(micro) micro.classList.remove('on');
+  pintarSinCastigo();
   box.classList.add('on');
   pintarAfinar();
   setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'center'}),120);
 }
 
 function cerrarDisparador() {
-  clearTimeout(cierreAutoTimer);
   vaciarAfinar();   // lo que se haya marcado y aún no se mandó, se manda ahora
   panelId = null;
-  afinarAbierto = false;
   pintarAfinar();
   const box = document.getElementById('disparador-box');
   if(box) box.classList.remove('on');
+  const sc = document.getElementById('sin-castigo');
+  if(sc) sc.innerHTML = '';
   const micro = document.getElementById('micro-accion');
   if(micro) micro.classList.remove('on');
   const preguntas = document.getElementById('disparador-preguntas');
@@ -3061,7 +3083,6 @@ function setDisparador(id) {
   const d = DISPARADORES.find(x=>x.id===id);
   const r = registroPanel();
   if(!d || !r) return;
-  clearTimeout(cierreAutoTimer);
 
   const ids = idsDisparador(r);
   const yaEstaba = ids.includes(id);
@@ -3087,26 +3108,9 @@ function setDisparador(id) {
   buildCigarrillos();
   pintarDisparadores();
   pintarAfinar();          // el botón de abajo pasa de "Ahora no" a "Listo ✓"
-  revisarCierreAuto();
 }
 
-// Como ahora puede marcar un motivo del cuerpo Y uno de la mente, el panel NO se cierra solo
-// al marcar el primero: se queda abierto hasta que ella toque "Listo ✓" ... o hasta que ya
-// tenga los dos lados + la fuerza (ahí no hay nada más que preguntar). Pausa corta para
-// corregir un toque; no se cierra si está leyendo la micro-intervención o con "afinar más" abierto.
-let cierreAutoTimer = null;
-function revisarCierreAuto() {
-  clearTimeout(cierreAutoTimer);
-  const r = registroPanel();
-  if(!r || !r.fuerza) return;
-  const grupos = idsDisparador(r).map(grupoDisparador);
-  if(!(grupos.includes('cuerpo') && grupos.includes('mente'))) return;
-  cierreAutoTimer = setTimeout(() => {
-    const micro = document.getElementById('micro-accion');
-    if(!registroPanel() || afinarAbierto || (micro && micro.classList.contains('on'))) return;
-    cerrarDisparador();
-  }, 1200);
-}
+// El panel nunca se cierra solo: se queda abierto hasta que ella toque «Listo» o «Ahora no».
 
 // ── AFINAR EL REGISTRO (opcional, después de guardar) ──
 // Fuerza de la gana, si lo vio venir, qué tan a la mano estaba, qué buscaba y dónde lo
@@ -3114,12 +3118,14 @@ function revisarCierreAuto() {
 const registroPanel = () => panelId ? (panelTipo==='ola' ? olasHoy : cigarrillosHoy).find(x=>x.id===panelId) : null;
 const afinarOcupado = () => !!afinarTimer || afinarGuardando>0 || Object.keys(afinarCambios).length>0;
 
-function toggleAfinar() {
-  clearTimeout(cierreAutoTimer);
-  afinarAbierto = !afinarAbierto;
-  pintarAfinar();
-}
+// Lo que sale de guia_privada (las listas no viven en el código)
+const listaGuia = k => ((GUIA.consumo_listas || {})[k]) || [];
+const escapar = t => String(t==null?'':t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Texto de la escala 1–10 de la guía para un número
+const textoEscala = n => { const e = ((GUIA.consumo_guia||{}).escala||[]).find(x => n>=x.de && n<=x.a); return e ? e.texto : ''; };
 
+// Antes / Después del episodio (autorregistro funcional). Todo opcional, un tap por dato;
+// el mismo tap otra vez lo quita. Lo escrito se guarda solo, sin botón.
 function pintarAfinar() {
   const cont = document.getElementById('afinar-capas');
   if(!cont) return;
@@ -3131,52 +3137,329 @@ function pintarAfinar() {
   // `actual` es un id suelto o, en las de varias opciones, una lista de ids
   const pills = (campo, lista, actual) => `<div class="granular-pills">${lista.map(o =>
     `<button class="granular-pill${(Array.isArray(actual) ? actual.includes(o.id) : o.id===actual)?' selected':''}" onclick="setAfinar('${campo}','${o.id}')">${o.label}</button>`).join('')}</div>`;
+  const escala = campo => {
+    const v = Number(r[campo]) || 0;
+    return `<div class="capa-int escala10">${[1,2,3,4,5,6,7,8,9,10].map(n =>
+      `<button class="int-pill${n===v?' selected':''}" onclick="setAfinar('${campo}',${n})">${n}</button>`).join('')}</div>
+      ${v ? `<div class="escala-texto">${escapar(textoEscala(v))}</div>` : ''}`;
+  };
+  const texto = (campo, ph, val = r[campo]) => `<input class="log-nota-input afinar-texto" type="text" value="${escapar(val||'')}"
+      placeholder="${ph}" oninput="escribirAfinar('${campo}',this.value)">`;
   const lista = v => (v||'').split('|').filter(Boolean);
-  const cuerpoSel = (r.cuerpo||'').split('|').filter(Boolean);
-  const respondido = !!(r.disparador || r.fuerza || r.acceso || r.funcion || r.cuerpo || r.que_ayudo ||
-                        r.lo_vi_venir===true || r.lo_vi_venir===false);
+  const cuerpoSel = lista(r.cuerpo);
 
-  // Fuerza: siempre a la vista, una línea. Lo demás queda detrás de "afinar más".
+  // Contexto: una de la lista o, con "Otro", lo que ella escriba
+  const ctxLista = listaGuia('contexto');
+  const ctxConocido = ctxLista.some(o => o.id===r.contexto && !o.escribir);
+  const ctxOtro = r.contexto!=null && !ctxConocido;
+  const ctxPills = `<div class="granular-pills">${ctxLista.map(o => {
+      const on = o.escribir ? ctxOtro : o.id===r.contexto;
+      return `<button class="granular-pill${on?' selected':''}" onclick="setAfinar('contexto','${o.id}')">${o.label}</button>`; }).join('')}</div>
+      ${ctxOtro ? texto('contexto','¿dónde / con quién / qué hacías?', r.contexto==='otro' ? '' : r.contexto) : ''}`;
+
+  const alternativas = listaGuia('alternativas').filter(a => !esOla || a.solo!=='consumo');
+  const demoras = listaGuia('demora').map(m => ({id:String(m), label: m===0 ? 'No esperé' : `${m} min`}));
+  const respondido = ['disparador','fuerza','acceso','funcion','cuerpo','que_ayudo','contexto','op_motivacional','emocion',
+    'pensamiento','demora_min','fuerza_despues','consecuencia_inmediata','aprendizaje','resultado']
+    .some(k => r[k]!=null && r[k]!=='') || r.lo_vi_venir===true || r.lo_vi_venir===false;
+
   cont.innerHTML = `
-    <div class="capa-fila">
-      <span class="granular-label">Qué tan fuerte</span>
-      <div class="capa-int">${[1,2,3,4,5].map(n =>
-        `<button class="int-pill${n===Number(r.fuerza)?' selected':''}" onclick="setAfinar('fuerza',${n})">${n}</button>`).join('')}</div>
-    </div>
-    <button class="capa-link" onclick="toggleAfinar()">${afinarAbierto?'▾':'▸'} Afinar más</button>
-    ${afinarAbierto ? `
-      ${esOla ? '' : sec('¿Lo viste venir?', pills('lo_vi_venir', [{id:'si',label:'Lo vi venir'},{id:'no',label:'Fue automático'}],
-          r.lo_vi_venir===true ? 'si' : r.lo_vi_venir===false ? 'no' : ''))}
-      ${sec('¿Qué tan a la mano estaba?', pills('acceso', [{id:'mano',label:'A la mano'},{id:'costo',label:'Me costó'}], r.acceso))}
-      ${sec(esOla ? '¿Qué buscaba la gana? (puedes marcar varias)' : '¿Qué buscabas? (puedes marcar varias)', pills('funcion', FUNCIONES, lista(r.funcion)))}
-      ${esOla ? sec('¿Qué ayudó a que pasara? (puedes marcar varias)', pills('que_ayudo', AYUDAS_OLA, lista(r.que_ayudo))) : ''}
-      ${sec('¿Dónde lo sentías en el cuerpo?', `<div class="granular-pills">${CUERPO.map(c =>
-        `<button class="granular-pill${cuerpoSel.includes(c)?' selected':''}" data-p="${c}" onclick="setAfinar('cuerpo',this.dataset.p)">${c}</button>`).join('')}</div>`)}
-    ` : ''}
+    ${sec('Qué tan fuerte (1–10)', escala('fuerza'))}
+    ${sec('¿Dónde estabas?', ctxPills)}
+    ${sec('¿Con qué venías cargando?', pills('op_motivacional', listaGuia('op_motivacional'), r.op_motivacional))}
+    ${sec('¿Qué emoción había?', pills('emocion', listaGuia('emociones'), r.emocion))}
+    ${sec('¿Qué pensamiento apareció?', texto('pensamiento','una frase, como la pensaste'))}
+    ${esOla ? '' : sec('¿Lo viste venir?', pills('lo_vi_venir', [{id:'si',label:'Lo vi venir'},{id:'no',label:'Fue automático'}],
+        r.lo_vi_venir===true ? 'si' : r.lo_vi_venir===false ? 'no' : ''))}
+    ${sec('¿Qué tan a la mano estaba?', pills('acceso', [{id:'mano',label:'A la mano'},{id:'costo',label:'Me costó'}], r.acceso))}
+    ${sec(esOla ? '¿Qué buscaba la gana? (puedes marcar varias)' : '¿Qué buscabas? (puedes marcar varias)', pills('funcion', FUNCIONES, lista(r.funcion)))}
+    ${sec('¿Dónde lo sentías en el cuerpo?', `<div class="granular-pills">${CUERPO.map(c =>
+      `<button class="granular-pill${cuerpoSel.includes(c)?' selected':''}" data-p="${escapar(c)}" onclick="setAfinar('cuerpo',this.dataset.p)">${c}</button>`).join('')}</div>`)}
+
+    <div class="afinar-tramo">Después</div>
+    ${esOla ? sec('¿Cómo terminó?', pills('resultado', listaGuia('resultado').filter(o => o.id!=='si'), r.resultado||'no')) : ''}
+    ${sec('¿Esperaste antes?', pills('demora_min', demoras, r.demora_min==null ? '' : String(r.demora_min)))}
+    ${sec(esOla ? '¿Qué ayudó a que pasara? (puedes marcar varias)' : '¿Qué hiciste en vez? (puedes marcar varias)', pills('que_ayudo', alternativas, lista(r.que_ayudo)))}
+    ${sec('Qué tan fuerte después (1–10)', escala('fuerza_despues'))}
+    ${sec('¿Cómo te dejó?', texto('consecuencia_inmediata','cómo quedaste justo después'))}
+    ${sec(esOla ? '¿Qué te llevas de esta vez?' : '¿En qué momento habría cabido una alternativa?',
+          texto('aprendizaje', esOla ? 'qué funcionó, qué notaste…' : 'sin juzgarte: dónde, a qué hora, qué hubiera ayudado'))}
     <div><button class="${respondido?'micro-accion-listo':'disparador-skip'}" onclick="cerrarDisparador()">${respondido?'Listo ✓':'Ahora no'}</button></div>`;
 }
+
+const AFINAR_VARIAS = ['cuerpo','funcion','que_ayudo'];               // varias opciones, guardadas como 'a|b'
+const AFINAR_NUMERO = ['fuerza','fuerza_despues','demora_min'];
 
 function setAfinar(campo, valor) {
   const r = registroPanel();
   if(!r) return;
   let v;
-  if(campo==='cuerpo' || campo==='funcion' || campo==='que_ayudo') {   // varias opciones, guardadas como 'a|b'
+  if(AFINAR_VARIAS.includes(campo)) {
     const lista = (r[campo]||'').split('|').filter(Boolean);
     const i = lista.indexOf(valor);
     if(i>=0) lista.splice(i,1); else lista.push(valor);
     v = lista.join('|') || null;
-  } else if(campo==='fuerza') {
-    v = Number(r.fuerza)===valor ? null : valor;
+  } else if(AFINAR_NUMERO.includes(campo)) {
+    const n = Number(valor);
+    v = (r[campo]!=null && Number(r[campo])===n) ? null : n;
   } else if(campo==='lo_vi_venir') {
     const nuevo = valor==='si';
     v = r.lo_vi_venir===nuevo ? null : nuevo;
+  } else if(campo==='contexto') {
+    const o = listaGuia('contexto').find(x => x.id===valor);
+    const conocido = r.contexto!=null && listaGuia('contexto').some(x => x.id===r.contexto && !x.escribir);
+    if(o && o.escribir) v = (r.contexto!=null && !conocido) ? null : 'otro';   // "Otro": abre el campo para escribir
+    else v = r.contexto===valor ? null : valor;
+  } else if(campo==='resultado') {
+    v = valor==='no' ? null : (r.resultado===valor ? null : valor);       // sin marcar = no consumí
   } else {
     v = r[campo]===valor ? null : valor;
   }
   r[campo] = v;
   marcarCambio(campo, v);
   pintarAfinar();
-  if(campo==='fuerza') revisarCierreAuto(); else clearTimeout(cierreAutoTimer);
+  if(campo==='resultado') buildCigarrillos();   // la lista dice "pasó la ola" o "lo pospuse"
+}
+
+// Lo escrito se manda solo (0,8 s después de la última tecla) y no se repinta el panel
+// mientras escribe, para no perder el cursor.
+function escribirAfinar(campo, valor) {
+  const r = registroPanel();
+  if(!r) return;
+  let v = valor.trim() ? valor : null;
+  if(campo==='contexto' && v===null) v = 'otro';   // borró lo escrito: el campo sigue abierto
+  r[campo] = v;
+  marcarCambio(campo, v);
+}
+
+// Consecuencia posterior: a la mañana siguiente, una línea sobre lo de ayer. Si ayer no hubo
+// consumo, no aparece nada. Lo escrito queda en cada registro de ayer.
+let ayerConsumo = [];
+let ayerTimer = null;
+async function cargarAyerConsumo() {
+  const cont = document.getElementById('ayer-consumo');
+  if(!cont || ayerTimer || document.activeElement?.id==='ayer-consumo-input') return;
+  const d = new Date(); d.setDate(d.getDate()-1);
+  try {
+    const data = await sbLog('cigarrillos','GET',null,`?fecha=eq.${getLocalDate(d)}&select=id,consecuencia_posterior`);
+    ayerConsumo = Array.isArray(data) ? data : [];
+  } catch(e){ console.error('Error cargando lo de ayer:', e); return; }
+  if(!ayerConsumo.length) { cont.innerHTML = ''; return; }
+  const escrito = (ayerConsumo.find(x => x.consecuencia_posterior) || {}).consecuencia_posterior || '';
+  cont.innerHTML = `<div class="afinar-sec"><div class="granular-label">Lo de ayer: ¿cómo te dejó hoy?</div>
+    <input id="ayer-consumo-input" class="log-nota-input afinar-texto" type="text" value="${escapar(escrito)}"
+      placeholder="cuerpo, ánimo, sueño… (opcional)" oninput="escribirAyer(this.value)"></div>`;
+}
+let ayerValor = null;
+function escribirAyer(valor) {
+  ayerValor = valor;
+  clearTimeout(ayerTimer);
+  ayerTimer = setTimeout(guardarAyer, 800);
+}
+async function guardarAyer() {
+  clearTimeout(ayerTimer);
+  const ids = ayerConsumo.map(x => x.id);
+  if(!ids.length || ayerValor===null) { ayerTimer = null; return; }
+  const valor = ayerValor; ayerValor = null;
+  setSyncing(true);
+  try {
+    await sbLog('cigarrillos','PATCH',{consecuencia_posterior: valor.trim() || null},`?id=in.(${ids.join(',')})`);
+    setSyncing(false); clearSyncError();
+  } catch(e){ console.error('Error guardando lo de ayer:', e); setSyncError(); }
+  ayerTimer = null;
+}
+
+
+// ── TENGO GANAS: protocolo de 10 pasos (guía de la psicóloga, en guia_privada) ──
+// Pasos 1–5 observar, 6–10 elegir. La espera de 10 min corre aunque salga de la app
+// (se guarda la hora de inicio en este dispositivo). Nada es obligatorio: se puede decidir
+// en cualquier momento. Al decidir, queda registrado como ola o consumo con lo marcado.
+const GANAS_LS = 'ms_ganas_v1';
+let ganas = null;          // {inicio, espera_inicio, fuerza, contexto, cuerpo, funcion, que_ayudo, fuerza_despues, consumo}
+let ganasTick = null;
+try { ganas = JSON.parse(localStorage.getItem(GANAS_LS) || 'null'); } catch(e){ ganas = null; }
+const guardarGanas = () => { try { ganas ? localStorage.setItem(GANAS_LS, JSON.stringify(ganas)) : localStorage.removeItem(GANAS_LS); } catch(e){} };
+
+function abrirGanas() {
+  if(!ganas) { ganas = {inicio: Date.now()}; guardarGanas(); }
+  pintarGanas();
+  const box = document.getElementById('ganas-box');
+  if(box) setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
+function cerrarGanas() {        // se esconde; lo marcado sigue ahí si vuelve a abrir
+  const box = document.getElementById('ganas-box');
+  if(box) box.innerHTML = '';
+  clearInterval(ganasTick); ganasTick = null;
+  pintarBotonGanas();
+}
+function descartarGanas() { ganas = null; guardarGanas(); cerrarGanas(); }
+function pintarBotonGanas() {
+  const b = document.getElementById('ganas-btn');
+  if(b) b.innerHTML = `<i class="t-ico t-ico-reloj"></i> ${ganas ? 'Tengo ganas · seguir donde iba' : 'Tengo ganas'}`;
+}
+
+function setGanas(campo, valor) {
+  if(!ganas) return;
+  if(['cuerpo','funcion','que_ayudo'].includes(campo)) {
+    const l = (ganas[campo]||'').split('|').filter(Boolean);
+    const i = l.indexOf(valor); if(i>=0) l.splice(i,1); else l.push(valor);
+    ganas[campo] = l.join('|') || null;
+  } else if(campo==='fuerza' || campo==='fuerza_despues') {
+    ganas[campo] = Number(ganas[campo])===Number(valor) ? null : Number(valor);
+  } else {
+    ganas[campo] = ganas[campo]===valor ? null : valor;
+  }
+  guardarGanas();
+  pintarGanas();
+}
+
+function empezarEspera() { if(!ganas) return; ganas.espera_inicio = Date.now(); guardarGanas(); pintarGanas(); }
+const minutosEsperados = () => ganas && ganas.espera_inicio ? Math.floor((Date.now()-ganas.espera_inicio)/60000) : null;
+function textoReloj() {
+  if(!ganas || !ganas.espera_inicio) return '';
+  const falta = Math.max(0, 600 - Math.floor((Date.now()-ganas.espera_inicio)/1000));
+  return falta ? `${Math.floor(falta/60)}:${String(falta%60).padStart(2,'0')}` : 'Pasaron los 10 minutos';
+}
+
+function pintarGanas() {
+  const box = document.getElementById('ganas-box');
+  if(!box || !ganas) return;
+  pintarBotonGanas();
+  const G = GUIA.consumo_guia || {};
+  const pasos = G.pasos || [];
+  const paso = n => { const x = pasos.find(p => p.n===n); return x ? `<div class="ganas-paso"><span class="ganas-n">${n}</span> ${escapar(x.texto)}</div>` : ''; };
+  const pills = (campo, lista, sel) => `<div class="granular-pills">${lista.map(o => {
+      const on = Array.isArray(sel) ? sel.includes(o.id) : o.id===sel;
+      return `<button class="granular-pill${on?' selected':''}" data-v="${escapar(o.id)}" onclick="setGanas('${campo}',this.dataset.v)">${o.label}</button>`; }).join('')}</div>`;
+  const escala = campo => { const v = Number(ganas[campo])||0;
+    return `<div class="capa-int escala10">${[1,2,3,4,5,6,7,8,9,10].map(n =>
+      `<button class="int-pill${n===v?' selected':''}" onclick="setGanas('${campo}',${n})">${n}</button>`).join('')}</div>
+      ${v ? `<div class="escala-texto">${escapar(textoEscala(v))}</div>` : ''}`; };
+  const lista = v => (v||'').split('|').filter(Boolean);
+  const funcSel = lista(ganas.funcion);
+  // Paso 7: lo que la guía propone para la función marcada
+  const guiaFunc = funcSel.map(id => (FUNCIONES.find(f => f.id===id)||{}).guia).filter(Boolean)
+    .map(g => (G.por_funcion||[]).find(x => x.id===g)).filter(Boolean);
+  const reloj = textoReloj();
+
+  box.innerHTML = `
+  <div class="ganas">
+    <div class="afinar-tramo afinar-tramo-primero">Observar</div>
+    ${G.fases && G.fases.observar ? `<div class="disparador-hint">${escapar(G.fases.observar)}</div>` : ''}
+    ${paso(1)}${paso(2)}
+    ${paso(3)}
+    <div class="afinar-sec"><div class="granular-label">¿Dónde estás?</div>${pills('contexto', listaGuia('contexto').filter(o=>!o.escribir), ganas.contexto)}</div>
+    <div class="afinar-sec"><div class="granular-label">¿Dónde lo sientes?</div>${pills('cuerpo', CUERPO.map(c=>({id:c,label:c})), lista(ganas.cuerpo))}</div>
+    ${paso(4)}
+    ${escala('fuerza')}
+    ${G.escala_intro ? `<div class="disparador-hint">${escapar(G.escala_intro)}</div>` : ''}
+    ${paso(5)}
+    ${pills('funcion', FUNCIONES, funcSel)}
+
+    <div class="afinar-tramo">Elegir</div>
+    ${paso(6)}
+    ${ganas.espera_inicio
+      ? `<div class="ganas-reloj" id="ganas-reloj">${reloj}</div>
+         ${reloj==='Pasaron los 10 minutos' ? `<div class="disparador-hint">${escapar(G.nota_10min||'')}</div>
+           <button class="capa-link" onclick="empezarEspera()">Otros 10 minutos</button>` : ''}`
+      : `<button class="ola-btn" onclick="empezarEspera()">Empezar los 10 minutos</button>`}
+    ${paso(7)}
+    ${guiaFunc.map(x => `<div class="ganas-guia"><b>${escapar(x.si)}:</b> ${escapar(x.alternativa)}</div>`).join('')}
+    ${pills('que_ayudo', listaGuia('alternativas').filter(a => a.solo!=='consumo'), lista(ganas.que_ayudo))}
+    ${paso(8)}
+    ${escala('fuerza_despues')}
+    ${G.fases && G.fases.elegir ? `<div class="disparador-hint">${escapar(G.fases.elegir)}</div>` : ''}
+    ${paso(9)}
+    <div class="ganas-decidir">
+      <button class="micro-accion-listo" onclick="decidirGanas('no')">No consumí</button>
+      <button class="micro-accion-listo" onclick="decidirGanas('pospuse')">Lo pospongo</button>
+      ${ganas.consumo
+        ? `<span class="granular-label">¿Cuántos?</span> ${[1,2,3].map(n=>`<button class="int-pill" onclick="decidirGanas('si',${n})">${n}</button>`).join('')}`
+        : `<button class="micro-accion-listo" onclick="ganas.consumo=true;pintarGanas()">Consumí</button>`}
+    </div>
+    ${paso(10)}
+    <div class="disparador-hint">Al decidir se guarda y se abre el «Después» para las consecuencias.</div>
+    <div class="ganas-pie"><button class="disparador-skip" onclick="cerrarGanas()">Cerrar por ahora</button>
+      <button class="disparador-skip" onclick="descartarGanas()">Empezar de nuevo</button></div>
+  </div>`;
+
+  clearInterval(ganasTick); ganasTick = null;
+  if(ganas.espera_inicio && reloj!=='Pasaron los 10 minutos') {
+    ganasTick = setInterval(() => {
+      const el = document.getElementById('ganas-reloj');
+      if(!el || !ganas) { clearInterval(ganasTick); ganasTick = null; return; }
+      const t = textoReloj();
+      if(t==='Pasaron los 10 minutos') pintarGanas(); else el.textContent = t;
+    }, 1000);
+  }
+}
+
+// Paso 9: queda registrado con todo lo marcado y la hora en que empezaron las ganas.
+async function decidirGanas(resultado, cantidad) {
+  if(!ganas) return;
+  const g = ganas;
+  const ini = new Date(g.inicio || Date.now());
+  const datos = {
+    fecha: getLocalDate(ini),
+    hora: `${String(ini.getHours()).padStart(2,'0')}:${String(ini.getMinutes()).padStart(2,'0')}:00`,
+    fuerza: g.fuerza || null, contexto: g.contexto || null, cuerpo: g.cuerpo || null,
+    funcion: g.funcion || null, que_ayudo: g.que_ayudo || null, fuerza_despues: g.fuerza_despues || null,
+    demora_min: minutosEsperados()
+  };
+  Object.keys(datos).forEach(k => { if(datos[k]==null) delete datos[k]; });
+  ganas = null; guardarGanas(); cerrarGanas();
+  if(resultado==='si') await registrarPausa(cantidad || 1, datos);
+  else await registrarOla(resultado==='pospuse' ? {...datos, resultado:'pospuse'} : datos);
+}
+
+// La guía completa (objetivo, entorno, escala, qué hacer según la función, si consumo)
+let guiaAbierta = false;
+function pintarGuiaLink() {
+  const b = document.getElementById('guia-link');
+  if(!b) return;
+  const hay = !!GUIA.consumo_guia;
+  b.style.display = hay ? '' : 'none';
+  b.textContent = `${guiaAbierta?'▾':'▸'} Ver la guía`;
+}
+function toggleGuia() {
+  guiaAbierta = !guiaAbierta;
+  pintarGuiaLink();
+  const cont = document.getElementById('guia-texto');
+  const G = GUIA.consumo_guia;
+  if(!cont) return;
+  if(!guiaAbierta || !G) { cont.innerHTML = ''; return; }
+  const li = arr => `<ol class="guia-lista">${arr.map(x=>`<li>${escapar(x)}</li>`).join('')}</ol>`;
+  cont.innerHTML = `<div class="guia">
+    ${G.objetivo ? `<p>${escapar(G.objetivo)}</p>` : ''}
+    <div class="granular-label">Preparar el entorno</div>
+    ${(G.entorno||[]).map(e=>`<p><b>${escapar(e.titulo)}.</b> ${escapar(e.texto)} <span class="guia-nota">${escapar(e.nota||'')}</span></p>`).join('')}
+    <div class="granular-label">Los 10 pasos</div>${li((G.pasos||[]).map(p=>p.texto))}
+    <div class="granular-label">Escala del impulso</div>
+    <p>${escapar(G.escala_intro||'')}</p>
+    ${(G.escala||[]).map(e=>`<p><b>${e.de}–${e.a}:</b> ${escapar(e.texto)}</p>`).join('')}
+    <div class="granular-label">Según para qué son las ganas</div>
+    ${(G.por_funcion||[]).map(f=>`<p><b>${escapar(f.si)}</b> (${escapar(f.funcion)}) ${escapar(f.alternativa)}</p>`).join('')}
+    ${G.si_consumo ? `<div class="granular-label">Si consumo</div><p>${escapar(G.si_consumo.intro)}</p>${li(G.si_consumo.pasos||[])}` : ''}
+  </div>`;
+}
+
+// Si consumí: el consumo es información, no una falla. Los pasos de la guía, cortos y arriba del
+// panel; el resto del panel ya es el registro que esos pasos piden (qué pasó antes, función, después).
+function pintarSinCastigo() {
+  const cont = document.getElementById('sin-castigo');
+  if(!cont) return;
+  const sc = (GUIA.consumo_guia || {}).si_consumo;
+  if(panelTipo!=='consumo' || !sc) { cont.innerHTML = ''; return; }
+  cont.innerHTML = `<div class="sin-castigo">
+    <div class="sin-castigo-intro">${escapar(sc.intro)}</div>
+    <ol class="guia-lista">${(sc.pasos||[]).map(x => `<li>${escapar(x)}</li>`).join('')}</ol>
+  </div>`;
+}
+
+// Tocar un registro de la lista lo vuelve a abrir: el "Después" suele llegar más tarde.
+function afinarRegistro(tipo, id) {
+  ultimoRegistroId = id;
+  abrirDisparador(tipo);
 }
 
 // Anota el cambio y lo manda tras 0,8 s: junta toques seguidos en una sola petición por registro.
@@ -3280,7 +3563,7 @@ function buildCigarrillos() {
         <div class="log-item log-item-ola">
           <div class="log-item-info">
             <span class="log-item-hora">${formatHora12(x.hora)||'—'}</span>
-            <span class="log-item-detalle">🌊 pasó la ola</span>
+            <span class="log-item-detalle afinable" onclick="afinarRegistro('ola','${x.id}')">🌊 ${x.resultado==='pospuse'?'lo pospuse':'pasó la ola'}</span>
             ${etiquetas}
           </div>
           <button class="log-item-del" aria-label="Borrar" onclick="borrarOla('${x.id}')">✕</button>
@@ -3289,7 +3572,7 @@ function buildCigarrillos() {
         <div class="log-item">
           <div class="log-item-info">
             <span class="log-item-hora editable" onclick="editarHoraCigarrillo('${x.id}')">${formatHora12(x.hora)||'—'}</span>
-            <span class="log-item-detalle">${METODO_LABEL[x.metodo] || '🚬 cigarrillo'} · ${x.cantidad}</span>
+            <span class="log-item-detalle afinable" onclick="afinarRegistro('consumo','${x.id}')">${METODO_LABEL[x.metodo] || '🚬 cigarrillo'} · ${x.cantidad}</span>
             ${etiquetas}
           </div>
           <button class="log-item-del" aria-label="Borrar" onclick="borrarCigarrillo('${x.id}')">✕</button>
@@ -3560,6 +3843,8 @@ async function guardarRegistroDiario(fecha) {
   poner('emocion_fina');
   poner('emocion_intensidad', 'emocion_intensidad', v=>parseInt(v));
   poner('emocion_cuerpo');
+  poner('emocion_pensamiento');
+  poner('emocion_necesidad');
   poner('energia', 'energia', v=>parseInt(v));
   poner('agua');
   poner('pasos', 'pasos', v=>parseInt(v));
@@ -3606,6 +3891,8 @@ async function cargarRegistroDesdeSupabase() {
         if(row.emocion_fina) d.emocion_fina=row.emocion_fina;
         if(row.emocion_intensidad) d.emocion_intensidad=row.emocion_intensidad;
         if(row.emocion_cuerpo) d.emocion_cuerpo=row.emocion_cuerpo;
+        if(row.emocion_pensamiento) d.emocion_pensamiento=row.emocion_pensamiento;
+        if(row.emocion_necesidad) d.emocion_necesidad=row.emocion_necesidad;
         if(row.energia) d.energia=row.energia;
         if(row.agua) d.agua=row.agua;
         if(row.pasos) d.pasos=String(row.pasos);
@@ -3659,7 +3946,7 @@ function setEmocion(el, val) {
 
 // ── EMOCIONES: emoción principal + 3 capas opcionales ──
 // Palabra fina (granularidad, Barrett), qué tan fuerte, y dónde se siente en el cuerpo.
-// Las mismas capas funcionan en Hoy ('hoy') y en cada momento ('manana', 'noche').
+// Las mismas capas funcionan en la del día ('hoy', que vive en Mañana) y en la de la noche ('noche').
 // Nada es obligatorio: un tap elige, el mismo tap otra vez quita.
 
 const esExtra = e => !!e && !EMOCIONES_BASICAS.includes(e);
@@ -3692,8 +3979,8 @@ function construirEmocionesHoy() {
 
 // En Hoy los campos viven en registro_diario; en los momentos, en emociones_momento.
 const CAMPO_CAPA = {
-  hoy:     {fina:'emocion_fina', int:'emocion_intensidad', cuerpo:'emocion_cuerpo'},
-  momento: {fina:'emocion_fina', int:'intensidad',         cuerpo:'cuerpo'}
+  hoy:     {fina:'emocion_fina', int:'emocion_intensidad', cuerpo:'emocion_cuerpo', pens:'emocion_pensamiento', nec:'emocion_necesidad'},
+  momento: {fina:'emocion_fina', int:'intensidad',         cuerpo:'cuerpo',         pens:'pensamiento',         nec:'necesidad'}
 };
 const campoCapa = (scope, capa) => CAMPO_CAPA[scope==='hoy' ? 'hoy' : 'momento'][capa];
 
@@ -3774,9 +4061,24 @@ function pintarCapas(scope) {
     <button class="capa-link" onclick="toggleCuerpo('${scope}')">${abierto?'▾':'▸'} Dónde lo siento en el cuerpo${cuerpo.length && !abierto ? ' ('+cuerpo.length+')' : ''}</button>
     ${abierto ? `<div class="granular-pills capa-cuerpo">${CUERPO.map(c =>
       `<button class="granular-pill${cuerpo.includes(c)?' selected':''}" data-p="${c}" onclick="setCapa('${scope}','cuerpo',this.dataset.p)">${c}</button>`).join('')}</div>` : ''}
+    <div class="granular-label">¿Qué pensamiento la acompañaba?</div>
+    <input class="log-nota-input afinar-texto" type="text" value="${escapar(d[campoCapa(scope,'pens')]||'')}"
+      placeholder="una frase, como la pensaste" oninput="escribirCapa('${scope}','pens',this.value)">
+    <div class="granular-label">¿Qué necesitabas en ese momento?</div>
+    <input class="log-nota-input afinar-texto" type="text" value="${escapar(d[campoCapa(scope,'nec')]||'')}"
+      placeholder="descansar, compañía, bajar la carga…" oninput="escribirCapa('${scope}','nec',this.value)">
     <div><button class="micro-accion-listo" onclick="cerrarEmocion('${scope}')">Listo ✓</button></div>`;
   caja.classList.add('on');
   aplicarVistaEmocion(scope);
+}
+
+// Pensamiento y necesidad: se guardan solos al escribir, sin repintar (no se pierde el cursor)
+function escribirCapa(scope, capa, valor) {
+  const d = objetoCapas(scope);
+  if(!d || !d.emocion) return;
+  clearTimeout(emoCierreTimer[scope]);   // escribiendo: no se pliega
+  d[campoCapa(scope, capa)] = valor.trim() ? valor : '';
+  if(scope === 'hoy') saveTodayLocal(); else guardarMomento(fechaActiva, scope);
 }
 
 function toggleCuerpo(scope) {
@@ -3892,6 +4194,8 @@ async function guardarMomentoAhora(fecha, m) {
   poner('emocion_fina', d.emocion_fina);
   poner('intensidad', d.intensidad, v=>parseInt(v));
   poner('cuerpo', d.cuerpo);
+  poner('pensamiento', d.pensamiento);
+  poner('necesidad', d.necesidad);
   poner('hora', d.hora);
 
   setSyncing(true);
@@ -3915,7 +4219,7 @@ async function cargarMomentos(fecha) {
     if(!Array.isArray(filas) || momentosGuardando > 0 || Object.keys(momentoTimers).length) return false;
     const antes = JSON.stringify(momentosCache[fecha] || {});
     const dia = {};
-    filas.forEach(r => { dia[r.momento] = {emocion:r.emocion||'', emocion_fina:r.emocion_fina||'', intensidad:r.intensidad||'', cuerpo:r.cuerpo||'', hora:r.hora||''}; });
+    filas.forEach(r => { dia[r.momento] = {emocion:r.emocion||'', emocion_fina:r.emocion_fina||'', intensidad:r.intensidad||'', cuerpo:r.cuerpo||'', pensamiento:r.pensamiento||'', necesidad:r.necesidad||'', hora:r.hora||''}; });
     const local = momentosCache[fecha] || {};
     Object.keys(local).forEach(k => { if(!dia[k]) dia[k] = local[k]; });
     momentosCache[fecha] = dia;
@@ -3924,6 +4228,168 @@ async function cargarMomentos(fecha) {
     console.error('Error cargando momentos:', e);
     return false;
   }
+}
+
+// ── LA NOCHE (tabla noches; fecha = el día en que empieza la noche) ──
+// En Noche: la rutina de descanso de la guía, horas, cansancio, activación, ganas y la meta.
+// En Mañana: cómo fue la noche anterior. La calidad del sueño solo se lee (la escribe otro chat).
+// Todo opcional: un tap marca, el mismo tap quita. Solo se mandan los campos tocados.
+let nochesCache = {};        // fecha -> fila
+let nocheSucios = {};        // fecha -> {campo:true} lo que falta mandar
+let nocheTimers = {};
+let nochesGuardando = 0;
+const NOCHE_NUMERO = ['cansancio','activacion','impulso','latencia_min','despertares'];
+const fechaAnterior = f => { const d = new Date(f+'T12:00:00'); d.setDate(d.getDate()-1); return getLocalDate(d); };
+const nocheEscribiendo = () => { const a = document.activeElement; return !!(a && a.tagName==='INPUT' && a.closest('#noche-registro, #noche-anterior')); };
+const nochePendiente = () => Object.keys(nocheTimers).length>0 || Object.values(nocheSucios).some(s => Object.keys(s).length);
+
+async function cargarNoches(fecha) {
+  const ayer = fechaAnterior(fecha);
+  try {
+    const filas = await sbLog('noches','GET',null,`?fecha=in.(${ayer},${fecha})`);
+    if(!Array.isArray(filas) || nochesGuardando>0 || nochePendiente() || nocheEscribiendo()) return false;
+    const antes = JSON.stringify([nochesCache[ayer], nochesCache[fecha]]);
+    [ayer, fecha].forEach(f => {
+      const r = filas.find(x => x.fecha===f);
+      if(r) {
+        ['hora_acoste','hora_intente'].forEach(k => { if(r[k]) r[k] = String(r[k]).slice(0,5); });
+        nochesCache[f] = r;
+      } else if(!nochesCache[f]) nochesCache[f] = {};
+    });
+    return JSON.stringify([nochesCache[ayer], nochesCache[fecha]]) !== antes;
+  } catch(e){
+    console.error('Error cargando la noche:', e);
+    return false;
+  }
+}
+
+function setNoche(fecha, campo, valor) {
+  const r = nochesCache[fecha] || (nochesCache[fecha] = {});
+  let v;
+  if(campo==='rutina') {
+    const lista = (r.rutina||'').split('|').filter(Boolean);
+    const i = lista.indexOf(valor);
+    if(i>=0) lista.splice(i,1); else lista.push(valor);
+    v = lista.join('|') || null;
+  } else if(NOCHE_NUMERO.includes(campo)) {
+    const n = Number(valor);
+    v = (r[campo]!=null && Number(r[campo])===n) ? null : n;
+  } else if(campo==='meta_cumplida') {
+    v = r.meta_cumplida===true ? null : true;
+  } else if(campo==='estado_despertar') {
+    const o = listaGuia('estado_despertar').find(x => x.id===valor);
+    const conocido = r.estado_despertar!=null && listaGuia('estado_despertar').some(x => x.id===r.estado_despertar && !x.escribir);
+    if(o && o.escribir) v = (r.estado_despertar!=null && !conocido) ? null : 'otro';   // "Otro": abre el campo
+    else v = r.estado_despertar===valor ? null : valor;
+  } else {
+    v = r[campo]===valor ? null : valor;
+  }
+  r[campo] = v;
+  guardarNoche(fecha, campo);
+  pintarNoches();
+}
+
+// Texto y horas: se guarda sin repintar (no se pierde el foco)
+function escribirNoche(fecha, campo, valor) {
+  const r = nochesCache[fecha] || (nochesCache[fecha] = {});
+  r[campo] = valor.trim() ? valor.trim() : (campo==='estado_despertar' ? 'otro' : null);   // "Otro" vacío sigue abierto
+  guardarNoche(fecha, campo);
+}
+
+function guardarNoche(fecha, campo) {
+  (nocheSucios[fecha] || (nocheSucios[fecha] = {}))[campo] = true;
+  clearTimeout(nocheTimers[fecha]);
+  nocheTimers[fecha] = setTimeout(() => guardarNocheAhora(fecha), 800);
+}
+
+async function guardarNocheAhora(fecha) {
+  clearTimeout(nocheTimers[fecha]);
+  delete nocheTimers[fecha];
+  const sucios = nocheSucios[fecha] || {};
+  const campos = Object.keys(sucios);
+  if(!campos.length) return;
+  const r = nochesCache[fecha] || {};
+  const payload = {fecha, updated_at: new Date().toISOString()};
+  campos.forEach(k => { payload[k] = (r[k]===undefined || r[k]==='') ? null : r[k]; });
+  nocheSucios[fecha] = {};
+  setSyncing(true);
+  nochesGuardando++;
+  try {
+    await sbLog('noches','POST', payload, '?on_conflict=fecha');
+    setSyncing(false);
+    clearSyncError();
+  } catch(e){
+    console.error('Error guardando la noche:', e);
+    campos.forEach(k => { (nocheSucios[fecha] || (nocheSucios[fecha] = {}))[k] = true; });   // se reintenta
+    setSyncError();
+  } finally {
+    nochesGuardando--;
+  }
+}
+
+function reintentarNoches() {
+  Object.keys(nocheSucios).forEach(f => { if(Object.keys(nocheSucios[f]).length && !nocheTimers[f]) guardarNocheAhora(f); });
+}
+
+function pintarNoches() {
+  const contN = document.getElementById('noche-registro');
+  const contM = document.getElementById('noche-anterior');
+  if(!contN || !contM || nocheEscribiendo()) return;
+  const sec = (titulo, html) => `<div class="afinar-sec"><div class="granular-label">${titulo}</div>${html}</div>`;
+  const pills = (f, campo, lista, actual) => `<div class="granular-pills">${lista.map(o =>
+    `<button class="granular-pill${(Array.isArray(actual) ? actual.includes(o.id) : o.id===actual)?' selected':''}" onclick="setNoche('${f}','${campo}','${o.id}')">${o.label}</button>`).join('')}</div>`;
+  const escala = (f, r, campo) => {
+    const v = Number(r[campo]) || 0;
+    return `<div class="capa-int escala10">${[1,2,3,4,5,6,7,8,9,10].map(n =>
+      `<button class="int-pill${n===v?' selected':''}" onclick="setNoche('${f}','${campo}',${n})">${n}</button>`).join('')}</div>`;
+  };
+  const hora = (f, r, campo) => `<input class="log-nota-input afinar-texto noche-hora" type="time" value="${escapar(r[campo]||'')}"
+      onchange="escribirNoche('${f}','${campo}',this.value)">`;
+  const texto = (f, campo, ph, val) => `<input class="log-nota-input afinar-texto" type="text" value="${escapar(val||'')}"
+      placeholder="${ph}" oninput="escribirNoche('${f}','${campo}',this.value)">`;
+
+  // ── Noche de hoy (la fecha que se está viendo) ──
+  const f = fechaActiva;
+  const r = nochesCache[f] || {};
+  const hechos = (r.rutina||'').split('|').filter(Boolean);
+  const rutina = (GUIA.noche_rutina || {}).rutina || [];
+  contN.innerHTML = `
+    <div class="emotion-title">Tu noche</div>
+    ${rutina.length ? `<div class="noche-rutina">${rutina.map(p => `
+      <button class="noche-paso${hechos.includes(p.id)?' hecho':''}" onclick="setNoche('${f}','rutina','${escapar(p.id)}')">
+        <span class="noche-check"></span>
+        <span class="noche-paso-texto"><b>${escapar(p.momento)}.</b> ${escapar(p.conducta)}${p.objetivo ? `<small>${escapar(p.objetivo)}</small>` : ''}</span>
+      </button>`).join('')}</div>` : ''}
+    <div class="noche-horas">
+      ${sec('Me acosté', hora(f, r, 'hora_acoste'))}
+      ${sec('Intenté dormir', hora(f, r, 'hora_intente'))}
+    </div>
+    ${sec('Cansancio (1–10)', escala(f, r, 'cansancio'))}
+    ${sec('Mente activa (1–10)', escala(f, r, 'activacion'))}
+    ${sec('Ganas de consumir en la noche (1–10)', escala(f, r, 'impulso'))}
+    ${sec('¿Cumpliste hoy la meta que acordaste?', pills(f, 'meta_cumplida', [{id:'si', label:'Sí, la cumplí'}], r.meta_cumplida===true ? 'si' : ''))}`;
+
+  // ── Mañana: la noche anterior ──
+  const fa = fechaAnterior(fechaActiva);
+  const a = nochesCache[fa] || {};
+  const reg = loadRegistroFecha(fechaActiva);
+  const calidad = reg.sueno_calidad;
+  const estados = listaGuia('estado_despertar');
+  const estConocido = estados.some(o => o.id===a.estado_despertar && !o.escribir);
+  const estOtro = a.estado_despertar!=null && !estConocido;
+  const estPills = `<div class="granular-pills">${estados.map(o => {
+      const on = o.escribir ? estOtro : o.id===a.estado_despertar;
+      return `<button class="granular-pill${on?' selected':''}" onclick="setNoche('${fa}','estado_despertar','${o.id}')">${o.label}</button>`; }).join('')}</div>
+      ${estOtro ? texto(fa, 'estado_despertar', '¿cómo despertaste?', a.estado_despertar==='otro' ? '' : a.estado_despertar) : ''}`;
+  const latencias = [5,15,30,45,60,90].map(m => ({id:String(m), label: m===90 ? '90 min o más' : `${m} min`}));
+  const despertares = [0,1,2,3,4].map(n => ({id:String(n), label: n===0 ? 'Ninguno' : n===4 ? '4 o más' : String(n)}));
+  contM.innerHTML = `
+    <div class="emotion-title">Anoche</div>
+    ${calidad ? `<div class="noche-calidad">Calidad del sueño: ${escapar(calidad)}</div>` : ''}
+    ${sec('¿Cuánto tardaste en dormirte?', pills(fa, 'latencia_min', latencias, a.latencia_min==null ? '' : String(a.latencia_min)))}
+    ${sec('¿Cuántas veces te despertaste?', pills(fa, 'despertares', despertares, a.despertares==null ? '' : String(a.despertares)))}
+    ${estados.length ? sec('¿Cómo despertaste?', estPills) : ''}
+    ${sec('¿Qué crees que influyó?', texto(fa, 'influyo', 'cena, pantalla, preocupación, consumo… (opcional)', a.influyo))}`;
 }
 
 let starState={agua:0,energia:0,sueno:0,movimiento:0};
@@ -4466,6 +4932,7 @@ function restoreTodayUI() {
     // La capa de granularidad se repinta siempre: si no hay emoción, se cierra sola
     buildGranularidad(todayData.emocion);
     pintarMomentos();
+    pintarNoches();
     if(todayData.pasos) document.getElementById('input-pasos').value=todayData.pasos;
     if(todayData.agua) {
       document.querySelectorAll('#nivel-agua .nivel-pill').forEach(p=>{if(p.textContent===todayData.agua)p.classList.add('selected');});
@@ -4563,6 +5030,7 @@ function cambiarFechaActiva(fecha) {
   fechaActiva = fecha;
   restoreTodayUI();
   cargarMomentos(fecha).then(cambio => { if(cambio && fechaActiva===fecha) pintarMomentos(); });
+  cargarNoches(fecha).then(() => { if(fechaActiva===fecha) pintarNoches(); });
 }
 
 function buildHabits(panel) {
@@ -4704,7 +5172,133 @@ function reflexionesSemana(ins) {
   return out.slice(0,2);
 }
 
+// ── BALANCE DE LA SEMANA (guía de la psicóloga) ──
+// Indicadores y puntos se calculan de lo registrado; no se guardan. Solo las respuestas
+// de reflexión y cierre van a balance_semanal. Consumir nunca resta puntos, y los puntos
+// solo se ven aquí, en texto: ni en Hoy, ni barras, ni celebraciones.
+let olasSemana = [], nochesSemana = [];
+let balanceRespuestas = {};          // id -> texto, de la semana actual
+let balanceTimer = null, balanceGuardando = 0, balanceSucio = false;   // sucio: falta mandar
+const NOCHE_DESDE = 19, NOCHE_HASTA = 6;   // consumo "nocturno": de 7 p. m. a 6 a. m.
+const horaNum = h => { const m = /^(\d{1,2})/.exec(h||''); return m ? Number(m[1]) : null; };
+const esNocturno = h => { const n = horaNum(h); return n!=null && (n >= NOCHE_DESDE || n < NOCHE_HASTA); };
+const franjaDe = h => { const n = horaNum(h); if(n==null) return null;
+  return n < 6 ? 'madrugada' : n < 12 ? 'mañana' : n < 19 ? 'tarde' : 'noche'; };
+const conAlternativa = x => (x.que_ayudo||'').split('|').some(id => id && id!=='ninguna');
+
+async function cargarSemanaEpisodios() {
+  try {
+    const [o, n, b] = await Promise.all([
+      sbLog('olas','GET',null,`?fecha=in.(${weekDates.join(',')})&order=fecha.asc,hora.asc`),
+      sbLog('noches','GET',null,`?fecha=in.(${weekDates.join(',')})`),
+      sbLog('balance_semanal','GET',null,`?semana=eq.${weekDates[0]}`)
+    ]);
+    if(Array.isArray(o)) olasSemana = o;
+    if(Array.isArray(n)) nochesSemana = n;
+    if(Array.isArray(b) && !balanceSucio && !balanceGuardando && !balanceEscribiendo())
+      balanceRespuestas = (b[0] && b[0].respuestas) || {};
+  } catch(e){ console.error('Error cargando el balance de la semana:', e); }
+}
+
+// Puntos de la semana según las conductas de la guía (consumo_puntos)
+function puntosSemana() {
+  const g = GUIA.consumo_puntos || {};
+  const pts = {}; (g.conductas||[]).forEach(c => pts[c.id] = Number(c.pts)||0);
+  const registros = [...cigarrillosSemana, ...olasSemana];
+  const rutina = (GUIA.noche_rutina || {}).rutina || [];
+  const mitadRutina = Math.max(1, Math.ceil(rutina.length/2));
+  const diasConsumo = new Set(cigarrillosSemana.map(x => x.fecha));
+  const vuelta = f => olasSemana.some(x => x.fecha===f) || nochesSemana.some(x => x.fecha===f && (x.meta_cumplida || x.rutina));
+  const veces = {
+    registrar:   registros.length,
+    demora:      registros.filter(x => Number(x.demora_min) >= 10).length,
+    alternativa: registros.filter(conAlternativa).length,
+    descanso:    nochesSemana.filter(x => (x.rutina||'').split('|').filter(Boolean).length >= mitadRutina).length,
+    meta:        nochesSemana.filter(x => x.meta_cumplida===true).length,
+    // Retomar: el día siguiente a un consumo hay una ola registrada, la meta o la rutina
+    retomar:     weekDates.filter((f,i) => i>0 && diasConsumo.has(weekDates[i-1]) && vuelta(f)).length
+  };
+  const detalle = (g.conductas||[]).map(c => ({label:c.label, veces:veces[c.id]||0, pts:(veces[c.id]||0)*(pts[c.id]||0)}));
+  return {total: detalle.reduce((s,d)=>s+d.pts,0), meta: Number(g.meta)||0, recompensa: g.recompensa||'', regla: g.regla||'', detalle};
+}
+
+const balanceEscribiendo = () => { const a = document.activeElement; return !!(a && a.closest && a.closest('#balance-semana') && /INPUT|TEXTAREA/.test(a.tagName)); };
+
+function htmlBalance() {
+  const bs = GUIA.balance_semanal;
+  if(!bs) return '';
+  const pasados = weekDates.filter((f,i) => i<=todayIdx);
+  const registros = [...cigarrillosSemana, ...olasSemana];
+  const noches = new Set(cigarrillosSemana.filter(x => esNocturno(x.hora)).map(x => x.fecha));
+  const nochesCon = pasados.filter(f => noches.has(f)).length;
+  const contar = (lista, campo, varias) => { const c = {}; lista.forEach(x => (varias ? (x[campo]||'').split('|') : [x[campo]]).forEach(v => { if(v) c[v]=(c[v]||0)+1; })); return Object.entries(c).sort((a,b)=>b[1]-a[1]); };
+  const etiqueta = (lista, id) => ((lista.find(o => o.id===id) || {}).label) || id;
+
+  // Momento con más intensidad: promedio de "qué tan fuerte" por franja del día
+  const porFranja = {};
+  registros.forEach(x => { const fr = franjaDe(x.hora); if(fr && x.fuerza) (porFranja[fr] = porFranja[fr] || []).push(Number(x.fuerza)); });
+  const franja = Object.entries(porFranja).map(([k,v]) => [k, v.reduce((s,n)=>s+n,0)/v.length, v.length]).sort((a,b)=>b[1]-a[1])[0];
+  const emo = contar(cigarrillosSemana, 'emocion').slice(0,2).map(([id]) => etiqueta(listaGuia('emociones'), id));
+  const fun = contar(registros, 'funcion', true)[0];
+  const pens = [...new Set(registros.filter(x => x.pensamiento).map(x => x.pensamiento.trim()))].slice(-3);
+  const p = puntosSemana();
+
+  const fila = (k, v) => `<div class="balance-fila"><span>${k}</span><span class="balance-num">${v}</span></div>`;
+  const indicadores = `
+    ${fila('Noches con consumo nocturno', nochesCon)}
+    ${fila('Noches sin consumo nocturno registrado', pasados.length - nochesCon)}
+    ${fila('Impulsos registrados', registros.length)}
+    ${fila('Veces que esperaste antes', registros.filter(x => Number(x.demora_min) > 0).length)}
+    ${fila('Veces que elegiste otra cosa', registros.filter(conAlternativa).length)}
+    ${franja ? fila('Momento más intenso', `${franja[0]} · ${franja[1].toFixed(1)}`) : ''}
+    ${emo.length ? fila('Emoción más presente al consumir', escapar(emo.join(', '))) : ''}
+    ${fun ? fila('Lo que más se buscaba', escapar(etiqueta(FUNCIONES, fun[0]))) : ''}
+    ${pens.length ? `<div class="balance-pens">${pens.map(t => `«${escapar(t)}»`).join('<br>')}</div>` : ''}`;
+
+  const puntos = p.meta ? `
+    <div class="balance-puntos">${(() => { const para = p.recompensa ? ` para ${escapar(p.recompensa.charAt(0).toLowerCase()+p.recompensa.slice(1))}` : '';
+      return p.total >= p.meta ? `${p.total} puntos: ya están los ${p.meta}${para}` : `${p.total} de ${p.meta}${para}`; })()}</div>
+    <div class="balance-detalle">${p.detalle.filter(d => d.veces).map(d => `${escapar(d.label)}: ${d.pts}`).join(' · ') || 'Todavía nada esta semana.'}</div>
+    ${p.regla ? `<div class="balance-detalle">${escapar(p.regla)}</div>` : ''}` : '';
+
+  const pregunta = q => `<div class="afinar-sec"><div class="balance-q">${escapar(q.texto)}</div>
+    <textarea class="log-nota-input afinar-texto balance-txt" rows="2" oninput="escribirBalance('${q.id}',this.value)">${escapar(balanceRespuestas[q.id]||'')}</textarea></div>`;
+
+  return `
+    <div class="resumen-card" id="balance-semana">
+      <div class="res-title">Balance de la semana</div>
+      ${indicadores}
+      ${puntos}
+      ${(bs.reflexion||[]).length ? `<div class="balance-sub">Lo que observaste</div>${bs.reflexion.map(pregunta).join('')}` : ''}
+      ${(bs.cierre||[]).length ? `<div class="balance-sub">Para cerrar la semana</div>${bs.cierre.map(pregunta).join('')}` : ''}
+    </div>`;
+}
+
+function escribirBalance(id, valor) {
+  if(valor.trim()) balanceRespuestas[id] = valor; else delete balanceRespuestas[id];
+  balanceSucio = true;
+  clearTimeout(balanceTimer);
+  balanceTimer = setTimeout(guardarBalance, 800);
+}
+
+async function guardarBalance() {
+  clearTimeout(balanceTimer); balanceTimer = null;
+  if(!balanceSucio) return;
+  balanceSucio = false;
+  setSyncing(true);
+  balanceGuardando++;
+  try {
+    await sbLog('balance_semanal','POST', {semana: weekDates[0], respuestas: balanceRespuestas, updated_at: new Date().toISOString()}, '?on_conflict=semana');
+    setSyncing(false); clearSyncError();
+  } catch(e){
+    console.error('Error guardando el balance:', e);
+    balanceSucio = true;          // se reintenta en el próximo refresco
+    setSyncError();
+  } finally { balanceGuardando--; }
+}
+
 function buildSemana() {
+  if(balanceEscribiendo()) return;   // no repintar mientras escribe el balance
   if(!datosInsight) cargarDatosInsight().then(() => { if(document.getElementById('panel-semana').classList.contains('on')) buildSemana(); });
   const c=document.getElementById('semana-content');
   let total=0, hecho=0;
@@ -4924,6 +5518,7 @@ function buildSemana() {
           ${experimento ? `<div class="fumado-sep"></div><div class="experimento"><b>Experimento de esta semana</b> · ${experimento}</div>` : ''}`;
       })()}
     </div>
+    ${htmlBalance()}
     <div class="resumen-card gastos-card">
       <div class="res-title">Gastos de la semana 💰</div>
       ${(() => {
@@ -5008,7 +5603,7 @@ function switchPanel(panel) {
   document.querySelectorAll('.nav-pill').forEach(p=>p.classList.remove('on'));
   document.getElementById(`panel-${panel}`).classList.add('on');
   document.querySelector(`.nav-pill.p-${panel}`).classList.add('on');
-  if(panel==='semana') buildSemana();
+  if(panel==='semana') { buildSemana(); cargarSemanaEpisodios().then(() => { if(document.getElementById('panel-semana').classList.contains('on')) buildSemana(); }); }
   Tierra.entra(`panel-${panel}`);
   if(panel==='noche') { document.body.classList.add('night'); document.getElementById('nightBtn').innerHTML='<i class="t-ico t-ico-luna"></i>'; }
   else { document.body.classList.remove('night'); document.getElementById('nightBtn').innerHTML='<i class="t-ico t-ico-sol"></i>'; }
@@ -5067,6 +5662,8 @@ async function refrescoAutomatico() {
         merge('emocion_fina', row.emocion_fina);
         merge('emocion_intensidad', row.emocion_intensidad);
         merge('emocion_cuerpo', row.emocion_cuerpo);
+        merge('emocion_pensamiento', row.emocion_pensamiento);
+        merge('emocion_necesidad', row.emocion_necesidad);
         merge('energia', row.energia);
         merge('agua', row.agua);
         merge('pasos', row.pasos!=null?String(row.pasos):null);
@@ -5115,6 +5712,8 @@ async function refrescoAutomatico() {
     await cargarUltimaVezGatos();
     await cargarUltimaVezHabitos();
     if(await cargarMomentos(fechaActiva)) pintarMomentos();
+    reintentarNoches();
+    if(await cargarNoches(fechaActiva)) pintarNoches();
 
     const despues = JSON.stringify({r: registroCache[fechaActiva], s: state.m[todayIdx], n: state.n[todayIdx]});
 
@@ -5136,6 +5735,8 @@ async function refrescoAutomatico() {
     await cargarGastosHoy();
     await cargarGastosSemana();
     await cargarCigarrillosSemana();
+    if(balanceSucio && !balanceTimer) guardarBalance();
+    await cargarSemanaEpisodios();
     if(document.getElementById('panel-semana').classList.contains('on')) buildSemana();
   } catch(e){
     console.error('Error en refresco automático:', e);
@@ -5158,7 +5759,7 @@ function verificarCambioDeDia() {
 Tierra.fluir({ en: '#panel-hoy, #panel-manana, #panel-noche, #panel-semana, #semana-content', hijos: '.ancla-card, .log-card, .snapshot-row, .emotion-bar, .gatos-card, .ciclo-card, .quick-log, .prog-section, .pregunta-inline, .nutri-link, .resumen-card, #habits-m, #habits-n', ritmo: ['', 'a', 'b'], fuerte: '.ancla-card' });
 function iniciarAutoRefresco() {
   // Si publicas una versión nueva, se pone al día al volver, salvo con algo escribiéndose o sin guardar
-  Tierra.version(() => usuarioEscribiendo || !!saveTimer || !!afinarTimer || Object.keys(afinarCambios).length > 0 || Object.keys(momentoTimers).length > 0);
+  Tierra.version(() => usuarioEscribiendo || !!saveTimer || !!afinarTimer || !!ayerTimer || !!(document.getElementById('ganas-box')||{}).innerHTML || Object.keys(afinarCambios).length > 0 || Object.keys(momentoTimers).length > 0 || nochePendiente() || balanceSucio);
   setInterval(() => {
     if(verificarCambioDeDia()) return;
     refrescoAutomatico();
@@ -5189,6 +5790,9 @@ function forzarGuardadoPendiente() {
     guardarRegistroDiario(fechaActiva);
   }
   if(afinarTimer || Object.keys(afinarCambios).length) vaciarAfinar();
+  if(ayerTimer) guardarAyer();
+  Object.keys(nocheTimers).forEach(f => guardarNocheAhora(f));
+  if(balanceTimer) guardarBalance();
   Object.keys(momentoTimers).forEach(k => {
     clearTimeout(momentoTimers[k]);
     const [f, m] = k.split('|');
@@ -5220,6 +5824,8 @@ async function init() {
   // varios segundos. Los hábitos se pintan apenas llegan: mientras tanto se veían "sin
   // marcar" aunque estuvieran hechos. Cada carga maneja sus propios errores.
   await Promise.allSettled([
+    cargarGuia(),
+    cargarAyerConsumo(),
     cargarRegistroDesdeSupabase(),
     cargarUltimaVezGatos(),
     cargarUltimaVezHabitos(),
@@ -5236,8 +5842,11 @@ async function init() {
     cargarGastosSemana(),
     vaciarColaComidasVieja(),
     cargarCigarrillosSemana(),
-    cargarMomentos(fechaActiva)
+    cargarMomentos(fechaActiva),
+    cargarNoches(fechaActiva),
+    cargarSemanaEpisodios()
   ]);
+  pintarGuiaLink(); pintarBotonGanas();
   reintentarHabitosPendientes();   // si quedó algo sin guardar la última vez
   setSyncing(false);
   iniciarCrono();

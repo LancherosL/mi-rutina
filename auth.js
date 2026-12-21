@@ -40,7 +40,7 @@
   }
   function borrar() {
     sesion = null;
-    try { localStorage.removeItem(LS); } catch (e) {}
+    try { localStorage.removeItem(LS); localStorage.removeItem('ms_guia_v1'); localStorage.removeItem('ms_ganas_v1'); } catch (e) {}   // y lo privado guardado
   }
 
   // ── por si alguna vez se abre el enlace del correo en vez del código ─

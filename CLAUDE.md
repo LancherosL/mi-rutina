@@ -33,18 +33,18 @@ sql/                    Migraciones (sólo esquema y datos genéricos)
 ## Aspecto de todas las apps (desde el 18 nov 2026)
 
 Nova, Nutri, Mi Sistema, Casa y Mía y Dorito comparten **`tierra.css`** (en la raíz).
-Se enlaza con `<link rel="stylesheet" href="tierra.css?v=1">` y `<script src="tierra.js?v=1">` antes del
+Se enlaza con `<link rel="stylesheet" href="tierra.css?v=10">` y `<script src="tierra.js?v=10">` (subir el número al cambiarlos) antes del
 `<style>` de cada app; ahí viven colores, letras, radios, sombras, botones, barra de abajo e iconos.
 
 - **Editar, no versionar:** cambios de aspecto van en `tierra.css` o en el CSS de la app. Nada de `tierra-v2.css`.
 - **Página fluida, sin tarjetas (regla del 18 nov 2026):** nada de rectángulos redondeados, bordes, sombras ni una sección dentro de otra caja. Cada app es **una sola página de arriba a abajo**: franjas **a todo lo ancho**, separadas solo por aire y por color de fondo (máximo 2 pasteles por pantalla y una de cada tres franjas sin color: `--banda-a`, `--banda-b`, la fuerte `--banda-x`). Lo que antes era caja se vuelve fila separada por una **línea sólida de 1 px muy tenue** (`--linea-fina`) o sólo por aire, palabra con subrayado, campo de raya o acción cuadrada (de borde a borde en Nova y Nutri). Texto en tinta oscura, sin gris (`--muted` es café oscuro). **Cero rayas discontinuas o punteadas** en todas las apps (decisión de Laura, 3 dic 2026).
   - **Cómo se arma:** `tierra.js` → `Tierra.fluir({en, hijos, ritmo, fuerte})` reparte `data-b` a las franjas visibles (lo oculto no cuenta); `Tierra.secciones(id, 'H2')` agrupa en franjas lo que viene suelto (Mía y Dorito). Las apps llevan `<html data-fluido>`; Nova trae su propia versión en su CSS. El borde de cada app son 4 formas de `--onda-sup-a/-inf-a/-sup-b/-inf-b` (arriba y abajo de una unión encajan exacto).
-  - **Fondo vivo:** dos capas de manchas que derivan despacio (solo `transform`, `html::before/::after`; `--f1..--f4`, `--f-dur-a/b`, `--d-*`); la cabecera y la franja fuerte llevan manchas propias por dentro. Se detienen con `prefers-reduced-motion`.
-  - **Cada app tiene su formato:** Nova, ondas suaves y títulos cursivos con subrayado ondulado ("Nova" es la etiqueta chiquita, el título es "Hola, Laura"); Nutri, calmada en oliva (ver sección Nutri); Mi Sistema, borde rasgado como hoja de cuaderno, manchas muy lentas, noche en café cálido claro (`body.night` pone `--tinta` crema); Casa, franjas rectas de tablero, manchas que corren en horizontal; Mía y Dorito, bordes de nubecitas, cada tramo empieza en su título.
+  - **Fondo plano del pastel de cada app (desde el 17 dic 2026, sin crema):** Nova rosa flamenco claro `#F8DCE2`, Nutri arena `#EFE3CC`, Mi Sistema azul piedra claro `#E4EAEE` (desde el 18 dic), Casa dorado claro `#F7EFD6`, Mía salvia `#DDE8D9`, Dorito terracota `#F3DFD2`. Viven en `tierra.css` como `--papel` y `--tarjeta` por `[data-app]`; las franjas usan el mismo pastel un tono más hondo (`--hondo-a`, `--hondo-b`). Sin degradados ni manchas en el fondo de la página; las manchas que se mueven quedan **solo dentro de la cabecera** (se detienen con `prefers-reduced-motion`). De noche Mi Sistema va en azul noche; en oscuro Nutri y Casa siguen en café.
+  - **Cada app tiene su formato:** Nova, ondas suaves y títulos rectos con subrayado ondulado ("Nova" es la etiqueta chiquita, el título es "Hola, Laura"); Nutri, calmada en oliva (ver sección Nutri); Mi Sistema, borde rasgado como hoja de cuaderno, manchas muy lentas, noche en café cálido claro (`body.night` pone `--tinta` crema); Casa, franjas rectas de tablero, manchas que corren en horizontal; Mía y Dorito, bordes de nubecitas, cada tramo empieza en su título.
   - **Pruebas:** que no quede ninguna caja (radio ≠ 0 con fondo, borde o sombra), toques de 44 px, cero emojis, sin scroll horizontal.
-- **Colores — una paleta por app:** **Nova** terra, **Nutri** verde oliva (`#6B7A4F`, letra blanca encima; desde el 3 dic 2026, antes neón), **Mi Sistema** marrón con dorado, **Casa** dorado, **Mía** salvia y **Dorito** terra. Se elige con `<html data-app="…">` (y `data-gato` en Mía y Dorito) y los tokens `--acento`, `--acento-oscuro`, `--acento-claro`, `--acento-suave`, `--acento-texto`, `--sobre-acento` y `--detalle` de `tierra.css`; `--terra` y sus variantes siguen a `--acento`. Salvia = hecho, alerta = solo "hace X días". Sin azul, lavanda ni violeta.
-- **Letras:** Cormorant Garamond 600 solo para saludo, nombre de app, títulos grandes y citas; DM Sans para todo lo demás (no Inter). Texto terra pequeño usa `--terra-texto`.
-- **Forma y jerarquía (escala de letras, ajustada el 18 nov 2026 a más compacta):** título principal de página **36 px** (Cormorant en Nova y Mi Sistema; DM Sans en negrita en Casa; Mía y Dorito con su nombre), títulos de sección **22 px**, texto normal **15 px** (campos 16 px, para que el iPhone no haga zoom), números del resumen de Nutri **26 px** (sin anillo desde el 3 dic 2026), etiquetas chicas 14 px o más. "Nova" es una etiqueta de 18 px y el título es "Hola, Laura". Sin tarjetas ni sombras, 24 px de margen lateral, toques de 44 px mínimo.
+- **Colores — una paleta por app (18 dic 2026):** **Nova** rosa ciruela `#8C3B5E` sobre rosa flamenco claro, detalle azul eléctrico; **Nutri** verde oliva `#6B7A4F` (letra blanca encima; texto oliva `#4B5736`) sobre arena suave, detalle rosa sandía; **Mi Sistema** azul egipcio `#1F3F9A` sobre azul piedra claro, detalle rojo escarlata, y de noche azul noche profundo; **Casa** dorado; **Mía** salvia y **Dorito** terra. Se elige con `<html data-app="…">` (y `data-gato` en Mía y Dorito) y los tokens `--acento`, `--acento-oscuro`, `--acento-claro`, `--acento-suave`, `--acento-texto`, `--sobre-acento` y `--detalle` de `tierra.css`; `--terra` y sus variantes siguen a `--acento`. El detalle va solo en cosas chiquitas (conteos, fechas, barras). Salvia = hecho, alerta = solo "hace X días". Toda letra pasa 4,5:1.
+- **Letras (desde el 21 dic 2026):** **Instrument Sans** 600 (`--font-display`) para saludo, nombre de app, títulos grandes y citas, siempre recta; **Geist** (`--font-ui`) para todo lo demás; **Geist Mono** (`--font-mono`) para números, horas, conteos y etiquetas chicas. Las tres vienen de Google Fonts en el `@import` de `tierra.css`. **Sin cursivas** en ninguna app (ninguna de las tres trae cursiva). Nunca Instrument Serif, ni Inter. Texto terra pequeño usa `--terra-texto`.
+- **Forma y jerarquía (escala de letras, ajustada el 18 nov 2026 a más compacta):** título principal de página **36 px** (Instrument Sans en Nova, Nutri y Mi Sistema; Geist en negrita en Casa; Mía y Dorito con su nombre), títulos de sección **22 px**, texto normal **15 px** (campos 16 px, para que el iPhone no haga zoom), números del resumen de Nutri **26 px** (sin anillo desde el 3 dic 2026), etiquetas chicas 14 px o más. "Nova" es una etiqueta de 18 px y el título es "Hola, Laura". Sin tarjetas ni sombras, 24 px de margen lateral, toques de 44 px mínimo.
 - **Iconos, cero emojis en pantalla:** `tierra.js` cambia cada emoji o símbolo por un icono de línea (trazos de Lucide, licencia ISC, dentro de `tierra.css`). El carácter original queda dentro, oculto, así que los datos guardados y la lógica no cambian. Iconos a mano: `<i class="t-ico t-ico-nombre"></i>`. Un emoji nuevo necesita su línea `.t-emo[data-e="…"]` en `tierra.css`; si no la tiene, no se ve.
 - **Marca de Nutri:** aguacate ilustrado (`aguacate.svg`). Iconos del iPhone: los de Laura, planos de un color por app (`icono-*.png`; Mía y Dorito usa `icono-180/192/512.png`).
 - **Sin gamificación:** ni rachas, fuegos, puntos, confeti ni celebraciones.
@@ -59,6 +59,13 @@ Se enlaza con `<link rel="stylesheet" href="tierra.css?v=1">` y `<script src="ti
 - Historial de Mi Sistema (decisiones, errores, esquema): `contexto_privado`, tema
   `continuidad_mi_sistema`. Léelo antes de tocar la base de datos, el guardado o algo
   que ya se haya intentado.
+- `guia_privada` (clave, contenido jsonb; RLS solo Laura, sql/14): textos de guía y listas
+  de opciones que no pueden ir en el repo público (p. ej. las del registro de consumo). La app
+  los lee con sesión y los guarda en el dispositivo (`ms_guia_v1`, se borra al cerrar sesión).
+  Se editan en Supabase, no en el código.
+- `noches` (sql/17) y `balance_semanal` (sql/18), RLS solo Laura: la noche (rutina de descanso,
+  horas, escalas, meta; fecha = día en que empieza la noche) y las respuestas del cierre de
+  semana. Indicadores y puntos del balance se calculan de los registros, no se guardan.
 - Tablas de Nutri: prefijo `nutri_`, más `comidas_items`, `comidas_digestion`, `banos`.
 - Quién escribe qué (desde el 17 nov 2026), para que nadie pise a nadie:
   - **Nutri** registra comidas, "Algo de más", digestión y baño. En `registro_diario`
@@ -134,7 +141,10 @@ que se abandona.
    pregunta *después* de guardar, y siempre es saltable.
 4. **Nada obligatorio.** Un día sin llenar no es una falla, es un dato.
 5. **Sin gamificación.** Ni rachas, ni puntos, ni logros, ni celebraciones. La
-   motivación externa es justo lo que la app intenta desarmar.
+   motivación externa es justo lo que la app intenta desarmar. Única excepción, aprobada
+   por Laura (21 dic 2026): los puntos de la guía de su psicóloga, solo en el balance de
+   Semana y en texto plano ("X de 20 para…"). Nunca en Hoy, sin barras ni celebración, y
+   consumir nunca resta.
 6. **Peso visual cero cuando no se usa.** Lo condicional desaparece por completo.
    Nada de espacios vacíos esperando ser llenados.
 7. **El vocabulario emocional vive en un solo bloque editable**, comentado, arriba
@@ -176,8 +186,8 @@ App de nutrición. Mismo stack que Mi Sistema. Perfil, metas y contexto de salud
 `nutri_perfil` y `contexto_privado`.
 
 **Aspecto: Nutri es de la familia Tierra, calmada y en verde oliva** (diseño de Laura, 3 dic 2026;
-reemplaza al neón del 18 nov): usa `tierra.css`, Cormorant Garamond en oliva para títulos con línea
-fina debajo, DM Sans para el resto, fondo crema `#F7F4EB`, franjas en crema `--p-crema` y la de
+reemplaza al neón del 18 nov): usa `tierra.css`, Instrument Sans en oliva para títulos,
+Geist para el resto y Geist Mono en los números, fondo arena `#EFE3CC` (desde el 18 dic 2026), franjas en arena más honda, títulos sin línea debajo y la de
 Lidia en oliva clarito `--p-oliva` (franja fuerte). Sin cajas, como todas las apps.
 Hoy, de arriba a abajo: **Registro rápido** (el suplemento marcado como `rapido` en grande, de
 borde a borde; debajo Comida y Baño), **resumen calmado** (kcal · quedan · proteína en números,

@@ -3,15 +3,15 @@
 <head>
 <script src="auth.js?v=1"></script>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#B85C35">
+<meta name="theme-color" content="#8C3B5E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nova">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Nova</title>
-<link rel="stylesheet" href="tierra.css?v=8">
-<script src="tierra.js?v=8"></script>
+<link rel="stylesheet" href="tierra.css?v=10">
+<script src="tierra.js?v=10"></script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
    Nova · una sola página que fluye, de arriba a abajo.
@@ -43,22 +43,8 @@ input, select { font-family:inherit; font-size:17px; color:var(--ink); touch-act
 h1, h2 { text-wrap: balance; font-weight: inherit; }
 .oculto { display:none !important; }
 
-/* ── Fondo vivo: dos capas de manchas que se mueven en sentidos distintos, muy despacio ── */
-body::before, body::after { content:''; position:fixed; inset:-25%; z-index:-1; pointer-events:none; will-change:transform; }
-body::before {
-  background:
-    radial-gradient(44% 34% at 18% 22%, rgba(232,176,142,.62), transparent 70%),
-    radial-gradient(38% 36% at 86% 34%, rgba(239,216,152,.60), transparent 70%);
-  animation: nova-deriva-a 44s ease-in-out infinite alternate;
-}
-body::after {
-  background:
-    radial-gradient(46% 38% at 64% 84%, rgba(178,203,172,.56), transparent 70%),
-    radial-gradient(34% 30% at 10% 74%, rgba(236,196,184,.50), transparent 70%);
-  animation: nova-deriva-b 61s ease-in-out infinite alternate;
-}
-@keyframes nova-deriva-a { from { transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1); } to { transform: translate3d(5%, 4%, 0) rotate(9deg) scale(1.14); } }
-@keyframes nova-deriva-b { from { transform: translate3d(4%, 3%, 0) rotate(0deg) scale(1.12); } to { transform: translate3d(-5%, -4%, 0) rotate(-10deg) scale(1); } }
+/* ── Fondo plano: terra suave (--papel de tierra.css), sin manchas. Las manchas viven solo en la cabecera. ── */
+body::before, body::after { content:none; }
 
 .wrap { position:relative; padding: 0 0 calc(88px + env(safe-area-inset-bottom)); }
 
@@ -67,14 +53,14 @@ body::after {
 .header::before, .hero::before { content:''; position:absolute; inset:-40%; z-index:-1; will-change:transform; }
 .header::before {
   background:
-    radial-gradient(34% 40% at 24% 46%, #9A4A28, transparent 70%),
-    radial-gradient(38% 44% at 80% 64%, #6B7A4E, transparent 72%);
+    radial-gradient(34% 40% at 24% 46%, #6E2C49, transparent 70%),
+    radial-gradient(38% 44% at 80% 64%, #B04A7A, transparent 72%);
   animation: nova-deriva-c 28s ease-in-out infinite alternate;
 }
 .hero::before {
   background:
-    radial-gradient(36% 42% at 78% 30%, #6B7A4E, transparent 72%),
-    radial-gradient(34% 40% at 18% 78%, #9A4A28, transparent 70%);
+    radial-gradient(36% 42% at 78% 30%, #B04A7A, transparent 72%),
+    radial-gradient(34% 40% at 18% 78%, #6E2C49, transparent 70%);
   animation: nova-deriva-d 34s ease-in-out infinite alternate;
 }
 @keyframes nova-deriva-c { from { transform: translate3d(-6%, -4%, 0) rotate(0deg); } to { transform: translate3d(7%, 5%, 0) rotate(14deg); } }
@@ -94,7 +80,7 @@ body::after {
 .hero {
   margin-top: calc(-1 * var(--onda) - 2px);
   padding: calc(var(--onda) + 52px) var(--pad) calc(var(--onda) + 36px);
-  background: linear-gradient(160deg, var(--acento), #8A6A40 60%, #6B7A4E);
+  background: linear-gradient(160deg, var(--acento), #6E2C49 60%, #B04A7A);
   -webkit-mask: var(--onda-sup-a) top / 100% var(--onda) no-repeat, linear-gradient(#000, #000) 0 calc(var(--onda) - 1px) / 100% calc(100% - 2 * var(--onda) + 2px) no-repeat, var(--onda-inf-b) bottom / 100% var(--onda) no-repeat;
           mask: var(--onda-sup-a) top / 100% var(--onda) no-repeat, linear-gradient(#000, #000) 0 calc(var(--onda) - 1px) / 100% calc(100% - 2 * var(--onda) + 2px) no-repeat, var(--onda-inf-b) bottom / 100% var(--onda) no-repeat;
 }
@@ -114,12 +100,12 @@ body::after {
 }
 .tramo:nth-child(even of .tramo:not(.oculto)) { --m-sup: var(--onda-sup-b); --m-inf: var(--onda-inf-a); }
 
-/* Ritmo: sin color, terra pastel, dorado pastel, y otra vez. Lo oculto no cuenta. */
-#vista-inicio > :nth-child(3n+2 of .tramo:not(.oculto)) { background: var(--p-terra); padding-block: calc(var(--onda) + 40px); }
+/* Ritmo: sin color, terra un tono más hondo, y más hondo aún, y otra vez. Lo oculto no cuenta. */
+#vista-inicio > :nth-child(3n+2 of .tramo:not(.oculto)) { background: var(--hondo-a); padding-block: calc(var(--onda) + 40px); }
 #vista-inicio > :nth-child(3n of .tramo:not(.oculto)),
-#vista-sesion > .tramo, #vista-cierre > .tramo { background: var(--p-dorado); padding-block: calc(var(--onda) + 40px); margin-top: calc(-1 * var(--onda) - 2px); }
+#vista-sesion > .tramo, #vista-cierre > .tramo { background: var(--hondo-b); padding-block: calc(var(--onda) + 40px); margin-top: calc(-1 * var(--onda) - 2px); }
 
-.label { font-family:var(--font-display); font-style:italic; font-weight:600; font-size:22px; line-height:1.12; letter-spacing:-.015em; color:var(--ink);
+.label { font-family:var(--font-display); font-style: normal; font-weight:600; font-size:22px; line-height:1.12; letter-spacing:-.015em; color:var(--ink);
   padding-bottom:14px; margin-bottom:14px; text-transform:none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='10' viewBox='0 0 72 10'%3E%3Cpath d='M2 6 C8 1 14 1 20 5 S32 9 38 5 S50 1 56 5 S66 8 70 4' fill='none' stroke='%23211A13' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 72px 10px no-repeat; }
 
@@ -156,7 +142,7 @@ button.dato { min-height:44px; border-bottom-style:solid; border-bottom-color:va
 /* Sesión */
 .sesion-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:6px; }
 .sesion-nombre { font-family:var(--font-display); font-size:22px; font-weight:600; line-height:1.08; letter-spacing:-.02em; }
-.sesion-min { font-size:16px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.sesion-min { font-family:var(--font-mono); font-size:16px; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .progreso { margin:14px 0 6px; }
 .progreso-barra { height:4px; background:var(--linea); }
 .progreso-barra span { display:block; height:100%; background:var(--acento); }
@@ -170,7 +156,7 @@ button.dato { min-height:44px; border-bottom-style:solid; border-bottom-color:va
 .ej-cuerpo { flex:1; min-width:0; padding-top:2px; }
 .ej-fila { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
 .ej-nombre, .ej-run-nombre { font-size:16px; font-weight:600; line-height:1.3; }
-.ej-dosis, .ej-run-dosis { color:var(--acento-texto); font-size:15px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+.ej-dosis, .ej-run-dosis { font-family:var(--font-mono); color:var(--acento-texto); font-size:15px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
 .ej-run-dosis { margin-left:6px; }
 .ej-desc { font-size:15px; line-height:1.45; margin-top:3px; }
 .ej-run-desc { font-size:16px; line-height:1.5; margin-top:3px; }
@@ -218,10 +204,10 @@ button.dato { min-height:44px; border-bottom-style:solid; border-bottom-color:va
 .tl::before { content:''; position:absolute; left:6px; top:12px; bottom:12px; width:2px; background:var(--linea); }
 .tl li { position:relative; padding:8px 0 14px; border-top:0; }
 .tl li::before { content:''; position:absolute; left:-26px; top:14px; width:14px; height:14px; border-radius:50%; background:var(--ink); }
-.tl li.previsto::before { background:transparent; border:2px solid var(--ink); }
+.tl li.previsto::before { background:transparent; border:2px solid var(--detalle); }
 .tl li.fase::before { background:var(--sage); }
 .tl li.mas::before { background:transparent; border:2px solid var(--linea); }
-.tl-fecha { font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
+.tl-fecha { font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--detalle); font-variant-numeric:tabular-nums; }
 .tl-desc { font-size:16px; }
 .tl li.previsto .tl-desc { opacity:.74; }
 .tl-pend { display:flex; align-items:center; min-height:44px; font-size:16px; text-align:left; padding:2px 0; }
@@ -236,7 +222,7 @@ button.dato { min-height:44px; border-bottom-style:solid; border-bottom-color:va
 .tc-img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(33,26,19,.55), transparent 34%, transparent 62%, rgba(33,26,19,.6)); }
 .tc-hoy, .tc-min, .tc-play { z-index:1; }
 .tc-hoy { position:absolute; left:var(--pad); top:16px; font-size:13px; font-weight:700; letter-spacing:1.2px; color:#fff; }
-.tc-min { position:absolute; right:var(--pad); bottom:16px; font-size:14px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums; }
+.tc-min { font-family:var(--font-mono); position:absolute; right:var(--pad); bottom:16px; font-size:14px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums; }
 .tc-play { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); width:56px; height:56px; border-radius:50%; background:var(--acento); color:#fff; font-size:22px; display:flex; align-items:center; justify-content:center; padding-left:4px; }
 .tc-info { padding: 22px var(--pad) 0; }
 .tc-titulo { font-family:var(--font-display); font-size:22px; font-weight:600; line-height:1.15; letter-spacing:-.015em; }
@@ -257,7 +243,7 @@ button.dato { min-height:44px; border-bottom-style:solid; border-bottom-color:va
 .error { font-size:16px; padding:0 var(--pad); margin-top:18px; color:var(--acento-texto); }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after, .header::before, .hero::before { animation: none !important; }
+  .header::before, .hero::before { animation: none !important; }
   .ej-nuevo .check span, .ej-nuevo .check .t-emo, .ej-run.ok > .check .t-emo { animation: none !important; }
 }
 </style>
@@ -430,6 +416,10 @@ const TAICHI = [
 const taichiImagen = v => `https://i.ytimg.com/vi/${v.id}/hq2.jpg`;
 
 const NOMBRE = 'Laura';
+// Desde la Fase 3 el movimiento es de pie y la meta del día son unos 30 minutos.
+// No es una cuota: un día con menos cuenta igual.
+const META_MIN = 30;
+const dePie = () => ['3','4'].includes(fase);
 const DIAS_PREGUNTA_BARRA = 15;   // a los N días con registro, Nova pregunta si la barra "3 de 8" sirve
 
 // ── PAUSA CORTA — reels de Instagram, una al día, sentada tal cual ──
@@ -598,6 +588,7 @@ function textoRex() {
   if (suenoMalo() || energiaBaja()) return 'Con ese descanso, va la versión suave. Corta y sin exigirte.';
   if (d === null) return 'Antes de proponerte algo: ¿cómo está el pie?';
   if (reg?.ciclo_fase === 'Menstrual') return 'Si el cuerpo pide menos hoy, se le da menos. La sesión está lista.';
+  if (dePie()) return `Unos ${META_MIN} minutos moviéndote sostienen el ánimo tanto como el pie. Si hoy sale menos, cuenta igual.`;
   return `Si te provoca, la sesión de hoy está lista. Unos ${minutosPlan()} minutos.`;
 }
 
@@ -648,14 +639,14 @@ function pintarHero() {
   h.classList.toggle('oculto', !ver);
   if (!ver) return;
   const min = minutosPlan();
-  const chips = [`${min} min`, 'Sentada'];
+  const chips = [`${min} min`, dePie() && version !== 'minima' ? 'De pie' : 'Sentada'];
   if (version !== 'completa') chips.push(VERSIONES[version]);
   if (taichiPendiente()) chips.push('1 video');
   const ayerTxt = textoAyer();
   const p0 = plan[0];
   h.innerHTML = `
     <div class="hero-hola">Hola, ${esc(NOMBRE)}.</div>
-    <div class="hero-txt">Tu momento de hoy ya está listo. Son ${min} minutos, sentada.</div>
+    <div class="hero-txt">Tu momento de hoy ya está listo. ${dePie() ? `Son ${min} minutos de movimiento.` : `Son ${min} minutos, sentada.`}</div>
     <div class="hero-chips">${chips.map(c => `<span class="hero-chip">${esc(c)}</span>`).join('')}</div>
     ${ayerTxt ? `<div class="hero-ayer">${esc(ayerTxt)}</div>` : ''}
     <button class="hero-btn" onclick="empezarSesion()">Empezar: ${esc(p0.nombre.toLowerCase())}${p0.dosis && minutosDe(p0.dosis) ? '\u00a0·\u00a0' + esc(p0.dosis).replace(/ /g, '\u00a0') : ''}</button>`;
@@ -754,7 +745,7 @@ function tarjetaTaichi() {
       </a>
       <div class="tc-info">
         <div class="tc-titulo">Tai Chi en silla — ${esc(TAICHI_AUTOR)}</div>
-        <div class="tc-sub">Sentado · sin pie · si no puedes, imagínalo</div>
+        <div class="tc-sub">${dePie() ? 'Sentada o de pie, como te sirva hoy' : 'Sentado · sin pie · si no puedes, imagínalo'}</div>
         <div class="tc-clase">${esc(v.clase)} · ${v.min} min</div>
         ${acciones}
       </div>

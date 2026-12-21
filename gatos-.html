@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="Mia y Dorito">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="tierra.css?v=8">
-<script src="tierra.js?v=8"></script>
+<link rel="stylesheet" href="tierra.css?v=10">
+<script src="tierra.js?v=10"></script>
 <style>
   /* Tierra · Calma · Directo v2: colores, letras, radios y sombras vienen de tierra.css */
   :root{--bg:var(--papel);--card:var(--tarjeta);--ink:var(--tinta);--line:var(--borde);--acc:var(--terra)}
@@ -64,11 +64,11 @@
   .li .t{font-size:var(--fs-cuerpo);font-weight:600}
   .li .d{font-size:var(--fs-meta);color:var(--muted);margin-top:4px;line-height:20px}
   .li img{max-width:74px;border-radius:var(--r-foto);margin-top:8px;cursor:pointer}
-  .li .amt{font-size:var(--fs-cuerpo);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .li .amt{font-family:var(--font-mono);font-size:var(--fs-cuerpo);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
   .del{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;padding:0 8px;min-width:44px;min-height:44px;align-self:flex-start;font-family:var(--font-ui);line-height:1}
   .empty{color:var(--muted);font-size:15px;line-height:1.6;padding:2px 0 12px}
   .stat{display:flex;gap:26px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .stat .n{font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .n{font-family:var(--font-mono);font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .stat .l{font-size:var(--fs-meta);color:var(--muted);margin-top:2px;line-height:1.4}
   .lab{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
   .lab .rg{font-size:14px;color:var(--muted)}
@@ -141,7 +141,7 @@
   .fold .hd { padding: 24px; }
   .fold .bd { color: var(--tinta); padding: 0 24px 22px; }
   .box.pausado { background: var(--capa); opacity: 1; }
-h2 { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 24px; line-height: 1.12; letter-spacing: -.01em; text-transform: none; color: var(--tinta);
+h2 { font-family: var(--font-display); font-style: normal; font-weight: 600; font-size: 24px; line-height: 1.12; letter-spacing: -.01em; text-transform: none; color: var(--tinta);
   padding-bottom: 14px; margin-bottom: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='10' viewBox='0 0 72 10'%3E%3Cpath d='M2 6 C8 1 14 1 20 5 S32 9 38 5 S50 1 56 5 S66 8 70 4' fill='none' stroke='%23211A13' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 72px 10px no-repeat; }
 
   h2 .add { font-family: var(--font-ui); font-style: normal; font-size: 16px; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: 5px; }
@@ -177,12 +177,9 @@ h2 { font-family: var(--font-display); font-style: italic; font-weight: 600; fon
 /* ═══ Paso 8 · Mía y Dorito fluida: tranquila y suave. Franjas de borde de nubecitas, manchas que flotan;
    cada gata con su color (Mía salvia y rosa, Dorito terra y dorado). Cada tramo empieza en su título. ═══ */
 :root {
-  --banda-a: var(--p1); --banda-b: var(--p2);
-  --f1: rgba(221,232,217,.95); --f2: rgba(237,216,210,.85); --f3: rgba(200,218,196,.7); --f4: rgba(243,223,210,.8);
-  --f-dur-a: 40s; --f-dur-b: 70s; --d-x: 6%; --d-y: 5%; --d-rot: 6deg; --d-esc: 1.1;
+  --banda-a: var(--hondo-a); --banda-b: var(--hondo-b);   /* fondo plano de la gata; franjas, su pastel más hondo */
   --onda: 26px;
 }
-html[data-gato="dorito"] { --f1: rgba(243,223,210,.95); --f2: rgba(242,231,200,.9); --f3: rgba(232,176,142,.45); --f4: rgba(239,216,152,.5); }
 .wrap { max-width: none; padding-inline: 0; padding-bottom: 24px; }
 #view > :not([data-b]) { padding-inline: var(--pad); }
 #view { margin-top: calc(-1 * var(--onda) - 2px); }

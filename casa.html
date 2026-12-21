@@ -14,8 +14,8 @@
 <title>Nuestra casa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="tierra.css?v=8" />
-<script src="tierra.js?v=8"></script>
+<link rel="stylesheet" href="tierra.css?v=10" />
+<script src="tierra.js?v=10"></script>
 <style>
   /* Tierra · Calma · Directo v2: los colores, letras, radios y sombras vienen de tierra.css.
      Casa conserva sus nombres de variable; solo apuntan a los tokens de la casa.
@@ -59,7 +59,7 @@
   h1 { font-family: var(--font-display); font-size: clamp(2.1rem, 8vw, 2.75rem); line-height: 1.06; margin: 0 0 10px; font-weight: 600; letter-spacing: -.02em; }
   h1 .hl { color: var(--terra-texto); }
   .lede { font-size: 1.0625rem; color: var(--ink-soft); margin: 0 0 6px; max-width: 62ch; }
-  .handnote { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.4rem; line-height: 1.3; color: var(--ink-soft); margin: 4px 0 0; }
+  .handnote { font-family: var(--font-display); font-style: normal; font-weight: 400; font-size: 1.4rem; line-height: 1.3; color: var(--ink-soft); margin: 4px 0 0; }
 
   .namebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 13px 16px; margin-top: 16px; }
   .namebar label { font-weight: 700; font-size: .95rem; }
@@ -112,7 +112,7 @@
   .score { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
   .score .card { padding: 16px; text-align: center; }
   .score .who { font-weight: 700; font-size: 1rem; }
-  .score .num { font-size: 2.5rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .score .num { font-family: var(--font-mono); font-size: 2.5rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .score .laura .num { color: var(--terra-texto); }
   .score .room .num { color: var(--green); }
   .score .of { color: var(--ink-soft); font-size: .875rem; }
@@ -257,7 +257,7 @@
   .task.hecha { outline: 2px solid var(--salvia); outline-offset: -2px; }
   .namebar.card { background: rgba(255,253,249,.94); }
   @media (prefers-color-scheme: dark) { .namebar.card { background: var(--capa); } }
-  h2 { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 2rem; letter-spacing: -.01em; padding-bottom: 14px; margin-bottom: 12px;
+  h2 { font-family: var(--font-display); font-style: normal; font-weight: 600; font-size: 2rem; letter-spacing: -.01em; padding-bottom: 14px; margin-bottom: 12px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='10' viewBox='0 0 72 10'%3E%3Cpath d='M2 6 C8 1 14 1 20 5 S32 9 38 5 S50 1 56 5 S66 8 70 4' fill='none' stroke='%23211A13' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 72px 10px no-repeat; }
   h2 .n { font-style: normal; background: var(--tinta); color: var(--papel); }
   html[data-app="casa"] .sub { color: var(--tinta); }
@@ -289,11 +289,9 @@
      manchas que corren en horizontal. Sin tarjetas: las tareas son filas con raya. ═══ */
   :root {
     --onda: 0px; --banda-aire: 46px;
-    --banda-a: var(--p-dorado); --banda-b: var(--p-salvia);
-    --f1: rgba(239,216,152,.62); --f2: rgba(221,232,217,.80); --f3: rgba(201,162,75,.30); --f4: rgba(178,203,172,.40);
-    --f-dur-a: 36s; --f-dur-b: 52s; --d-x: 14%; --d-y: 1.5%; --d-rot: 0deg; --d-esc: 1.1;
+    --banda-a: var(--hondo-a); --banda-b: var(--hondo-b);   /* fondo dorado claro plano; franjas, dorado más hondo */
   }
-  @media (prefers-color-scheme: dark) { :root { --bg-fluido: var(--fondo-oscuro); --f1: rgba(138,114,64,.5); --f2: rgba(101,121,103,.5); --f3: rgba(201,162,75,.2); --f4: rgba(101,121,103,.3); } }
+  @media (prefers-color-scheme: dark) { :root { --bg-fluido: var(--fondo-oscuro); --banda-a: var(--p-dorado); --banda-b: var(--p-salvia); } }
   html[data-fluido] [data-b] { -webkit-mask: none !important; mask: none !important; }
   .wrap { max-width: none; padding: 0 0 96px; }
   #raiz > :not([data-b]):not(header.top) { padding-inline: var(--pad); }
