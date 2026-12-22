@@ -1,6 +1,8 @@
 -- Nova · catálogo de la Fase 3 (Reintroducción): de pie, unos 30 minutos en tres bloques
 -- (caminar, fuerza de pie, equilibrio y calma). Solo filas nuevas, sin cambiar la tabla.
 -- suave = entra a la versión suave; minima = entra a "Sólo respirar y moverte".
+-- Los ejercicios de la fisio van como filas con zona 'fisio' (no están aquí: se cargan como
+-- los indique su fisioterapeuta). Cuando existen, la app quita el tramo de fuerza y core.
 insert into public.nova_catalogo_ejercicios (fase, zona, nombre, descripcion, contraindicaciones, dosis, orden, suave, minima)
 select * from (values
   ('3','respiración','Respiración 4-6',
@@ -9,9 +11,9 @@ select * from (values
   ('3','movilidad','Cuello y hombros',
    'Inclina la oreja al hombro (5 por lado), luego círculos de hombros hacia atrás.',
    null, '2 min', 2, true, true),
-  ('3','caminar','Caminar',
-   'A ritmo de conversación: puedes hablar sin quedarte sin aire. Afuera o, si hace mucho frío, dentro de la casa (pasillo, vueltas a la sala).',
-   'Si el pie duele más de 4/10, para y deja la caminata para otro momento.', '12 min', 3, true, false),
+  ('3','caminar','Caminar o trotar suave',
+   'A ritmo de conversación: puedes hablar sin quedarte sin aire. Camina, y si el pie lo permite, alterna tramos de trote suave. Afuera o, si hace mucho frío, dentro de la casa.',
+   'Si el pie duele más de 4/10, para el trote y sigue caminando; si sigue doliendo, deja la caminata para otro momento.', '12 min', 3, true, false),
   ('3','fuerza','Sentadilla a la silla',
    'De pie frente a una silla. Baja despacio hasta rozarla con la cola y vuelve a subir, peso repartido en los dos pies.',
    'Si el pie duele más de 4/10, baja menos o pasa a la versión suave.', '2 × 10', 4, false, false),

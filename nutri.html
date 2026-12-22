@@ -18,8 +18,8 @@
   if(!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
   document.documentElement.dataset.tema = t; })();
 </script>
-<link rel="stylesheet" href="tierra.css?v=10">
-<script src="tierra.js?v=10"></script>
+<link rel="stylesheet" href="tierra.css?v=11">
+<script src="tierra.js?v=11"></script>
 <style>
 
 /* ═══ Nutri se une a Tierra · Calma · Directo v2 ═══
@@ -712,6 +712,74 @@ html[data-tema="oscuro"] .t-nav .t-tab::before { background: rgba(138,154,107,.2
 
 /* Campos a 16 px: así el iPhone no hace zoom solo al tocarlos y se puede hacer zoom con los dedos */
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea { font-size: 16px !important; }
+
+/* ═══ Sin líneas (22 dic 2026, decisión de Laura) ═══
+   Ninguna raya entre filas ni bajo botones: se separa solo con aire y color.
+   Lo que se escribe o se toca lleva un fondo plano un tono más hondo, sin esquinas. */
+:root { --campo-fondo: rgba(33,26,19,.06); --campo-on: rgba(107,122,79,.22); }
+html[data-tema="oscuro"] { --campo-fondo: rgba(255,245,230,.09); --campo-on: rgba(138,154,107,.32); }
+.fila, .item, .campo, .sup-edit, #registro .comida-item, #registro .extra-item, #registro .nu-ing,
+#registro .extras-block, #registro .nu-picker, #registro .nu-panel { border: 0 !important; }
+.fila, .item, .campo { padding-block: 14px; }
+#registro .comida-item { margin-bottom: 0; padding-block: 12px; }
+#registro .extra-item { padding-block: 10px; }
+#registro .extras-block { padding-top: 8px; }
+.sup-edit { padding-block: 10px 14px; }
+/* Campos: fondo plano, sin raya */
+.campo input, .campo select, #registro .meal-input, #registro .nu-campo, .reg-fecha-row input[type=date], .busca {
+  border: 0 !important; border-radius: 0; background: var(--campo-fondo); padding-inline: 10px; }
+.busca { padding: 0 0 0 12px; }
+.busca input { background: transparent; padding-inline: 0; }
+#registro .meal-input, #registro .nu-campo { padding-block: 10px; }
+/* Botones y opciones: sin subrayado; elegido = oliva suave y negrita */
+.btn-secundario, .item .accion, .sug button, .seg button, #registro .nu-chip, #registro .nu-dig-btn {
+  border: 0 !important; background: var(--campo-fondo) !important; padding-inline: 14px; }
+.seg button.on, .sug button.tomado, #registro .nu-chip.on, #registro .nu-dig-btn.on { background: var(--campo-on) !important; }
+.sug, .seg { gap: 8px; }
+
+/* ═══ Registro rápido: un solo bloque de borde a borde (22 dic 2026) ═══
+   Arriba el suplemento rápido en oliva; pegadas debajo, Comida y Baño en oliva clarito.
+   Tomado = el círculo se llena en salvia y aparece la hora. Mismo círculo en la lista de Suplementos. */
+:root { --rq-claro: #DDE2CC; --rq-claro-on: #D0D6BA; }
+html[data-tema="oscuro"] { --rq-claro: rgba(138,154,107,.26); --rq-claro-on: rgba(138,154,107,.38); }
+.rq { margin: 4px calc(-1 * var(--pad)) 0; display: flex; flex-direction: column; gap: 3px; }
+.rq button { font-family: var(--font-display); font-weight: 600; letter-spacing: -.005em; transition: background .15s; }
+.rq-sup { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 0 var(--pad);
+  background: var(--oliva); color: var(--sobre-acento); font-size: 21px; text-align: left; }
+.rq-sup:active { background: var(--acento-oscuro); }
+.rq-nombre, .sup-nombre { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rq-hora, .sup-sub { font-family: var(--font-ui); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.rq-hora, .sup-sub.num { font-family: var(--font-mono); }
+.rq-hora { opacity: .9; }
+.rq-circulo { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.rq-sup.tomado .rq-circulo { background: var(--salvia); border-color: var(--salvia); color: #fff; }
+.rq-dos { display: flex; gap: 3px; }
+.rq-mitad { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 var(--pad); background: var(--rq-claro); color: var(--oliva); font-size: 19px; text-align: left; }
+.rq-mitad:active { background: var(--rq-claro-on); }
+.rq-mitad .t-ico, .rq-mitad .t-emo { width: 22px; height: 22px; flex: none; }
+.rq-n { margin-left: auto; white-space: nowrap; font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--oliva); }
+html[data-tema="oscuro"] .rq-mitad, html[data-tema="oscuro"] .rq-n { color: var(--tinta); }
+/* Sin franjas ni rectángulos: solo letra grande y aire (22 dic 2026, Laura) */
+.rq { margin: 6px 0 0; gap: 6px; }
+.rq-sup, .rq-mitad, .rq-sup:active, .rq-mitad:active { background: none; padding: 0; color: var(--oliva); }
+.rq-sup { min-height: 76px; font-size: 30px; letter-spacing: -.015em; }
+.rq-sup .rq-hora { color: var(--oliva-suave); }
+.rq-sup .rq-circulo { width: 40px; height: 40px; font-size: 20px; border-width: 2px; }
+.rq-dos { gap: 36px; }
+.rq-mitad { flex: none; min-height: 56px; font-size: 21px; gap: 10px; }
+.rq-mitad .rq-n { margin-left: 2px; color: var(--detalle); }
+.rq button:active { opacity: .6; }
+html[data-tema="oscuro"] .rq-sup, html[data-tema="oscuro"] .rq-sup .rq-hora, html[data-tema="oscuro"] .rq-mitad .rq-n { color: var(--tinta); }
+
+/* Lista de Suplementos: filas con círculo, sin cuadros */
+.sup-lista { margin: 0 calc(-1 * var(--pad)); }
+.sup-fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 6px var(--pad);
+  text-align: left; font-size: 16px; font-weight: 600; color: var(--tinta); background: none; transition: background .15s; }
+.sup-fila:active { background: var(--campo-fondo); }
+.sup-fila .sup-sub { color: var(--oliva); }
+.sup-fila .rq-circulo { color: var(--oliva); width: 28px; height: 28px; }
+.sup-fila.tomado .rq-circulo { background: var(--salvia); border-color: var(--salvia); color: #fff; }
+html[data-tema="oscuro"] .sup-fila .sup-sub, html[data-tema="oscuro"] .sup-fila .rq-circulo { color: var(--tinta); }
 </style>
 </head>
 <body>
@@ -1480,15 +1548,21 @@ const horaAhora = () => { const d = new Date(); return `${String(d.getHours()).p
 function htmlRapido(f) {
   const sp = suplementos.find(x => x.rapido);
   let h = `<div class="card rapido"><div class="label">Registro rápido</div>`;
+  h += `<div class="rq">`;
   if(sp) {
     const tm = tomas.filter(x => x.fecha===f && x.suplemento_id===sp.id);
     const ult = tm[tm.length-1];
-    h += `<button class="btn-grande${ult ? ' tomado' : ''}" onclick="supTomar('${sp.id}')">${ult ? '✓ ' : ''}${esc(sp.nombre)}${ult ? ` · ${ult.hora}` : ''}</button>`;
+    h += `<button class="rq-sup${ult ? ' tomado' : ''}" onclick="supTomar('${sp.id}')" aria-pressed="${!!ult}">
+        <span class="rq-nombre">${esc(sp.nombre)}${ult ? `<span class="rq-hora">${ult.hora}</span>` : ''}</span>
+        <span class="rq-circulo" aria-hidden="true">${ult ? '✓' : ''}</span></button>`;
   }
-  h += `<div class="fila-botones">
-      <button class="btn-secundario" onclick="irAComida()">Comida</button>
-      <button class="btn-secundario" onclick="banoRapido()">Baño</button>
-    </div></div>`;
+  const delDia = fechaActiva === f;
+  const nCom = delDia ? Object.values(todayData.comidas || {}).filter(Boolean).length : 0;
+  const nBan = delDia ? banosDia.length : 0;
+  h += `<div class="rq-dos">
+      <button class="rq-mitad" onclick="irAComida()"><i class="t-ico t-ico-cubiertos"></i><span>Comida</span><span class="rq-n" id="rq-comidas">${nCom} de 3</span></button>
+      <button class="rq-mitad" onclick="banoRapido()">🚽<span>Baño</span><span class="rq-n" id="rq-banos">${nBan || ''}</span></button>
+    </div></div></div>`;
   return h;
 }
 
@@ -1514,10 +1588,13 @@ function htmlSuplementos(f) {
   let h = `<div class="card"><div class="label" style="display:flex;justify-content:space-between">💊 Suplementos
     <button class="link" style="font-size:12px" onclick="supEditar()">${supEditando ? 'Listo' : 'Editar'}</button></div>`;
   if(!supEditando) {
-    h += `<div class="sug" style="margin-top:0">${suplementos.map(sp => {
+    h += `<div class="sup-lista">${suplementos.map(sp => {
       const tm = tomas.filter(x => x.fecha===f && x.suplemento_id===sp.id);
       const ult = tm[tm.length-1];
-      return `<button class="${tm.length ? 'tomado' : ''}" onclick="supTomar('${sp.id}')">${tm.length ? '✓ ' : ''}${esc(sp.nombre)}${ult ? ` · ${ult.hora}` : (sp.horario ? ` · ${esc(sp.horario)}` : '')}${!sp.diario ? ' <span style="opacity:.6">(a veces)</span>' : ''}</button>`;
+      const sub = ult ? ult.hora : (sp.horario ? esc(sp.horario) : (!sp.diario ? 'a veces' : ''));
+      return `<button class="sup-fila${tm.length ? ' tomado' : ''}" onclick="supTomar('${sp.id}')" aria-pressed="${!!tm.length}">
+        <span class="sup-nombre">${esc(sp.nombre)}${sub ? `<span class="sup-sub${ult ? ' num' : ''}">${sub}</span>` : ''}</span>
+        <span class="rq-circulo" aria-hidden="true">${tm.length ? '✓' : ''}</span></button>`;
     }).join('')}</div>
     <div class="nota">Un toque lo marca como tomado ahora; otro toque lo deshace.</div>`;
   } else {
@@ -2707,6 +2784,8 @@ function buildBanos() {
   const cont = document.getElementById('banos-count');
   if(!lista) return;
   if(cont) cont.textContent = banosDia.length ? `· ${banosDia.length}` : '';
+  const rqb = document.getElementById('rq-banos');
+  if(rqb && fechaActiva===hoy()) rqb.textContent = banosDia.length || '';
   banosDia.sort((a,b) => (a.hora||'').localeCompare(b.hora||''));   // si corriges una hora, la lista sigue en orden
   lista.innerHTML = banosDia.map((b,i) => {
     const tipo = BANO_TIPOS.find(t => t.id===b.tipo);
@@ -2880,6 +2959,8 @@ function updateComidasUI(recienDesbloqueada=-1) {
 
   const prog=document.getElementById('meal-progress');
   if(prog) prog.textContent=`${hechas} / 3`;
+  const rqc=document.getElementById('rq-comidas');
+  if(rqc && fechaActiva===hoy()) rqc.textContent=`${hechas} de 3`;
   ['0','1','2'].forEach(nuPintarZona);   // la digestión aparece al marcar la comida
 }
 

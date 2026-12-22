@@ -33,7 +33,7 @@ sql/                    Migraciones (sólo esquema y datos genéricos)
 ## Aspecto de todas las apps (desde el 18 nov 2026)
 
 Nova, Nutri, Mi Sistema, Casa y Mía y Dorito comparten **`tierra.css`** (en la raíz).
-Se enlaza con `<link rel="stylesheet" href="tierra.css?v=10">` y `<script src="tierra.js?v=10">` (subir el número al cambiarlos) antes del
+Se enlaza con `<link rel="stylesheet" href="tierra.css?v=11">` y `<script src="tierra.js?v=11">` (subir el número al cambiarlos) antes del
 `<style>` de cada app; ahí viven colores, letras, radios, sombras, botones, barra de abajo e iconos.
 
 - **Editar, no versionar:** cambios de aspecto van en `tierra.css` o en el CSS de la app. Nada de `tierra-v2.css`.

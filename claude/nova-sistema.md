@@ -52,11 +52,13 @@ Cambian cuando el cuerpo diga, no por fecha. Un cambio de fase es un **hito**
 - **1B** Transición (según radiografía): apoyo parcial.
 - **2** Fisioterapia activa: registrar ejercicios del fisio (foto/video/nota); Nova los
   integra al plan.
-- **3** Reintroducción: de pie, unos 30 min al día en tres bloques: caminar 12 min a ritmo
+- **3** Reintroducción: de pie, unos 30 min al día en tres bloques: caminar o trotar suave 12 min a ritmo
   de conversación (afuera o dentro de la casa si hace mucho frío), fuerza de pie ~10 min
   (sentadilla a la silla, puente, talones con apoyo, flexiones en pared, remo con toalla,
   plancha corta) y equilibrio + calma (apoyo en un pie con la mano en la pared, respiración
-  4-6). Catálogo en `sql/19_nova_fase3.sql`. Con dolor medio o mala noche, versión suave
+  4-6). Catálogo en `sql/19_nova_fase3.sql`. Los ejercicios de la fisio entran como filas
+  `zona = 'fisio'` del catálogo, tal cual los indique: cuando existen, aparecen como tramo
+  «De tu fisio» y reemplazan fuerza y core (`ZONA_FISIO` en `nova.html`). Nada clínico inventado. Con dolor medio o mala noche, versión suave
   (~25 min); con dolor alto, solo respirar y moverse. ReX lo dice como apoyo al ánimo
   (`META_MIN` en `nova.html`): si un día sale menos, cuenta igual.
 - **4** Fortalecimiento pleno: fuerza, flexibilidad, salud.

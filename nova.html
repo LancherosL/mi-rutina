@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Nova">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Nova</title>
-<link rel="stylesheet" href="tierra.css?v=10">
-<script src="tierra.js?v=10"></script>
+<link rel="stylesheet" href="tierra.css?v=11">
+<script src="tierra.js?v=11"></script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
    Nova · una sola página que fluye, de arriba a abajo.
@@ -191,6 +191,11 @@ button.dato { min-height:44px; border-bottom-style:solid; border-bottom-color:va
 @media (hover:hover) and (pointer:fine) { .btn:hover, .hero-btn:hover { opacity:.94; } }
 .aviso { font-size:15px; margin-top:12px; }
 .hecho-resumen { font-size:18px; line-height:1.5; }
+.ej-tramo { list-style:none; font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--acento-texto); padding:18px 0 4px; }
+.corregir { display:flex; gap:24px; flex-wrap:wrap; margin-top:8px; }
+.corregir-parte { margin-top:8px; }
+.min-pills { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:8px 0; }
+.min-pills button { min-height:44px; background:none; border:0; border-bottom:2px solid var(--acento-claro); font:inherit; font-family:var(--font-mono); font-size:18px; font-weight:500; color:var(--ink); }
 
 .senti { display:flex; }
 .senti button { position:relative; flex:1; height:64px; font-size:30px; background:none; border:0; border-radius:0; color:var(--ink); }
@@ -347,6 +352,8 @@ button.dato { min-height:44px; border-bottom-style:solid; border-bottom-color:va
       <div class="escala" id="escala-dolor-cierre"></div>
       <div class="sub">Fatiga ahora (0 = fresca, 10 = agotada)</div>
       <div class="escala" id="escala-fatiga"></div>
+      <div class="sub">Minutos que hiciste</div>
+      <input class="nota-input" id="cierre-min" type="number" inputmode="numeric" min="1" max="240" aria-label="Minutos que hiciste">
       <input class="nota-input" id="cierre-nota" autocomplete="off" aria-label="Algo que quieras anotar" placeholder="Algo que quieras anotar (opcional)">
       <div class="botones">
         <button class="btn btn-1" id="btn-guardar-cierre" onclick="guardarCierre()">Guardar</button>
@@ -527,6 +534,7 @@ async function cargar(silencioso) {
     if (!pieTimer) { const p = rc?.[0] || {}; pie = {movilidad:p.movilidad||'', animo:p.animo||'', nota_libre:p.nota_libre||''}; }
     taichiUltimo = tc?.[0] || null;
     pausasHoy = (pz || []).filter(p => fechaLocal(new Date(p.created_at)) === hoy).map(p => p.ejercicio);
+    sesionHoy = ses.find(s => s.fecha === hoy) || null;   // antes de pedir sus ejercicios (antes usaba la de la carga anterior)
     const [dias, ejHoy] = await Promise.all([
       sb('nova_sesiones','GET',null,'?select=fecha'),
       sesionHoy?.id ? sb('nova_ejercicios_sesion','GET',null,`?sesion_id=eq.${sesionHoy.id}&select=ejercicio`) : []
@@ -661,9 +669,22 @@ function pintarEscala(id, v) {
   $(id).querySelectorAll('button').forEach(b => b.classList.toggle('sel', v !== null && +b.dataset.v === v));
 }
 
+// Ejercicios de la fisio: filas del catálogo con zona 'fisio' (se cargan tal cual los da
+// su fisioterapeuta). Cuando existen, reemplazan el tramo de fuerza genérico. Sin filas
+// de fisio, nada cambia y no aparece ningún tramo vacío.
+const ZONA_FISIO = 'fisio';
+const ZONAS_REEMPLAZADAS = ['fuerza', 'core'];
+function sesionBase() {
+  const base = catalogo.filter(e => e.orden != null);
+  return base.some(e => e.zona === ZONA_FISIO) ? base.filter(e => !ZONAS_REEMPLAZADAS.includes(e.zona)) : base;
+}
+// Rótulo antes del primer ejercicio de la fisio, en la lista de la sesión
+const rotuloFisio = (e, i) => e.zona === ZONA_FISIO && (i === 0 || plan[i-1].zona !== ZONA_FISIO)
+  ? `<li class="ej-tramo">De tu fisio</li>` : '';
+
 function armarPlan() {
   version = elegirVersion();
-  const base = catalogo.filter(e => e.orden != null);
+  const base = sesionBase();
   plan = version === 'minima' ? base.filter(e => e.minima)
        : version === 'suave'  ? base.filter(e => e.suave)
        : base;
@@ -682,12 +703,12 @@ function pintarSesion() {
 
   if (sesionHoy?.estado === 'hecha') {
     const caras = {bien:'👍', regular:'😐', mal:'👎'};
-    const partes = ['Hecha'];
+    const partes = [esParcial(sesionHoy) ? 'Hecha en parte' : 'Hecha'];
     if (sesionHoy.duracion_min) partes.push(`${sesionHoy.duracion_min} min`);
     if (sesionHoy.como_me_senti) partes.push(caras[sesionHoy.como_me_senti]);
     if (sesionHoy.fatiga_percibida != null) partes.push(`fatiga ${sesionHoy.fatiga_percibida}`);
     c.innerHTML = `<div class="hecho-resumen">${partes.join(' · ')}</div>` +
-      (sesionHoy.nota ? `<div class="aviso">${esc(sesionHoy.nota)}</div>` : '') + tarjetaTaichi() + lineaPausa();
+      (sesionHoy.nota ? `<div class="aviso">${esc(sesionHoy.nota)}</div>` : '') + bloqueCorregir() + tarjetaTaichi() + lineaPausa();
     return;
   }
 
@@ -698,7 +719,7 @@ function pintarSesion() {
       <div class="sesion-min">≈ ${min} min</div>
     </div>
     ${bloqueProgreso()}
-    <ul class="ej-lista">${plan.map((e,i) => `
+    <ul class="ej-lista">${plan.map((e,i) => rotuloFisio(e, i) + `
       <li class="ej${hechos.has(e.nombre) ? ' ok' : ''}${recien === 'e' + i ? ' ej-nuevo' : ''}">
         <button class="check" onclick="toggleEj(${i})" aria-label="Hecho"><span>✓</span></button>
         <div class="ej-cuerpo">
@@ -829,7 +850,7 @@ function bloqueProgreso() {
 
 function forzarVersion(v) {
   version = v;
-  plan = catalogo.filter(e => e.orden != null);
+  plan = sesionBase();
   empezarSesion(true);
 }
 
@@ -937,7 +958,7 @@ function empezarSesion(yaArmado) {
   if (!yaArmado) armarPlan();
   inicioSesion = Date.now();
   $('run-titulo').textContent = VERSIONES[version];
-  $('run-lista').innerHTML = plan.map((e,i) => `
+  $('run-lista').innerHTML = plan.map((e,i) => rotuloFisio(e, i).replace(/li>/g, 'div>') + `
     <div class="ej-run${hechos.has(e.nombre) ? ' ok' : ''}" id="ejr-${i}">
       <button class="check" onclick="toggleEj(${i})" aria-label="Hecho"><span>✓</span></button>
       <div>
@@ -973,6 +994,52 @@ async function toggleEj(i) {
 
 function salirSesion() { mostrarVista('vista-inicio'); }
 
+// ═══ CORREGIR LO MARCADO ═══
+// Si se marcó por accidente: "No lo hice" lo borra (sesión y video de hoy; las pausas no).
+// "Hice una parte": queda hecha en parte, con los minutos que ella diga. Sin juicio.
+let corrigiendo = false;
+function bloqueCorregir() {
+  if (PREVIA) return '';
+  if (!corrigiendo) return `<div class="corregir">
+      <button class="link" onclick="noLoHice()">No lo hice</button>
+      <button class="link" onclick="abrirParte()">Hice una parte</button>
+    </div>`;
+  return `<div class="corregir-parte">
+      <div class="sub">¿Cuántos minutos hiciste?</div>
+      <div class="min-pills">${[5,10,15,20,30].map(m => `<button onclick="hiceUnaParte(${m})">${m}</button>`).join('')}</div>
+      <input class="nota-input" id="parte-min" type="number" inputmode="numeric" min="1" max="240" placeholder="u otro número de minutos"
+        onkeydown="if(event.key==='Enter')hiceUnaParte(this.value)">
+      <div class="corregir">
+        <button class="link" onclick="hiceUnaParte($('parte-min').value)">Guardar</button>
+        <button class="link" onclick="corrigiendo=false;pintarTodo()">Cancelar</button>
+      </div>
+    </div>`;
+}
+// "En parte" = hecha, no completa y con minutos (sin columna nueva)
+const esParcial = s => s?.estado === 'hecha' && s.completada === false && s.duracion_min != null;
+function abrirParte() { corrigiendo = true; pintarTodo(); }
+
+async function noLoHice() {
+  if (!sesionHoy?.id) return;
+  try {
+    // Se borra lo de la sesión y el video de hoy; las pausas cortas se quedan
+    await sb('nova_ejercicios_sesion','DELETE', null, `?sesion_id=eq.${sesionHoy.id}&ejercicio=not.like.${encodeURIComponent(PAUSA_PREFIJO)}*`);
+    await asegurarSesionHoy({estado:null, version:null, duracion_min:null, completada:false, como_me_senti:null, fatiga_percibida:null});
+    corrigiendo = false;
+    await cargar();
+  } catch (e) { console.error(e); mostrarError('No se pudo deshacer. Intenta otra vez.'); }
+}
+
+async function hiceUnaParte(min) {
+  const n = Math.round(Number(min));
+  if (!n || n < 1 || n > 240) { $('parte-min')?.focus(); return; }
+  try {
+    await asegurarSesionHoy({estado:'hecha', completada:false, duracion_min:n});
+    corrigiendo = false;
+    pintarTodo();
+  } catch (e) { console.error(e); mostrarError('No se guardó. Intenta otra vez.'); }
+}
+
 function terminarSesion() { abrirCierre('sesion'); }
 
 function abrirCierre(modo) {
@@ -983,6 +1050,9 @@ function abrirCierre(modo) {
   document.querySelectorAll('#senti button').forEach(b => b.classList.remove('sel'));
   pintarEscala('escala-fatiga', null);
   $('cierre-nota').value = '';
+  // Minutos: los del reloj (sesión) o los del video; se pueden cambiar
+  const v = modo === 'video' ? (videoDeHoy() || {}).v : null;
+  $('cierre-min').value = modo === 'video' ? (v ? v.min : '') : Math.max(1, Math.round((Date.now() - inicioSesion) / 60000));
   $('btn-guardar-cierre').textContent = PREVIA ? 'Volver (vista previa)' : 'Guardar';
   mostrarVista('vista-cierre');
   window.scrollTo(0,0);
@@ -1003,12 +1073,15 @@ async function guardarCierre() {
     nota: $('cierre-nota').value.trim() || null
   };
   if (dolorCierre !== null) reflexion.dolor_pie = dolorCierre;
+  const minEscritos = Math.round(Number($('cierre-min').value));
+  const minutos = minEscritos >= 1 && minEscritos <= 240 ? minEscritos : Math.max(1, Math.round((Date.now() - inicioSesion) / 60000));
+  if (cierreModo === 'video' && minEscritos >= 1 && minEscritos <= 240) { reflexion.duracion_min = minEscritos; reflexion.completada = true; }
   try {
     // Video: ya quedó guardado como hecho; aquí sólo se suma lo reflexivo.
     await asegurarSesionHoy(cierreModo === 'video' ? reflexion : {
       estado: 'hecha',
       version,
-      duracion_min: Math.max(1, Math.round((Date.now() - inicioSesion) / 60000)),
+      duracion_min: minutos,
       completada: plan.every(e => hechos.has(e.nombre)),
       ...reflexion
     });
